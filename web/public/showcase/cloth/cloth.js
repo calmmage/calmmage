@@ -12,12 +12,15 @@
   const particles = [], seams = [], faces = [], stays = [], edgeIndex = new Map();
   const positions = new Float32Array(cols * rows * 3);
   const normals = new Float32Array(positions.length);
+  const windForce = new Float32Array(positions.length);
+  const stepSeconds = 1 / 60;
+  let airSetting = 1;
   const uv = new Float32Array(cols * rows * 2);
   const elements = new Uint16Array((rows-1)*(cols-1)*6);
   const styles = {
-    Silk:{base:'#a23224',ink:'#f5d6a1',drag:.988,wind:1.05,gloss:1.0,alpha:1},
-    Linen:{base:'#d4be8c',ink:'#373729',drag:.978,wind:.62,gloss:.18,alpha:1},
-    Gauze:{base:'#325961',ink:'#e9e1b6',drag:.965,wind:1.55,gloss:.37,alpha:.77}
+    Silk:{base:'#a23224',ink:'#f5d6a1',drag:.988,density:.13,gloss:1.0,alpha:1},
+    Linen:{base:'#d4be8c',ink:'#373729',drag:.978,density:.29,gloss:.18,alpha:1},
+    Gauze:{base:'#325961',ink:'#e9e1b6',drag:.981,density:.065,gloss:.37,alpha:.77}
   };
   let fabric=styles.Silk, mode='grab', held=null, trail=null, activePointer=null;
   let width=0,height=0,scale=1,cx=0,top=0,t=0;
@@ -106,20 +109,18 @@
   }
   const vertex=`
     attribute vec3 pos,norm;attribute vec2 texCoord;
-    uniform vec2 viewport,origin;uniform float size,shadow;
+    uniform vec2 viewport,origin;uniform float size;
     varying vec3 n;varying vec2 uv;
     void main(){
       vec2 point=origin+size*vec2(pos.x+.19*pos.z,pos.y-.22*pos.z);
-      point+=shadow*size*vec2(.045,.045);
-      gl_Position=vec4(point/viewport*vec2(2.,-2.)+vec2(-1.,1.),-pos.z*.4+shadow*.45,1.);
+      gl_Position=vec4(point/viewport*vec2(2.,-2.)+vec2(-1.,1.),-pos.z*.4,1.);
       n=norm;uv=texCoord;
     }`;
   const frag=`
     precision highp float;
     varying vec3 n;varying vec2 uv;uniform sampler2D stamp;
-    uniform float gloss,opacity,shadow;
+    uniform float gloss,opacity,threadDetail;
     void main(){
-      if(shadow>.5){gl_FragColor=vec4(.22,.18,.13,.12);return;}
       vec3 normal=normalize(n);
       if(normal.z<0.)normal=-normal;
       float diffuse=max(0.,dot(normal,normalize(vec3(-.48,-.33,.80))));
@@ -132,7 +133,7 @@
       float pile=mix(warp,weft,smoothstep(-.4,.4,twill));
       float bias=sin(uv.y*210.+uv.x*30.)*.006;
       vec3 silkLight=vec3(.99,.79,.63)*pow(clamp(1.-abs(dot(normal,normalize(vec3(.78,-.03,.62)))),0.,1.),6.)*.12*gloss;
-      vec3 color=texture2D(stamp,uv).rgb*(.49+.58*diffuse+.037*pile+bias)+vec3(.23,.17,.11)*shine+silkLight;
+      vec3 color=texture2D(stamp,uv).rgb*(.49+.58*diffuse+.037*threadDetail*pile+bias)+vec3(.23,.17,.11)*shine+silkLight;
       gl_FragColor=vec4(color,opacity);
     }`;
   function shader(type,source){
@@ -145,7 +146,7 @@
   gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
   const uniforms={};
-  for(const key of ['viewport','origin','size','shadow','gloss','opacity'])uniforms[key]=gl.getUniformLocation(prog,key);
+  for(const key of ['viewport','origin','size','threadDetail','gloss','opacity'])uniforms[key]=gl.getUniformLocation(prog,key);
   function buffer(name,size,data){
     const b=gl.createBuffer(),loc=gl.getAttribLocation(prog,name);
     gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
@@ -166,21 +167,52 @@
     gl.viewport(0,0,canvas.width,canvas.height);
     top=width<680?Math.min(106,height*.17):height*.105;
     scale=Math.min((width-36)/1.0,(height-top-106)/1.40);
-    cx=width*(width<680?.5:.55);
+    const storm = Math.abs(airSetting) === 2;
+    if (storm) scale=Math.min(scale,(width-40)/2.75);
+    cx=width*(width<680||storm?.5:.55);
     for(let i=0;i<2;i++){
       pins[i].style.left=(cx+(i-.5)*.84*scale-4.5)+'px';
       pins[i].style.top=(top-4.5)+'px';
     }
   }
+  // Triangle pressure is proportional to exposed area and signed relative
+  // airspeed squared. All movement, including gust travel and release, goes
+  // through particle inertia and the same rest-length constraints as a grab.
+  function loadWind() {
+    windForce.fill(0);
+    const speed = Math.sign(airSetting) * (Math.abs(airSetting) === 2 ? 2.5 : .7);
+    for (const face of faces) {
+      if (!face.edges[0].on || !face.edges[1].on || !face.edges[2].on) continue;
+      const a = particles[face.a], b = particles[face.b], c = particles[face.c];
+      const ux=b.x-a.x, uy=b.y-a.y, uz=b.z-a.z;
+      const vx=c.x-a.x, vy=c.y-a.y, vz=c.z-a.z;
+      const nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+      const twiceArea=Math.hypot(nx,ny,nz);
+      if (twiceArea < 1e-8) continue;
+      const crosswind = t*2.3 - a.x*Math.sign(speed)*2.7 + a.y*.8;
+      const gust = .85 + .24*Math.sin(crosswind) + .12*Math.sin(2.2*crosswind+1);
+      const wx=speed*gust - ((a.x-a.px)+(b.x-b.px)+(c.x-c.px))/(3*stepSeconds);
+      const wy=-Math.abs(speed)*.08*gust - ((a.y-a.py)+(b.y-b.py)+(c.y-c.py))/(3*stepSeconds);
+      const wz=speed*(.38+.34*Math.sin(crosswind)) - ((a.z-a.pz)+(b.z-b.pz)+(c.z-c.pz))/(3*stepSeconds);
+      const normalSpeed=Math.max(-9,Math.min(9,(wx*nx+wy*ny+wz*nz)/twiceArea));
+      const pressure=.5*1.2*.95*normalSpeed*Math.abs(normalSpeed)/6;
+      const skin=.5*1.2*.018*twiceArea*Math.min(9,Math.hypot(wx,wy,wz))/6;
+      const fx=nx*pressure+wx*skin, fy=ny*pressure+wy*skin, fz=nz*pressure+wz*skin;
+      for (const k of [face.a,face.b,face.c]) {
+        windForce[k*3]+=fx;windForce[k*3+1]+=fy;windForce[k*3+2]+=fz;
+      }
+    }
+  }
   function step(){
-    t+=1/60;
+    t+=stepSeconds;
+    loadWind();
+    const response=stepSeconds*stepSeconds/(fabric.density*dx*dy);
     for(let k=0;k<particles.length;k++){
       const p=particles[k];if(p.fixed)continue;
       const x=p.x,y=p.y,z=p.z;
-      const phase=t*2.1-p.y*4.2+p.x*6;
-      p.x+=(x-p.px)*fabric.drag+.000035*fabric.wind*(1+Math.sin(phase*.65));
-      p.y+=(y-p.py)*fabric.drag+.00023;
-      p.z+=(z-p.pz)*fabric.drag+fabric.wind*(.000135*Math.sin(phase)+.00008*Math.cos(t*3.7+p.x*9));
+      p.x+=(x-p.px)*fabric.drag+windForce[k*3]*response;
+      p.y+=(y-p.py)*fabric.drag+.00063+windForce[k*3+1]*response;
+      p.z+=(z-p.pz)*fabric.drag+windForce[k*3+2]*response;
       p.px=x;p.py=y;p.pz=z;
       if(p.y>2.2){p.y=2.2;p.py=2.2;}
     }
@@ -229,8 +261,8 @@
     gl.uniform2f(uniforms.viewport,width,height);gl.uniform2f(uniforms.origin,cx,top);gl.uniform1f(uniforms.size,scale);
     gl.uniform1f(uniforms.opacity,fabric.alpha);gl.uniform1f(uniforms.gloss,fabric.gloss);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
-    gl.uniform1f(uniforms.shadow,1);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
-    gl.uniform1f(uniforms.shadow,0);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
+    gl.uniform1f(uniforms.threadDetail,Math.min(1,.2+scale*(canvas.width/width)/1500));
+    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
   }
   function projected(p){return [cx+scale*(p.x+.19*p.z),top+scale*(p.y-.22*p.z)];}
   function hit(x,y){
@@ -260,6 +292,7 @@
     hint.textContent=mode==='grab'?'Grab a fold and pull.':'Draw through the fabric to cut it.';
   }
   reset();upload();resize();window.addEventListener('resize',resize);
+  document.querySelector('#air').onchange=e=>{airSetting=Number(e.target.value);resize();settle=120;};
   grabBtn.onclick=()=>tool('grab');cutBtn.onclick=()=>tool('cut');
   document.querySelector('#fabric').onchange=e=>{fabric=styles[e.target.value];upload();reset();draw();};
   document.querySelector('#reset').onclick=()=>{reset();draw();status.textContent='Fabric mended.';};
