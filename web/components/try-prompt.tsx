@@ -18,8 +18,8 @@ export function TryPrompt({repo, summary, className}: {repo: string; summary: st
   }
   return (
     <details className={cn("group", className)}>
-      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-medium text-primary hover:underline [&::-webkit-details-marker]:hidden">
-        {summary} <span aria-hidden className="transition-transform group-open:rotate-90">›</span>
+      <summary className="cursor-pointer list-none py-3 font-medium text-primary hover:underline [&::-webkit-details-marker]:hidden">
+        {summary}&nbsp;<span aria-hidden className="inline-block transition-transform group-open:rotate-90">›</span>
       </summary>
       <div className="mt-2 max-w-2xl rounded-lg border border-border bg-card/60 p-4">
         <p className="text-xs text-muted-foreground">Paste this into your agent (Claude Code, Codex, Cursor):</p>
