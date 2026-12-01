@@ -1,6 +1,7 @@
 "use client"
 
 import {useEffect, useRef, useState} from "react"
+import {softwareGL, watchFrames} from "./guard"
 import {LOADERS} from "./loaders"
 import type {DemoHandle} from "./types"
 
@@ -42,6 +43,15 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
       interactive,
     }
 
+    // No real GPU → the poster, never a 3 fps page (frozen ?t= frames still render for posters).
+    const frozen = opts.still || opts.fixedT !== null
+    if (!frozen && !params.has("force") && softwareGL()) {
+      console.info(`demoscene ${slug}: software WebGL, showing the poster`)
+      setState("failed")
+      return () => io.disconnect()
+    }
+    let stopWatch = () => {}
+
     load()
       .then((m) => m.mount(canvas, opts))
       .then((h) => {
@@ -51,6 +61,14 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
         document.addEventListener("visibilitychange", apply)
         canvas.dataset.ready = "1"
         setState("live")
+        if (!frozen && !params.has("force")) {
+          stopWatch = watchFrames(() => {
+            console.info(`demoscene ${slug}: under 20 fps here, showing the poster`)
+            handle?.dispose()
+            handle = null
+            setState("failed")
+          })
+        }
       })
       .catch((err) => {
         console.warn(`demoscene ${slug}:`, err)
@@ -59,6 +77,7 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
 
     return () => {
       disposed = true
+      stopWatch()
       io.disconnect()
       document.removeEventListener("visibilitychange", apply)
       handle?.dispose()
