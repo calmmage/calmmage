@@ -37,7 +37,8 @@ export async function POST(req: NextRequest) {
   }
   console.log(`site-event ${line(event)} ${JSON.stringify(event)}`)
   const kept = await store(event)
-  if (kept !== true) console.error(`site-log store failed: ${kept} · event ${event.id}`)
+  // not connected yet = GET /api/log says so once; a connected store that fails is an error on its line
+  if (kept !== true && process.env.BLOB_READ_WRITE_TOKEN) console.error(`site-log store failed: ${kept} · event ${event.id}`)
   return NextResponse.json({ok: true, id: event.id, store: kept === true ? storeName() : "vercel-logs"}, {status: 202})
 }
 

@@ -1,5 +1,4 @@
 import type {Metadata} from "next"
-import {headers} from "next/headers"
 import {GeistSans} from "geist/font/sans"
 import {GeistMono} from "geist/font/mono"
 import {Analytics} from "@vercel/analytics/next"
@@ -41,10 +40,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const locale = headers().get("x-locale") === "ru" ? "ru" : "en"
-
+  // actually-works 2.4 «above 500 ms, either warn or fail»: no headers() here, so every page can be served static
+  // from the edge (was rendered per request, ~250 ms to the first byte). /ru sets its lang in app/ru/layout.tsx.
   return (
-    <html lang={locale}>
+    <html lang="en">
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         {children}
         <TipLayer />
