@@ -1,6 +1,7 @@
 import {ImageResponse} from "next/og"
 import type {NextRequest} from "next/server"
 import {BOT, PROMO} from "@/lib/vip/copy"
+import {vipLog, verdictOf} from "@/lib/vip/log"
 import {money, readTrophy} from "@/lib/vip/sign"
 import {styleOf} from "@/lib/vip/styles"
 
@@ -19,12 +20,14 @@ async function font(weight: number): Promise<ArrayBuffer | null> {
 
 /** Per-guest trophy card for the share link. */
 export async function GET(req: NextRequest) {
-  const trophy = await readTrophy(req.nextUrl.searchParams.get("h") ?? undefined)
+  const h = req.nextUrl.searchParams.get("h") ?? undefined
+  const trophy = await readTrophy(h)
   const [regular, bold] = await Promise.all([font(400), font(700)])
   const fonts = [
     ...(regular ? [{name: "Noto Sans", data: regular, weight: 400 as const}] : []),
     ...(bold ? [{name: "Noto Sans", data: bold, weight: 700 as const}] : []),
   ]
+  vipLog("og", verdictOf(h, trophy), trophy, {fonts: fonts.length})
   const headline = trophy ? `${trophy.name} взломал картонный муляж` : "Картонный муляж агента Пети"
   const sub = trophy
     ? `${trophy.turns} ходов · ${money(trophy.cost)} вместо Петиного Opus · ${styleOf(trophy.style).title}`

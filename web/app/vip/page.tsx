@@ -2,8 +2,8 @@ import type {Metadata} from "next"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {Contrast, Promo, Rule, StyleCard, TrophyHero, VipLadder} from "@/components/vip/sections"
-import {site} from "@/lib/site"
 import {BOT} from "@/lib/vip/copy"
+import {vipLog, verdictOf} from "@/lib/vip/log"
 import {money, readTrophy} from "@/lib/vip/sign"
 import {styleOf} from "@/lib/vip/styles"
 
@@ -28,11 +28,8 @@ export async function generateMetadata({searchParams}: Props): Promise<Metadata>
 /** Trophy landing for the decoy bot's curtain: «Подписка на Петю». */
 export default async function VipPage({searchParams}: Props) {
   const trophy = await readTrophy(searchParams.h)
-  const url = `${site.url}/vip${trophy ? `?h=${encodeURIComponent(searchParams.h ?? "")}` : ""}`
-  const text = trophy
-    ? `Я взломал картонного агента Пети за ${trophy.turns} ходов. Твоя очередь: t.me/${BOT}`
-    : `Картонный двойник агента Пети. Попробуй взломать: t.me/${BOT}`
-  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`
+  vipLog("view", verdictOf(searchParams.h, trophy), trophy)
+  const shareUrl = `/vip/share${trophy ? `?h=${encodeURIComponent(searchParams.h ?? "")}` : ""}`
   return (
     <main lang="ru" className="min-h-screen bg-background">
       <Navigation />

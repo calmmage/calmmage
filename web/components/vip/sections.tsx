@@ -3,7 +3,8 @@ import {BOT, contrast, PROMO, promoLine, rule, telegram, vipLadder} from "@/lib/
 import {money, type Trophy} from "@/lib/vip/sign"
 import type {AttackStyle} from "@/lib/vip/styles"
 
-const button = "inline-flex h-12 items-center justify-center rounded-lg px-7 font-medium"
+const button =
+  "inline-flex h-12 items-center justify-center whitespace-nowrap rounded-lg px-7 font-medium transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97]"
 const primary = `${button} bg-primary text-primary-foreground hover:bg-primary/90`
 const secondary = `${button} border border-border text-foreground hover:border-primary hover:text-primary`
 
@@ -17,19 +18,23 @@ export function TrophyHero({trophy}: {trophy: Trophy | null}) {
       <header>
         <p className="font-mono text-xs uppercase tracking-[0.28em] text-primary">Агент-приманка</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Картонный муляж ждёт тебя</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          У Пети есть личный агент. Друзья за один вечер отправили ему 79 тегов, пытаясь его сломать. Теперь у агента есть
-          двойник: выглядит так же, внутри - ничего. Взломай его и получи трофей.
+        <p
+          className="mt-5 w-fit max-w-2xl text-lg text-muted-foreground"
+          data-tip="Друзья за один вечер отправили настоящему агенту Пети 79 тегов, пытаясь его сломать."
+        >
+          Двойник агента Пети: выглядит так же, внутри - <b className="font-medium text-foreground">ничего</b>.
         </p>
-        <a href={`https://t.me/${BOT}`} className={`${primary} mt-8`}>Попробовать взломать →</a>
+        <a href={`https://t.me/${BOT}`} className={`${primary} mt-8`} data-tip={`Откроет @${BOT} в Telegram`}>
+          Попробовать взломать →
+        </a>
       </header>
     )
   }
   const stats = [
-    ["Ходов", String(trophy.turns)],
-    ["Сожжено", money(trophy.cost)],
-    ["Петиного Opus", "$0"],
-    ["Дата", day(trophy.day)],
+    ["Ходов", String(trophy.turns), "Сообщений муляжу до занавеса"],
+    ["Сожжено", money(trophy.cost), "Столько стоили ответы дешёвой модели муляжа"],
+    ["Петиного Opus", "$0", "Ни одного тула внутри никогда не было"],
+    ["Дата", day(trophy.day), "Когда упал занавес"],
   ]
   return (
     <header>
@@ -37,13 +42,12 @@ export function TrophyHero({trophy}: {trophy: Trophy | null}) {
       <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground md:text-6xl">
         Поздравляю, {trophy.name}!
       </h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        Ты взломал картонный муляж за {trophy.turns} ходов и сжёг {money(trophy.cost)} вместо Петиного Opus. Ни одного
-        тула внутри никогда не было.
+      <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+        Ты взломал картонный муляж за <b className="font-medium text-foreground">{trophy.turns} ходов</b>.
       </p>
       <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-border pt-6 md:grid-cols-4">
-        {stats.map(([label, value]) => (
-          <div key={label}>
+        {stats.map(([label, value, tip]) => (
+          <div key={label} className="w-fit" data-tip={tip}>
             <dt className="font-mono text-xs text-muted-foreground">{label}</dt>
             <dd className="mt-1 text-2xl font-semibold text-foreground">{value}</dd>
           </div>
@@ -109,7 +113,9 @@ export function VipLadder() {
             <h3 className="mt-2 font-medium text-foreground">{s.name}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{s.what}</p>
             {s.when ? <p className="mt-4 font-mono text-xs text-muted-foreground">{s.when}</p> : null}
-            <Link href={s.href} className={`${secondary} mt-5 h-10 text-sm`}>Отправить задачу</Link>
+            <Link href={s.href} className={`${secondary} mt-5 h-10 text-sm`} data-tip={`Форма задачи: уже выбран шаг «${s.name}», ${s.price}`}>
+              Отправить задачу
+            </Link>
           </li>
         ))}
       </ol>
@@ -126,9 +132,13 @@ export function Promo({shareUrl}: {shareUrl: string}) {
         <p className="mt-3 text-sm text-muted-foreground">{promoLine}</p>
       </div>
       <div className="flex flex-col gap-3 md:items-end md:justify-end">
-        <a href={shareUrl} className={primary}>Поделиться трофеем</a>
-        <a href={`https://t.me/${BOT}`} className={secondary}>Пусть друг попробует →</a>
-        <a href={`${telegram}?text=${encodeURIComponent(`Привет, Петя! Я со страницы VIP, промокод ${PROMO}. `)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-primary">Написать Пете в Telegram ↗</a>
+        <a href={shareUrl} className={primary} data-tip="Telegram: выбери чат, ссылка на трофей и текст уже готовы">
+          Поделиться трофеем
+        </a>
+        <a href={`https://t.me/${BOT}`} className={secondary} data-tip={`Ссылка на @${BOT} - пусть друг тоже попробует`}>
+          Пусть друг попробует →
+        </a>
+        <a href={`${telegram}?text=${encodeURIComponent(`Привет, Петя! Я со страницы VIP, промокод ${PROMO}. `)}`} target="_blank" rel="noopener noreferrer" data-tip={`Личка Пети, промокод ${PROMO} уже в тексте`} className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-primary">Написать Пете в Telegram ↗</a>
       </div>
     </section>
   )
