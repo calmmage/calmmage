@@ -5,7 +5,7 @@ import {booking, ladder, ladderRule, type StepId} from "@/lib/offer/ladder"
 
 export const BOT = "calmmage_agent_lab_bot"
 export const PROMO = "HACK-0"
-export const promoLine = "+0% скидки — друзьям скидок нет, зато лучший сервис."
+export const promoLine = "+0% скидки - друзьям скидок нет, зато лучший сервис."
 
 type VipStep = {id: StepId; name: string; what: string; when?: string}
 
