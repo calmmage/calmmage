@@ -60,6 +60,10 @@ export default function ArtPage() {
             <h1 className="mx-auto w-max text-4xl font-bold text-foreground md:text-5xl" data-tip="Interactive motion experiments. Click any simulation to explore">
               Art
             </h1>
+            {/* phones: the list sits below the demos, so the one piece only it links to is here too */}
+            <a href="/showcase/cloth/index.html" data-tip="A cloth simulated live, full screen: drag the fabric, or cut a seam" className="mt-4 inline-flex h-11 items-center rounded-lg border border-border/60 bg-card/40 px-4 font-semibold text-foreground hover:border-primary/60 md:hidden">
+              The mantle ↗
+            </a>
           </header>
 
           {selectedDemo === null ? (
