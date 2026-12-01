@@ -38,7 +38,10 @@ export function Hero() {
               See the cases
             </Link>
           </div>
-          <p className="mt-6 text-sm text-foreground/60">Zurich · LLM engineer at Superlinear · before: Google, Magic Leap</p>
+          <a href="#offer" className="mt-5 inline-flex items-baseline gap-1.5 text-sm text-[oklch(0.83_0.02_235)] hover:text-primary">
+            <span className="font-semibold text-foreground">From $100</span>· all prices ↓
+          </a>
+          <p className="mt-4 text-sm text-foreground/60">Zurich · LLM engineer at Superlinear · before: Google, Magic Leap</p>
         </div>
       </div>
 

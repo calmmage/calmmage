@@ -1,5 +1,6 @@
 import Link from "next/link"
 import {restTitle, shortTitle, type Case} from "@/lib/offer/cases"
+import {CaseState} from "./case-state"
 
 export function formatMonth(ym: string): string {
   const [y, m] = ym.split("-").map(Number)
@@ -30,14 +31,16 @@ export function CaseRow({c, compact = false}: {c: Case; compact?: boolean}) {
           </Link>
         </h3>
         {compact ? (
-          <p className="mt-2 text-sm leading-relaxed text-foreground/85">
-            {c.outcome}
-            {live ? <span className="ml-3 whitespace-nowrap">{live}</span> : null}
-          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm leading-relaxed text-foreground/85">
+            <CaseState c={c} />
+            {c.outcome ? <span>{c.outcome}</span> : null}
+            {live ? <span className="whitespace-nowrap">{live}</span> : null}
+          </div>
         ) : (
           <>
             <p className="mt-1 text-sm text-muted-foreground">{c.for}</p>
-            {c.outcome ? <p className="mt-3 text-sm leading-relaxed text-foreground/85">{c.outcome}</p> : null}
+            <CaseState c={c} className="mt-3" />
+            {c.outcome ? <p className="mt-2 text-sm leading-relaxed text-foreground/85">{c.outcome}</p> : null}
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <Link href={`/work/${c.id}`} className="text-primary hover:underline">
                 How it went →

@@ -1,0 +1,23 @@
+import type {Case, CaseTone} from "@/lib/offer/cases"
+import {cn} from "@/lib/utils"
+
+/** Colour always comes with its word, so the state still reads in grayscale. */
+const tone: Record<CaseTone, string> = {
+  live: "border-emerald-400/40 text-emerald-300 [--dot:var(--color-emerald-400)]",
+  done: "border-primary/40 text-primary [--dot:var(--primary)]",
+  taught: "border-violet-400/40 text-violet-300 [--dot:var(--color-violet-400)]",
+  negative: "border-amber-400/40 text-amber-300 [--dot:var(--color-amber-400)]",
+}
+
+/** The outcome at a glance: state, then how long it took (only when a source says so). */
+export function CaseState({c, className}: {c: Case; className?: string}) {
+  return (
+    <span className={cn("inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs", className)}>
+      <span className={cn("inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 font-medium", tone[c.state.tone])}>
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--dot)]" aria-hidden />
+        {c.state.label}
+      </span>
+      {c.took ? <span className="font-mono text-muted-foreground">⏱ {c.took}</span> : null}
+    </span>
+  )
+}

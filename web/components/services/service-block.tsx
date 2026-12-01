@@ -40,7 +40,7 @@ export function ServiceBlock({service: s}: {service: Service}) {
             <ul className="mt-3 flex flex-wrap gap-2">
               {behind.slice(0, shown).map((c) => (
                 <li key={c.id}>
-                  <Link href={`/work/${c.id}`} title={c.title} className="inline-flex min-h-9 items-center rounded-full border border-border px-3 text-sm text-foreground/80 hover:border-primary hover:text-primary">
+                  <Link href={`/work/${c.id}`} title={c.outcome ? `${c.title} · ${c.outcome}` : c.title} className="inline-flex min-h-9 items-center rounded-full border border-border px-3 text-sm text-foreground/80 hover:border-primary hover:text-primary">
                     {shortTitle(c)}
                   </Link>
                 </li>

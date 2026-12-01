@@ -37,6 +37,10 @@ export type Track = {
   /** One button under the options when they all lead to the same place. */
   action?: Action
   options: OfferOption[]
+  /** What you get, in his words; only where he said it. */
+  get?: string
+  /** Real cases that show it: state and how long it took, one click to the whole case. */
+  proof: string[]
 }
 
 export const tracks: Track[] = [
@@ -46,6 +50,9 @@ export const tracks: Track[] = [
     hint: "$100 · $1,000 · $10,000",
     lead: "If you want me there live, it's expensive. The less involvement, the cheaper.",
     options: [step("oneshot"), step("multiagent"), step("personal")],
+    // His 25 Oct 2026 note: «… before the next call he gets repo + url + demo video».
+    get: "repo + url + demo video",
+    proof: ["habit-tracker", "orchestrator", "146-recovery"],
   },
   {
     id: "site",
@@ -59,6 +66,7 @@ export const tracks: Track[] = [
       title: t.label.charAt(0).toUpperCase() + t.label.slice(1),
       action: site.action,
     })),
+    proof: ["146-platform", "kids-games", "calm-games"],
   },
   {
     id: "learn",
@@ -76,6 +84,7 @@ export const tracks: Track[] = [
         action: workshop.action,
       },
     ],
+    proof: ["direction-check", "yandex-workshop", "python-course"],
   },
 ]
 

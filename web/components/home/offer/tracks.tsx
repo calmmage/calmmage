@@ -4,6 +4,7 @@ import {useState} from "react"
 import {freeStep, tracks, type Track} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
 import {ActionButton, arrowChoice, OfferHeading, ServicesLink} from "./shared"
+import {ProofStrip} from "./proof-strip"
 
 /** B) Offer by what you need: three tracks, one open at a time, the free route under them. */
 export function OfferTracks() {
@@ -68,6 +69,7 @@ export function OfferTracks() {
           ))}
         </ul>
         {track.action && <ActionButton action={track.action} strong className="mt-4 h-12 px-7" />}
+        <ProofStrip track={track} />
       </div>
 
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">

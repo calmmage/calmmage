@@ -1,21 +1,9 @@
 // Real cases, newest first. Picked from Petr's offering data (27 Oct 2026):
 // only cases with an outcome, a live link or someone else's words. No names, no deal terms.
-import type {ServiceId} from "./services"
+// State and «took»: from a full answer with sources written first (managed Opus agent, 1 Dec 2026), then rendered here.
+import type {Case} from "./case-type"
 
-export type Case = {
-  id: string
-  date: string // YYYY-MM
-  title: string
-  for: string
-  built: string
-  hard?: string
-  outcome?: string
-  quote?: string
-  gloss?: string // English line for a Russian quote
-  by?: string
-  live?: string
-  services: ServiceId[]
-}
+export type {Case, CaseTone} from "./case-type"
 
 /** Every title is «Short: the rest». The short part names the case in chips, tabs and lists; the whole line shows where there is room.
  * Short parts: his own note titles where he wrote one («Work orchestrator», «Trading bot on news signals», 25 Oct 2026). */
@@ -30,12 +18,15 @@ export const cases: Case[] = [
     for: "A friend whose favourite app was delisted",
     built: "Spec from a screen recording and old screenshots. Four versions (iPhone + own server, iCloud file + widget, SwiftData + CloudKit, web app) with a comparison. The web app sent with a what-you-asked → what-you-got video.",
     hard: "iOS gives no widgets to web apps. Getting an installable thing onto a friend's phone.",
-    outcome: "Web app on his home screen within a day. TestFlight build accepted.",
+    outcome: "TestFlight build accepted by Apple.",
     quote: "Слушай, классно, классно. Удобно.",
     gloss: "Nice, nice. Convenient.",
     by: "Friend, on the demo video",
     live: "https://habits-vibecode.vercel.app",
     services: ["turnkey"],
+    state: {label: "Live", tone: "live"},
+    took: "14 h, ask → web app",
+    shot: true,
   },
   {
     id: "orchestrator",
@@ -43,12 +34,15 @@ export const cases: Case[] = [
     title: "Work orchestrator: spawns one agent per task and keeps one overview",
     for: "A friend, engineer, drowning in tasks at work",
     built: "A prototype that knows the current tasks, spawns an agent session per task, routes them and lets you step in at both levels. 28 tests. Downloadable demo.",
-    outcome: "Demo page live.",
+    outcome: "Sent with a downloadable demo and 28 tests.",
     quote: "На работе нужен оркестратор какой-то, чтобы не теряться в тасках … с возможностью вмешаться на обоих уровнях",
     gloss: "At work I need some orchestrator so I don't get lost in tasks, with a way to step in at both levels.",
     by: "Friend, the request",
     live: "https://orchestrator-vibecode.vercel.app",
     services: ["turnkey", "agent-setup"],
+    state: {label: "Demo live", tone: "live"},
+    took: "5 days",
+    shot: true,
   },
   {
     id: "trading-research",
@@ -57,12 +51,15 @@ export const cases: Case[] = [
     for: "A friend's pet idea",
     built: "A backtest framework (36 tests) over news semantics, holding windows and stops, with a results page.",
     hard: "Resisting a flattering result.",
-    outcome: "No edge: 50.1% wins against a 54.1% base rate.",
+    outcome: "50.1% wins against a 54.1% base rate.",
     quote: "Меня всё не отпускает идея накодить бота для трейдинга … главное угадывать в >50%",
     gloss: "I can't let go of the idea of a trading bot. The main thing is to guess right more than half the time.",
     by: "Friend, the request",
     live: "https://news-trading-vibecode.vercel.app",
     services: ["turnkey"],
+    state: {label: "No edge found", tone: "negative"},
+    took: "5 days",
+    shot: true,
   },
   {
     id: "calm-games",
@@ -70,22 +67,26 @@ export const cases: Case[] = [
     title: "28 small games: no dark patterns, one agent per game",
     for: "My own setup",
     built: "A lobby and 28 playable games, 10 style packs, a daily seed. No streaks, no badges, no ads.",
-    outcome: "Live since 27 Oct 2026.",
+    outcome: "28 games in the lobby.",
     live: "https://games.calmmage.com/cg/",
     services: ["agent-setup"],
+    state: {label: "Live", tone: "live"},
+    shot: true,
   },
   {
     id: "kids-games",
     date: "2026-10",
-    title: "Boat game and owl storybook: from a child's drawing, each in a day",
+    title: "Boat game and owl storybook: a child's drawing became the owl",
     for: "My daughter",
-    built: "Tidebound, a boat game, and Совушка, a storybook site drawn from her picture.",
-    outcome: "Both live.",
+    built: "Tidebound, a boat game, and Совушка, a storybook site where her drawing became the owl.",
     quote: "Фига, да, очень красиво и круто",
     gloss: "Wow, yes, very beautiful and cool.",
     by: "Brother",
     live: "https://speedboat.calmmage.com/",
     services: ["turnkey"],
+    state: {label: "Live", tone: "live"},
+    took: "boat game: 1 day",
+    shot: true,
   },
   {
     id: "save-as-bot",
@@ -94,11 +95,12 @@ export const cases: Case[] = [
     for: "Friends",
     built: "Tag the bot in any chat under an Instagram or TikTok link. It downloads the video and returns a transcript.",
     hard: "Cookie-free downloads, and working in group chats without /start.",
-    outcome: "Used live by three friends within days.",
+    outcome: "Friends use it in their group chats.",
     quote: "Без старта работает, огонь",
     gloss: "Works without /start. Fire.",
     by: "Friend",
     services: ["agent-setup"],
+    state: {label: "In use", tone: "live"},
   },
   {
     id: "146-platform",
@@ -107,12 +109,14 @@ export const cases: Case[] = [
     for: "Friends of School 146 club, Perm (I am on the board)",
     built: "Public site and admin: CRM, payments with two providers, events, merch for donations, an alumni atlas globe, encrypted off-site backups.",
     hard: "A volunteer board as the customer and a production database of real members. 2,515 commits and 2,219 tests since June 2026.",
-    outcome: "Live with donations. The team grew from one to five.",
+    outcome: "Takes donations. The team grew from one to five.",
     quote: "Как бы я могла не заметила бот, который ты сделал и настраивал, рассылку, сайт … Это очень классно и ценно",
     gloss: "How could I not notice the bot you built, the mailing, the site. Very cool and valuable.",
     by: "Meetup organiser, 146 club",
     live: "https://146.school",
     services: ["turnkey"],
+    state: {label: "Live", tone: "live"},
+    shot: true,
   },
   {
     id: "146-recovery",
@@ -121,9 +125,11 @@ export const cases: Case[] = [
     for: "146 club, in an emergency",
     built: "When the hosting zone was lost, production moved to my own server the same night. The database came back from an encrypted off-site dump set up a day earlier: 57 tables, 0 errors.",
     hard: "No snapshots of the lost disks.",
-    outcome: "Site up with valid TLS the same night.",
+    outcome: "Database back from the off-site dump, 0 errors. Valid TLS.",
     live: "https://146.school/health",
     services: ["turnkey", "consulting"],
+    state: {label: "Back online", tone: "live"},
+    took: "overnight",
   },
   {
     id: "zoom-archiver",
@@ -134,6 +140,7 @@ export const cases: Case[] = [
     outcome: "122 of 122 recordings mirrored.",
     live: "https://github.com/calmmage/zoom-archiver",
     services: ["agent-setup"],
+    state: {label: "Open source", tone: "done"},
   },
   {
     id: "botspot",
@@ -141,9 +148,11 @@ export const cases: Case[] = [
     title: "Botspot: the framework under about 30 of my Telegram bots",
     for: "My own setup",
     built: "An aiogram component library: user data, safe sending, payments, trial caps, command menus. A template repo.",
-    outcome: "Open source, with docs.",
+    outcome: "Docs and a template repo.",
     live: "https://calmmage.github.io/botspot/",
     services: ["agent-setup"],
+    state: {label: "Open source", tone: "done"},
+    shot: true,
   },
   {
     id: "agent-map",
@@ -157,18 +166,22 @@ export const cases: Case[] = [
     by: "Wife",
     live: "https://t.me/petrlavrov",
     services: ["agent-setup"],
+    state: {label: "Posted", tone: "done"},
   },
   {
     id: "moscow-lecture",
     date: "2026-07",
     title: "AI tools lecture: offline, with an online stream",
-    for: "Friends in Moscow",
+    for: "Friends",
     built: "\"Modern AI tools, hidden and recently released features\", offline with an online bridge.",
-    outcome: "One attendee went off to build her own toolset.",
+    outcome: "One attendee: it inspired her to make herself a set of handy tools. A game built on request the same night.",
     quote: "Петя, очень крутая лекция! Спасибо :)",
     gloss: "Very cool lecture, thanks!",
     by: "Attendee",
+    live: "https://tetra-maze-deploy.vercel.app/",
     services: ["workshop"],
+    state: {label: "Ran", tone: "taught"},
+    took: "game built the same night",
   },
   {
     id: "direction-check",
@@ -181,6 +194,8 @@ export const cases: Case[] = [
     quote: "You've solved my problem. … I think I will build on that now what I need.",
     by: "Agent developer, after the consultation",
     services: ["consulting"],
+    state: {label: "Solved", tone: "done"},
+    took: "one call",
   },
   {
     id: "designer-setup",
@@ -195,6 +210,8 @@ export const cases: Case[] = [
     by: "Brother, product designer",
     live: "https://www.monterosa-invest.com",
     services: ["agent-setup", "consulting"],
+    state: {label: "Set up", tone: "done"},
+    took: "one call",
   },
   {
     id: "mentoring-jobs",
@@ -207,6 +224,8 @@ export const cases: Case[] = [
     gloss: "Thanks for the resume advice and the auto-apply bot. At the end of December I started as a low-code developer.",
     by: "Mentee",
     services: ["consulting"],
+    state: {label: "Got the job", tone: "done"},
+    took: "2.5 months",
   },
   {
     id: "gcc-roundtable",
@@ -217,7 +236,9 @@ export const cases: Case[] = [
     outcome: "The organisers wrote afterwards to thank me and stay in contact.",
     quote: "We truly appreciate the time and expertise you shared with our audience.",
     by: "Event coordinator, Swiss Cyber Institute",
+    live: "https://globalcyberconference.com/reflections-from-the-global-cyber-conference-2025/",
     services: ["workshop"],
+    state: {label: "Spoke", tone: "taught"},
   },
   {
     id: "sci-course",
@@ -229,6 +250,7 @@ export const cases: Case[] = [
     quote: "The first one I did following the instruction-PDF, this one I practically built with n8n-AI-Assistant. Really amazing!",
     by: "Student, AI Agents course",
     services: ["workshop", "consulting"],
+    state: {label: "Hired again", tone: "taught"},
   },
   {
     id: "meetup-bot",
@@ -242,6 +264,7 @@ export const cases: Case[] = [
     gloss: "He built an awesome thing with this bot. A real breakthrough in our organisational matters.",
     by: "Board member, 146 club",
     services: ["turnkey", "agent-setup"],
+    state: {label: "In use", tone: "live"},
   },
   {
     id: "community-bots",
@@ -249,11 +272,11 @@ export const cases: Case[] = [
     title: "Community bots: random-coffee nudger, leaderboard, matchmaking",
     for: "Communities I run or belong to",
     built: "A bot that nudges people who skipped random coffee, a monthly leaderboard bot, a community bot for an engineers' circle.",
-    outcome: "In use by real people.",
     quote: "Очень круто. У меня щенячий восторг, когда такое вижу: то, что оно круто сделано, не коммерциализировано и им пользуются люди",
     gloss: "Puppy-like delight when I see something made this well, not commercialised, and used by people.",
     by: "Developer",
     services: ["agent-setup"],
+    state: {label: "In use", tone: "live"},
   },
   {
     id: "yandex-workshop",
@@ -262,11 +285,13 @@ export const cases: Case[] = [
     for: "Yandex alumni community",
     built: "Live workshops on AI for senior engineers. The community team edited and published the recording.",
     hard: "Senior engineers as the audience: practical, not a tool tour.",
-    outcome: "A resounding success, by the organisers' report the same evening.",
+    outcome: "A resounding success, by the organisers' report.",
     quote: "Ребята сказали мне, что твой воркшоп имел оглушительный успех, чему я очень порадовалась",
     gloss: "The team told me your workshop was a resounding success.",
     by: "Community manager, Yandex",
     services: ["workshop"],
+    state: {label: "Ran", tone: "taught"},
+    took: "feedback the same evening",
   },
   {
     id: "whisper-bot",
@@ -280,6 +305,7 @@ export const cases: Case[] = [
     by: "Friend of a friend",
     live: "https://t.me/calmmage_whisper_bot",
     services: ["agent-setup"],
+    state: {label: "In use", tone: "live"},
   },
   {
     id: "python-course",
@@ -287,11 +313,13 @@ export const cases: Case[] = [
     title: "\"Python. Advanced\": a 20-hour course, 7 of 7 would recommend",
     for: "IBS Training Centre, Moscow",
     built: "A 20-hour online course. Live coding instead of prepared scripts. Extra topics on request.",
-    outcome: "NPS 10/10/10/8/10/8/7. Re-invited for the next year.",
+    outcome: "NPS 10/10/10/8/10/8/7.",
     quote: "Больше всего понравился тренер! Классный, доходчивый, великолепно объясняет материал, всё быстро делает.",
     gloss: "Liked the trainer most: clear, explains brilliantly, does everything fast.",
     by: "Course participant, anonymous review",
     services: ["workshop"],
+    state: {label: "Invited again", tone: "taught"},
+    took: "20 h in one week",
   },
 ]
 
