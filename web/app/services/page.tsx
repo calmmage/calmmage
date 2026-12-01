@@ -3,12 +3,19 @@ import Link from "next/link"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {ServiceBlock} from "@/components/services/service-block"
-import {howItWorks, objections, services} from "@/lib/offer/services"
+import {howItWorks, objections, services, type ServiceId} from "@/lib/offer/services"
+import {tracks} from "@/lib/offer/tracks"
 
 export const metadata: Metadata = {
   title: "Services",
   description: "Consultation, agent setup, projects под ключ, an AI companion, websites, lectures and workshops. Petr Lavrov, Zurich.",
 }
+
+/** Six services in two groups of three, under his track names from the landing (authentic-secretary: 3–5 items a level). */
+const groups: {track: "build" | "learn"; ids: ServiceId[]}[] = [
+  {track: "build", ids: ["agent-setup", "turnkey", "site"]},
+  {track: "learn", ids: ["consulting", "companion", "workshop"]},
+]
 
 /** c) Personal services page. */
 export default function ServicesPage() {
@@ -35,11 +42,16 @@ export default function ServicesPage() {
           </ol>
         </section>
 
-        <section aria-label="Services" className="mt-20 border-t border-border">
-          {services.map((s) => (
-            <ServiceBlock key={s.id} service={s} />
-          ))}
-        </section>
+        {groups.map((g) => (
+          <section key={g.track} id={g.track} aria-labelledby={`${g.track}-h`} className="mt-20 scroll-mt-24">
+            <h2 id={`${g.track}-h`} className="text-xl font-semibold text-foreground">
+              {tracks.find((t) => t.id === g.track)?.label}
+            </h2>
+            <div className="mt-6 border-t border-border">
+              {g.ids.map((id) => services.find((s) => s.id === id)).map((s) => (s ? <ServiceBlock key={s.id} service={s} /> : null))}
+            </div>
+          </section>
+        ))}
 
         <section aria-labelledby="doubts" className="mt-20">
           <h2 id="doubts" className="text-xl font-semibold text-foreground">Objections</h2>

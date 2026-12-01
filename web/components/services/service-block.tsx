@@ -8,7 +8,7 @@ export function ServiceBlock({service: s}: {service: Service}) {
   return (
     <article id={s.id} className="grid scroll-mt-24 gap-6 border-b border-border py-12 md:grid-cols-[16rem_1fr] md:gap-12">
       <div>
-        <h2 className="text-2xl font-semibold text-foreground">{s.title}</h2>
+        <h3 className="text-2xl font-semibold text-foreground">{s.title}</h3>
         <p className="mt-2 text-lg text-primary">{s.price}</p>
         {s.action.external ? (
           <a href={s.action.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground hover:border-primary hover:text-primary">
