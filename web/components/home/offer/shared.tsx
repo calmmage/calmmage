@@ -7,7 +7,7 @@ import {cn} from "@/lib/utils"
 export function OfferHeading() {
   return (
     <>
-      <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Work with me</h2>
+      <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Services</h2>
       <blockquote className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground" title={ladderRule.ru}>
         &quot;{ladderRule.en}&quot;
       </blockquote>

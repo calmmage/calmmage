@@ -1,4 +1,5 @@
-// «Подписка на Петю»: Petr's VIP ladder, 28 Nov 2026 (names and promises in his words).
+// «Подписка на Петю»: names from Petr, 28 Nov 2026 («за сто баксов агент Лев, за тысячу агент Петя, за десять тысяч Петя… день в день»).
+// What each step is: his own lines (9 Nov pricing call, 19 Oct friends format, 26 Oct «под ключ»). No delivery times: he never named them.
 // Prices and contact steps come from the site ladder (lib/offer/ladder.ts).
 import {booking, ladder, ladderRule, type StepId} from "@/lib/offer/ladder"
 
@@ -6,26 +7,23 @@ export const BOT = "calmmage_agent_lab_bot"
 export const PROMO = "HACK-0"
 export const promoLine = "+0% скидки — друзьям скидок нет, зато лучший сервис."
 
-type VipStep = {id: StepId; name: string; what: string; when: string}
+type VipStep = {id: StepId; name: string; what: string; when?: string}
 
 const vip: VipStep[] = [
   {
     id: "oneshot",
     name: "Агент Лев",
-    what: "Одна конкретная задача: скрипт, бот-команда, мини-страница, парсер. One-shot агентный проход, результат и видео-проходка.",
-    when: "24–48 ч",
+    what: "Собираем ваши спеки, кормим эти спеки агенту, пара правок и все.",
   },
   {
     id: "multiagent",
     name: "Агент Петя",
-    what: "Реальная мультиагентная система Пети (не картонный муляж!): изолированные ворктри, UX-отчёт по пути пользователя, 2–3 варианта, ревью Пети перед выдачей.",
-    when: "До недели",
+    what: "Закину все материалы в агентов и посмотрю чтобы они что-нибудь хорошее сделали.",
   },
   {
     id: "personal",
     name: "Живой Петя · день в день",
-    what: "Лично Петя: старт день в день, личный созвон, живой прототип в день обращения, проект под ключ и месяц докрутки.",
-    when: "Старт сегодня",
+    what: "Проект под ключ: беру и строю так же, как свои вайбкод-проекты для друзей. Если хотите, чтобы там был я живой, то дорого.",
   },
 ]
 

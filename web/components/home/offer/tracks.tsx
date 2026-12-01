@@ -14,12 +14,11 @@ export function OfferTracks() {
     <section id="offer" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-20 md:py-28">
       <OfferHeading />
 
-      <p className="mt-10 text-sm font-medium text-foreground">What do you need?</p>
       <div
         role="tablist"
-        aria-label="What do you need?"
+        aria-label="Services"
         onKeyDown={(e) => arrowChoice(e, at, tracks.length, (i) => setOpen(tracks[i].id))}
-        className="mt-3 flex flex-wrap gap-2"
+        className="mt-10 flex flex-wrap gap-2"
       >
         {tracks.map((t) => (
           <button

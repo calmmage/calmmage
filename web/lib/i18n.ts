@@ -82,7 +82,7 @@ export const copy: Record<Locale, Copy> = {
       {
         label: "petrlavrov.com",
         href: "https://petrlavrov.com",
-        blurb: "Work with me",
+        blurb: "Paid consultation 500 CHF / 1 hour",
       },
     ],
     lifeTitle: "Life",

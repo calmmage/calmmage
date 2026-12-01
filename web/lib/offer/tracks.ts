@@ -42,7 +42,7 @@ export type Track = {
 export const tracks: Track[] = [
   {
     id: "build",
-    label: "Build it for me",
+    label: "I'll build it for you",
     hint: "$100 · $1,000 · $10,000",
     lead: "If you want me there live, it's expensive. The less involvement, the cheaper.",
     options: [step("oneshot"), step("multiagent"), step("personal")],
@@ -62,8 +62,8 @@ export const tracks: Track[] = [
   },
   {
     id: "learn",
-    label: "Learn and keep up",
-    hint: "by the hour, month or team",
+    label: "AI calls, lectures, workshops",
+    hint: "500 CHF / h · $1,000 / month · per team",
     lead: "I show you a lot: an overview of today's AI tech for what you ask. Or I point you to the right specialists.",
     options: [
       step("consultation"),

@@ -10,7 +10,7 @@ export function Proof() {
     <section id="proof" className="border-t border-border/60">
       <div className="mx-auto max-w-6xl px-6 pb-20 pt-12 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">What got built</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Cases</h2>
           <Link href="/work" className="text-sm font-medium text-primary hover:underline">
             All {cases.length} cases →
           </Link>

@@ -108,7 +108,7 @@ export function VipLadder() {
             <p className="font-mono text-2xl font-semibold text-primary">{s.price}</p>
             <h3 className="mt-2 font-medium text-foreground">«{s.name}»</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{s.what}</p>
-            <p className="mt-4 font-mono text-xs text-muted-foreground">{s.when}</p>
+            {s.when ? <p className="mt-4 font-mono text-xs text-muted-foreground">{s.when}</p> : null}
             <Link href={s.href} className={`${secondary} mt-5 h-10 text-sm`}>Отправить задачу</Link>
           </li>
         ))}

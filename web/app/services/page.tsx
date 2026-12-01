@@ -42,7 +42,7 @@ export default function ServicesPage() {
         </section>
 
         <section aria-labelledby="doubts" className="mt-20">
-          <h2 id="doubts" className="text-xl font-semibold text-foreground">What people asked me</h2>
+          <h2 id="doubts" className="text-xl font-semibold text-foreground">Objections</h2>
           <dl className="mt-6 grid gap-8 md:grid-cols-2">
             {objections.map((o) => (
               <div key={o.q}>
