@@ -37,7 +37,10 @@ export function LabStage({slug, bare = false}: {slug: string; bare?: boolean}) {
           </header>
           <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-5 pt-16 pb-[max(1.25rem,env(safe-area-inset-bottom))] [text-shadow:0_1px_10px_rgb(0_0_0/0.9)] md:p-8 md:pt-20">
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-              <p className="dim-until-hover pointer-events-auto text-sm text-white/80" data-tip={`How it is made: ${d.stack}`}>{d.hint}</p>
+              <p className="dim-until-hover pointer-events-auto text-sm text-white/80" data-tip={`How it is made: ${d.stack}`}>
+                <span className="[@media(hover:none)]:hidden">{d.hint}</span>
+                <span className="hidden [@media(hover:none)]:inline">{d.touchHint}</span>
+              </p>
               <Link
                 href={`/contact?demo=${slug}`}
                 data-tip={`Want this behind your site? The task form, «A website» picked, «a realtime background like ${d.title}» already written. Nothing is sent until you press send.`}

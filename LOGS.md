@@ -11,3 +11,5 @@ Every page opened, click, contact pick, copy, mail / Telegram hand-off, demoscen
 Never logged: IP addresses, anything the visitor typed (only its length), the query of a link that leaves the site.
 
 Code: `web/lib/log/` (event shape, page side, store) · `web/components/site-log.tsx` (pages, clicks, errors).
+
+Before a push: `cd web && npm run typecheck`. Type errors also fail the Vercel build, so a broken commit never replaces the live site; `GET /api/log` → `build` says which commit is serving.

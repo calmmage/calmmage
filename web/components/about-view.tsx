@@ -1,5 +1,6 @@
 import type {LucideIcon} from "lucide-react"
 import {Navigation} from "@/components/navigation"
+import {SiteFooter} from "@/components/site-footer"
 import {lifeIcons, sectionIcons} from "@/lib/icons"
 import {copy, type Locale} from "@/lib/i18n"
 import {booking, hourPrice} from "@/lib/offer/ladder"
@@ -101,6 +102,7 @@ export function AboutView({locale}: {locale: Locale}) {
           </div>
         </section>
       </div>
+      <SiteFooter />
     </main>
   )
 }

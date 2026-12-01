@@ -1,7 +1,6 @@
 import type {Metadata} from "next"
 import {GeistSans} from "geist/font/sans"
 import {GeistMono} from "geist/font/mono"
-import {Analytics} from "@vercel/analytics/next"
 import {copy} from "@/lib/i18n"
 import {site} from "@/lib/site"
 import {TipLayer} from "@/components/tip-layer"
@@ -50,7 +49,6 @@ export default function RootLayout({
         <PageSwipe />
         <LandingGlow />
         <SiteLog />
-        <Analytics />
       </body>
     </html>
   )

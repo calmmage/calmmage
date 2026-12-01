@@ -1,6 +1,7 @@
 import type {Metadata} from "next"
 import Link from "next/link"
 import {Navigation} from "@/components/navigation"
+import {SiteFooter} from "@/components/site-footer"
 import {getBlogPosts} from "@/lib/blog"
 import {Github} from "lucide-react"
 import {TelegramLogo} from "@/components/brand-icons"
@@ -100,6 +101,7 @@ export default function BlogPage() {
           </div>
         </div>
       </div>
+      <SiteFooter />
     </main>
   )
 }

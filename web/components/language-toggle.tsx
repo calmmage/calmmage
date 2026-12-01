@@ -16,35 +16,20 @@ export function LanguageToggle({
 }) {
   return (
     <div className={cn("flex items-center gap-1 font-mono text-xs tracking-wide", className)}>
-      <Link
-        href={aboutHref("en")}
-        hrefLang="en"
-        aria-current={locale === "en" ? "true" : undefined}
-        data-tip="About, in English"
-        className={cn(
-          "rounded px-1.5 py-0.5 transition-colors",
-          locale === "en"
-            ? "text-foreground"
-            : "text-muted-foreground hover:text-primary",
-        )}
-      >
-        EN
-      </Link>
+      <Lang code="en" here={locale === "en"} tip="About, in English" />
       <span className="text-muted-foreground/40">/</span>
-      <Link
-        href={aboutHref("ru")}
-        hrefLang="ru"
-        aria-current={locale === "ru" ? "true" : undefined}
-        data-tip={tip ?? "Обо мне, по-русски"}
-        className={cn(
-          "rounded px-1.5 py-0.5 transition-colors",
-          locale === "ru"
-            ? "text-foreground"
-            : "text-muted-foreground hover:text-primary",
-        )}
-      >
-        RU
-      </Link>
+      <Lang code="ru" here={locale === "ru"} tip={tip ?? "Обо мне, по-русски"} />
     </div>
+  )
+}
+
+/** The language you are in is plain text: clicking it should not take you to another page. */
+function Lang({code, here, tip}: {code: Locale; here: boolean; tip: string}) {
+  const label = code.toUpperCase()
+  if (here) return <span aria-current="true" data-tip={code === "ru" ? "Вы читаете по-русски" : "You are reading in English"} className="rounded px-1.5 py-0.5 text-foreground">{label}</span>
+  return (
+    <Link href={aboutHref(code)} hrefLang={code} data-tip={tip} className="rounded px-1.5 py-0.5 text-muted-foreground transition-colors hover:text-primary">
+      {label}
+    </Link>
   )
 }

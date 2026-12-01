@@ -2,6 +2,7 @@
 
 import {useState} from "react"
 import {Navigation} from "@/components/navigation"
+import {SiteFooter} from "@/components/site-footer"
 
 const particleSimulations = [
   {title: "Interactive Particle Field", src: "/particles/index.html"},
@@ -21,7 +22,7 @@ export default function ArtPage() {
       <Navigation/>
       <div className="flex flex-col gap-6 px-6 pb-24 pt-24 md:flex-row md:pt-28">
         {/* Sidebar */}
-        <aside className="w-full flex-shrink-0 md:w-64">
+        <aside className="order-last w-full flex-shrink-0 md:order-first md:w-64">
           <div className="sticky top-24 space-y-2">
             <a href="/showcase/cloth/index.html" data-tip="A cloth simulated live, full screen: drag the fabric, or cut a seam" className="block rounded-lg border border-border/60 bg-card/40 px-4 py-3 font-semibold text-foreground transition hover:border-primary/60 hover:bg-card/70">
               The mantle ↗
@@ -105,6 +106,7 @@ export default function ArtPage() {
           )}
         </div>
       </div>
+      <SiteFooter />
     </main>
   )
 }
