@@ -30,11 +30,17 @@ function Marked({tag, className}: {tag: keyof typeof shots; className: string}) 
 export function TaskShot() {
   return (
     <figure>
-      <div className="overflow-hidden rounded-lg border border-border bg-background">
+      {/* The picture of the form opens the form: on a phone it fills a whole screen, which then still leads somewhere. */}
+      <Link href="/contact" className="block overflow-hidden rounded-lg border border-border bg-background transition-colors hover:border-primary" aria-label="Open the Contact page">
         <Marked tag="laptop" className="hidden md:block" />
         <Marked tag="phone" className="md:hidden" />
-      </div>
-      <figcaption className="mt-2 text-xs text-muted-foreground">The Contact page, filled in from a case.</figcaption>
+      </Link>
+      <figcaption className="mt-2 text-xs text-muted-foreground">
+        The Contact page, filled in from a case.{" "}
+        <Link href="/contact" className="text-primary hover:underline">
+          Open it →
+        </Link>
+      </figcaption>
     </figure>
   )
 }
