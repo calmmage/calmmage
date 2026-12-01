@@ -14,6 +14,13 @@ import {tracks} from "@/lib/offer/tracks"
 /** All prices on hover of «From $100», so the jump down is a choice, not a guess. */
 const priceTip = tracks.map((t) => `${t.label}: ${t.hint}`).join("\n")
 
+/** The landing's sections below the offer, for the contents line under the buttons. */
+const contents = [
+  ["#proof", "Cases", "Three real builds: what was asked, what got built, what people said"],
+  ["#reviews", "Reviews", "What people said about working with me"],
+  ["#contact", "Contact", "Your task in a few words, or book a paid hour"],
+] as const
+
 /** His «You say what you want → my agents build it → you get repo + url + demo video», as three steps read left to right. */
 const flow = [
   {Icon: MessageSquareText, text: "You say what you want", tip: "On a call, or three lines on the Contact page"},
@@ -60,11 +67,12 @@ export function Hero() {
             <Image src="/wordmark.webp" alt="Petr Lavrov" width={1200} height={296} priority sizes="(min-width: 768px) 480px, 84vw" className="h-auto w-full [filter:drop-shadow(0_8px_22px_oklch(0.08_0.02_240/0.9))_brightness(0.92)]" />
           </h1>
           <p className="mt-3 text-xl font-medium leading-snug text-[oklch(0.83_0.02_235)] md:mt-4 md:text-2xl">We make it just work. For you.</p>
-          <p className="mt-3 text-[15px] leading-relaxed text-[oklch(0.78_0.02_235)] md:text-base">
-            <Cue
-              text="For people who have the money but no time to poke at AI and set it up. Or who already tried and found out it doesn't work the way they thought."
-              bold={["the money but no time", "doesn't work the way they thought"]}
-            />
+          {/* dont-shit-in-my-eyes «ONE LINERS»: who it is for in one line; his whole sentence one hover away */}
+          <p
+            className="mt-3 w-fit text-[15px] leading-relaxed text-[oklch(0.78_0.02_235)] md:text-base"
+            data-tip="For people who have the money but no time to poke at AI and set it up. Or who already tried and found out it doesn't work the way they thought."
+          >
+            <Cue text="For people with the money but no time for AI." bold={["the money but no time"]} />
           </p>
           <ol className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-[15px] text-[oklch(0.83_0.02_235)] md:w-max md:text-base">
             {flow.map(({Icon, text, strong, tip}, i) => (
@@ -95,10 +103,22 @@ export function Hero() {
             </Link>
           </div>
           <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] text-foreground/60">
-            <a href="#offer" data-tip={priceTip} className="text-[oklch(0.83_0.02_235)] hover:text-primary">
-              <span className="font-semibold text-foreground">From $100</span> · all prices ↓
-            </a>
-            <span data-tip="Before: Magic Leap ← Google ← Luxoft ← Yandex ← WorldQuant ← Moscow State University">Zurich · LLM engineer at Superlinear · before: Google, Magic Leap</span>
+            {/* dont-shit-in-my-eyes 4.4 «Table of content at the page start - with main action point sections»: the landing's
+                sections, headers only, each one click down */}
+            <span className="inline-flex flex-wrap items-baseline gap-x-1.5 text-[oklch(0.83_0.02_235)]">
+              <a href="#offer" data-tip={priceTip} className="hover:text-primary">
+                <span className="font-semibold text-foreground">From $100</span> · Services
+              </a>
+              {contents.map(([href, label, tip]) => (
+                <a key={href} href={href} data-tip={tip} className="hover:text-primary">
+                  · {label}
+                </a>
+              ))}
+              <span aria-hidden>↓</span>
+            </span>
+            <span data-tip="LLM engineer at Superlinear. Before: Magic Leap ← Google ← Luxoft ← Yandex ← WorldQuant ← Moscow State University">
+              Zurich · LLM engineer<span className="hidden md:inline"> at Superlinear</span> · before: Google, Magic Leap
+            </span>
           </p>
         </div>
       </div>

@@ -11,6 +11,8 @@ export type Service = {
   title: string
   price: string
   line: string
+  /** dont-shit-in-my-eyes «ONE LINERS»: shown at rest where `line` runs past two lines on a phone; `line` is its tooltip. */
+  short?: string
   get: string[]
   action: {label: string; href: string; external?: boolean}
 }
@@ -33,6 +35,7 @@ export const services: Service[] = [
     title: "Agent setup",
     price: "from $100",
     line: "I want to set up AI things for people. Mine is set up amazingly and it flies, and lots of people have theirs half set up or haven't even started.",
+    short: "I want to set up AI things for people. Mine is set up amazingly and it flies.",
     get: [
       "$100, one shot: we take your specs, feed them to an agent, a couple of fixes, and that's it",
       "$1,000, multi-agent: my personal agentic setup, the way it goes below",

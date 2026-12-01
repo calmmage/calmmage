@@ -15,7 +15,7 @@ export function Process() {
         Process
       </h2>
 
-      <div className="mt-4 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-10">
+      <div className="mt-4 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-10">
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-pen">You, now</p>
           <p className="mt-1.5 text-xl font-medium leading-snug text-foreground">{yourMove.now}</p>

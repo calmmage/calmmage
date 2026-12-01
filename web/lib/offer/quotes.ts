@@ -3,7 +3,8 @@
 
 import type {ServiceId} from "./services"
 
-export type Quote = {text: string; gloss?: string; by: string; service?: ServiceId}
+/** short: the strong part, shown at rest (dont-shit-in-my-eyes «ONE LINERS»); the whole quote is its tooltip. */
+export type Quote = {text: string; gloss?: string; short?: string; by: string; service?: ServiceId}
 
 export const quotes: Quote[] = [
   {
@@ -14,12 +15,14 @@ export const quotes: Quote[] = [
   },
   {
     text: "If you learn to set it up for ordinary people, I love you. This is expensive, but it's worth it.",
+    short: "This is expensive, but it's worth it.",
     by: "Brother, after I set up agents for our parents remotely",
     service: "agent-setup",
   },
   {
     text: "Вы — крутой специалист, и было очень ценно наблюдать за тем, как вы мыслите и подходите к работе. Я вообще пересмотрела взгляд на работу с ИИ",
     gloss: "Watching how you think and work was valuable. I completely changed my view of working with AI.",
+    short: "I completely changed my view of working with AI.",
     by: "Project collaborator",
     service: "consulting",
   },

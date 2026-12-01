@@ -13,13 +13,14 @@ export type OfferOption = {
   price: string
   title: string
   what?: string
+  short?: string
   when?: string
   action: Action
 }
 
 const step = (id: StepId): OfferOption => {
   const s = ladder.find((x) => x.id === id)!
-  return {key: s.id, price: s.price, title: s.title, what: s.what, when: s.when, action: s.action}
+  return {key: s.id, price: s.price, title: s.title, what: s.what, short: s.short, when: s.when, action: s.action}
 }
 
 const companion = extras.find((x) => x.id === "companion")!
@@ -75,12 +76,13 @@ export const tracks: Track[] = [
     lead: "I show you a lot: an overview of today's AI tech for what you ask. Or I point you to the right specialists.",
     options: [
       step("consultation"),
-      {key: "companion", price: companion.price, title: companion.title, what: companion.what, action: companion.action},
+      {key: "companion", price: companion.price, title: companion.title, what: companion.what, short: "A call once a week, any questions about AI.", action: companion.action},
       {
         key: "workshop",
         price: workshop.price,
         title: workshop.title,
         what: workshop.line,
+        short: "Already run several: for programmers, for business people.",
         action: workshop.action,
       },
     ],

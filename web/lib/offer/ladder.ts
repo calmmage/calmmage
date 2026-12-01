@@ -20,6 +20,8 @@ export type LadderStep = {
   price: string
   title: string
   what: string
+  /** dont-shit-in-my-eyes «ONE LINERS»: the card line; `what` (his whole sentence) is its tooltip. */
+  short?: string
   when?: string
   action: {label: string; href: string; external?: boolean}
 }
@@ -37,6 +39,7 @@ export const ladder: LadderStep[] = [
     price: "$100",
     title: "One shot",
     what: "We take your specs, feed them to an agent, a couple of fixes, and that's it.",
+    short: "Your specs, fed to an agent, a couple of fixes.",
     action: {label: "Send the task", href: "/contact?step=oneshot"},
   },
   {
@@ -44,6 +47,7 @@ export const ladder: LadderStep[] = [
     price: "500 CHF / hour",
     title: "Consultation",
     what: "LLM, automation, productivity. Software engineering, maths, physics.",
+    short: "LLM, automation, productivity.",
     action: {label: "Book the hour", href: booking.consultation, external: true},
   },
   {
@@ -51,6 +55,7 @@ export const ladder: LadderStep[] = [
     price: "$1,000",
     title: "Multi-agent",
     what: "I put all the materials into my agents and check that they made something good.",
+    short: "My agents build it, I check it's good.",
     action: {label: "Send the task", href: "/contact?step=multiagent"},
   },
   {
@@ -58,6 +63,7 @@ export const ladder: LadderStep[] = [
     price: "$10,000",
     title: "Personal attention",
     what: "I take your project and build it the same way I do my vibecoded projects for friends. Me live: on calls, on everything.",
+    short: "Me live: on calls, on everything.",
     action: {label: "Start the talk", href: "/contact?step=personal"},
   },
 ]

@@ -10,11 +10,10 @@ import {TelegramLogo} from "@/components/brand-icons"
 import {Mail} from "lucide-react"
 import {cn} from "@/lib/utils"
 
-/** Two groups of three side by side (build it for me · the rest), «Not sure yet» under them. */
-const place = [
-  "sm:col-start-1 sm:row-start-1", "sm:col-start-1 sm:row-start-2", "sm:col-start-1 sm:row-start-3",
-  "sm:col-start-2 sm:row-start-1", "sm:col-start-2 sm:row-start-2", "sm:col-start-2 sm:row-start-3",
-  "sm:col-start-1 sm:row-start-4",
+/** dont-shit-in-my-eyes 4.2 «each level of the grouping is 3-5 items max»: two named groups of three, «Not sure yet» under them. */
+const groups: {name: string; ids: ChoiceId[]}[] = [
+  {name: "I'll build it for you", ids: ["oneshot", "multiagent", "personal"]},
+  {name: "AI calls, a site, lectures", ids: ["companion", "site", "workshop"]},
 ]
 
 const field =
@@ -61,7 +60,10 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
         <span className="text-sm font-medium text-foreground">What you want</span>
         <textarea rows={3} data-tip="Goes into the email or Telegram draft as «What I want». Your words are enough" value={task} onChange={(e) => setTask(e.target.value)} className={cn(field, "mt-1.5")} placeholder="A bot that…, a site for…, an agent that…" />
       </label>
-      <div className="grid gap-4 sm:grid-cols-2">
+      {/* dont-shit-in-my-eyes 5.2 «Почему у тебя вообще несколько полей для ввода?»: one field at a time; the other two of his
+          three lines come in once the first one has words */}
+      {task.trim() || when || links ? (
+        <div className="swap-in grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="text-sm font-medium text-foreground">By when</span>
           <input data-tip="Goes into the draft as «By when»" value={when} onChange={(e) => setWhen(e.target.value)} className={cn(field, "mt-1.5")} placeholder="This week, by March…" />
@@ -70,31 +72,21 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
           <span className="text-sm font-medium text-foreground">What you have now</span>
           <input data-tip="Goes into the draft as «What I have now». Paste links; attach files in the mail itself" value={links} onChange={(e) => setLinks(e.target.value)} className={cn(field, "mt-1.5")} placeholder="Links, files, a screenshot" />
         </label>
-      </div>
+        </div>
+      ) : null}
 
       <fieldset>
         <legend className="text-sm font-medium text-foreground">What you are after</legend>
-        {/* option rows, not chips: two groups of three, then «Not sure yet» */}
-        <div className="mt-1.5 grid gap-x-4 sm:grid-cols-2">
-          {choices.map((c, i) => (
-            <button
-              key={c.id}
-              type="button"
-              role="radio"
-              aria-checked={step === c.id}
-              data-tip={c.next}
-              onClick={() => setStep(c.id)}
-              className={cn(
-                "group flex min-h-10 items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors duration-100 md:min-h-8",
-                place[i],
-                step === c.id ? "bg-primary/12 text-foreground" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
-              )}
-            >
-              <span className={cn("h-3 w-3 shrink-0 rounded-full border transition-colors", step === c.id ? "border-primary bg-primary" : "border-foreground/35 group-hover:border-foreground/60")} aria-hidden />
-              <span className="flex-1">{c.title}</span>
-              <span className="font-mono text-xs text-muted-foreground">{c.price}</span>
-            </button>
+        <div className="mt-1.5 grid gap-x-4 gap-y-2 sm:grid-cols-2">
+          {groups.map((g) => (
+            <div key={g.name} role="group" aria-label={g.name}>
+              <p className="px-2 pb-0.5 text-xs text-foreground/40">{g.name}</p>
+              {g.ids.map((id) => choices.find((c) => c.id === id)).map((c) => (c ? <Choice key={c.id} c={c} on={step === c.id} pick={setStep} /> : null))}
+            </div>
           ))}
+          <div className="sm:col-span-2 sm:w-[calc(50%-0.5rem)]">
+            <Choice c={choices.find((c) => c.id === "unsure")!} on={step === "unsure"} pick={setStep} />
+          </div>
         </div>
       </fieldset>
 
@@ -121,5 +113,28 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
         <textarea readOnly rows={8} value={plain} className={cn(field, "font-mono text-sm")} onFocus={(e) => e.currentTarget.select()} />
       )}
     </form>
+  )
+}
+
+type Choice = (typeof choices)[number]
+
+/** One option row: its dot, its name and price; what happens after it on hover. */
+function Choice({c, on, pick}: {c: Choice; on: boolean; pick: (id: ChoiceId) => void}) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={on}
+      data-tip={c.next}
+      onClick={() => pick(c.id)}
+      className={cn(
+        "group flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors duration-100 md:min-h-8",
+        on ? "bg-primary/12 text-foreground" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
+      )}
+    >
+      <span className={cn("h-3 w-3 shrink-0 rounded-full border transition-colors", on ? "border-primary bg-primary" : "border-foreground/35 group-hover:border-foreground/60")} aria-hidden />
+      <span className="flex-1">{c.title}</span>
+      <span className="font-mono text-xs text-muted-foreground">{c.price}</span>
+    </button>
   )
 }

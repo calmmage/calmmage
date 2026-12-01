@@ -16,7 +16,7 @@ export function hostOf(url: string): string {
 
 /** The full title and who it was for: what the one-line row leaves to the tooltip. */
 export const caseTip = (c: Case) =>
-  `${c.title}\nFor: ${c.for}${c.outcome ? `\n${c.outcome}` : ""}${c.gloss && c.quote ? `\n«${c.quote}»` : ""}`
+  `${c.title}\nFor: ${c.for}${c.outcome ? `\n${c.outcome}` : ""}${c.quote ? `\n«${c.gloss ?? c.quote}»` : ""}`
 
 /** One case on the landing (design-code: one line per item, extras on hover).
  * Line 1: the name and the rest of the title, cut to one line. Line 2: state · how long · outcome · live link.
@@ -45,8 +45,8 @@ export function CaseRow({c, thumb}: {c: Case; thumb?: boolean}) {
         </div>
       </div>
       {c.quote ? (
-        <blockquote className="border-l-2 border-primary/40 pl-3 text-sm leading-snug">
-          <p className="line-clamp-3 text-foreground/85">&quot;{c.gloss ?? c.quote}&quot;</p>
+        <blockquote className="border-l-2 border-primary/40 pl-3 text-sm leading-snug" data-tip={c.gloss ? `${c.gloss}\n«${c.quote}»` : c.quote}>
+          <p className="line-clamp-2 text-foreground/85">&quot;{c.gloss ?? c.quote}&quot;</p>
           <footer className="mt-1 text-xs text-muted-foreground">{c.by}</footer>
         </blockquote>
       ) : (

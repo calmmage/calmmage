@@ -74,7 +74,9 @@ export function OfferTracks() {
               <Involvement k={o.key} />
               {o.what && (
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  <Cue text={o.what} bold={stepBold[o.key as keyof typeof stepBold]} />
+                  <span data-tip={o.short ? o.what : undefined}>
+                    <Cue text={o.short ?? o.what} bold={stepBold[o.key as keyof typeof stepBold]} />
+                  </span>
                 </p>
               )}
               {o.when && <p className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">{o.when}</p>}

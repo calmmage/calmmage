@@ -10,8 +10,9 @@ const quiet = "inline-flex min-h-10 items-center gap-1.5 text-sm font-medium tex
  * Enter or «Continue» opens /contact with the task typed in (plain GET: works without JS). The paid hour and Telegram sit beside it. */
 export function ContactCta() {
   return (
-    <section id="contact">
-      <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-14">
+    <section id="contact" className="scroll-mt-16">
+      <div className="mx-auto max-w-6xl px-5 pb-10 pt-2 md:px-6 md:pb-14">
+        <div className="mb-8 h-px bg-border/50 md:mb-10" aria-hidden />
         <h2 className="w-max text-2xl font-semibold tracking-tight text-foreground md:text-3xl" data-tip={policyTip}>Contact</h2>
         <form action="/contact" method="get" className="mt-4 flex max-w-2xl gap-2">
           <label className="sr-only" htmlFor="cta-task">

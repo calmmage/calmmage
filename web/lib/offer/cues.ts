@@ -19,11 +19,11 @@ export const leadBold: Record<Track["id"], string[]> = {
 
 /** Per option on the landing and the contact form: the phrase that says what you get. */
 export const stepBold: Partial<Record<StepId | "companion" | "workshop" | "unsure", string[]>> = {
-  oneshot: ["feed them to an agent"],
-  multiagent: ["check that they made something good"],
-  personal: ["Me live: on calls, on everything."],
+  oneshot: ["feed them to an agent", "fed to an agent"],
+  multiagent: ["check that they made something good", "I check it's good"],
+  personal: ["Me live: on calls, on everything.", "Me live:"],
   consultation: ["LLM, automation, productivity."],
-  companion: ["a call once a week", "One demo / prototype / feature."],
+  companion: ["a call once a week", "One demo / prototype / feature.", "A call once a week"],
   workshop: ["for programmers, for business people"],
   unsure: ["the price from how much of me it needs"],
 }
@@ -55,7 +55,7 @@ export const serviceBold: Record<ServiceId, string[]> = {
   consulting: ["LLM, automation, productivity."],
   "agent-setup": ["Mine is set up amazingly and it flies"],
   turnkey: ["the same way I do my vibecoded projects for friends"],
-  companion: ["a call once a week", "One demo / prototype / feature."],
+  companion: ["a call once a week", "One demo / prototype / feature.", "A call once a week"],
   site: ["do you have a website? Want one?"],
   workshop: ["I've already run several on AI"],
 }

@@ -14,7 +14,7 @@ export function ServiceBlock({service: s}: {service: Service}) {
   const shown = chipsShown(behind.length)
   const Icon = serviceIcon[s.id]
   return (
-    <article id={s.id} className="grid scroll-mt-20 gap-3 py-6 md:grid-cols-[14rem_1fr] md:gap-10">
+    <article id={s.id} className="grid scroll-mt-20 gap-3 py-6 md:grid-cols-[16rem_1fr] md:gap-10">
       <div>
         <h3 className="flex items-start gap-2 text-lg font-semibold text-foreground">
           <Icon className="mt-[5px] h-[18px] w-[18px] shrink-0 text-primary" aria-hidden />
@@ -33,7 +33,9 @@ export function ServiceBlock({service: s}: {service: Service}) {
       </div>
       <div>
         <p className="text-[15px] leading-relaxed text-foreground/80">
-          <Cue text={s.line} bold={serviceBold[s.id]} />
+          <span data-tip={s.short ? s.line : undefined}>
+            <Cue text={s.short ?? s.line} bold={serviceBold[s.id]} />
+          </span>
         </p>
         <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
           {s.get.map((g) => (

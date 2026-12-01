@@ -7,6 +7,7 @@ import {copy} from "@/lib/i18n"
 import {site} from "@/lib/site"
 import {TipLayer} from "@/components/tip-layer"
 import {PageSwipe} from "@/components/nav/page-swipe"
+import {LandingGlow} from "@/components/landing-glow"
 import "./globals.css"
 
 const en = copy.en
@@ -47,6 +48,7 @@ export default function RootLayout({
         {children}
         <TipLayer />
         <PageSwipe />
+        <LandingGlow />
         <Analytics />
       </body>
     </html>

@@ -3,6 +3,7 @@ import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {ServiceBlock} from "@/components/services/service-block"
 import {Process} from "@/components/services/process"
+import {ServicesContents} from "@/components/services/contents"
 import {objections, services, type ServiceId} from "@/lib/offer/services"
 import {tracks} from "@/lib/offer/tracks"
 import {MessageCircleQuestion} from "lucide-react"
@@ -29,6 +30,7 @@ export function ServicesView() {
         >
           Services
         </h1>
+        <ServicesContents />
 
         {groups.map((g) => {
           const Icon = trackIcon[g.track]
@@ -48,7 +50,7 @@ export function ServicesView() {
         <Process />
 
         <section aria-labelledby="doubts" className="mt-12">
-          <h2 id="doubts" className="text-lg font-semibold text-foreground">Objections</h2>
+          <h2 id="doubts" className="scroll-mt-20 text-lg font-semibold text-foreground">Objections</h2>
           <dl className="mt-3 grid gap-6 md:grid-cols-3">
             {objections.map((o) => (
               <div key={o.q} className="hover-row">
