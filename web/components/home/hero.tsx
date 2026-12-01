@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 md:items-center md:pb-0">
       <HeroDemo />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/75 via-45% to-transparent to-75% md:bg-transparent md:bg-[radial-gradient(ellipse_at_15%_50%,oklch(0.08_0.02_240/0.9),transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/75 via-45% to-transparent to-75% md:bg-transparent md:bg-[radial-gradient(ellipse_at_18%_55%,oklch(0.08_0.02_240/0.92),oklch(0.08_0.02_240/0.55)_38%,transparent_68%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 [text-shadow:0_1px_16px_oklch(0.08_0.02_240/0.95)]">
