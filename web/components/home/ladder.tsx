@@ -1,5 +1,5 @@
 import Link from "next/link"
-import {ladder, ladderRule} from "@/lib/offer/ladder"
+import {extras, ladder, ladderRule} from "@/lib/offer/ladder"
 
 /** b) The product offering as one ladder: free → $10,000, each step with its own next action. */
 export function Ladder() {
@@ -41,6 +41,35 @@ export function Ladder() {
           </li>
         ))}
       </ol>
+
+      <h3 className="mt-14 text-sm font-medium uppercase tracking-wider text-muted-foreground">Also</h3>
+      <ul className="mt-4 grid gap-4 md:grid-cols-2">
+        {extras.map((x) => (
+          <li key={x.id} className="flex flex-col rounded-xl border border-border p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h4 className="text-lg font-medium text-foreground">{x.title}</h4>
+              <p className="text-xl font-semibold text-foreground">{x.price}</p>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{x.what}</p>
+            {x.tiers && (
+              <dl className="mt-4 grid grid-cols-3 gap-2 text-sm">
+                {x.tiers.map((t) => (
+                  <div key={t.price} className="rounded-lg bg-card/60 px-3 py-2">
+                    <dt className="font-semibold text-foreground">{t.price}</dt>
+                    <dd className="text-xs text-muted-foreground">{t.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <Link
+              href={x.action.href}
+              className="mt-5 inline-flex h-11 items-center justify-center self-start rounded-lg bg-primary/15 px-5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              {x.action.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
 
       <Link
         href="/services"

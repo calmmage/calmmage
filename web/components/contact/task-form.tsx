@@ -8,6 +8,8 @@ const choices = [
   {id: "oneshot", label: "One shot · $100"},
   {id: "multiagent", label: "Multi-agent · $1,000"},
   {id: "personal", label: "Personal attention · $10,000"},
+  {id: "companion", label: "AI companion · $1,000 / month"},
+  {id: "site", label: "A website · from 500 CHF"},
   {id: "workshop", label: "Team workshop"},
   {id: "unsure", label: "Not sure yet"},
 ] as const

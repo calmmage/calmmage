@@ -1,5 +1,6 @@
 // The value ladder: Petr's own prices and words.
 // $100 / $1,000 / $10,000 tiers: his brief, 27 Oct 2026. 500 CHF / hour: live on petrlavrov.com.
+// Companion and websites: his notes of 27 Nov 2026, published on his answer of 1 Dec 2026.
 
 export const booking = {
   consultation: "https://calendar.app.google/EXZSvf6pPzS6i9AK8",
@@ -59,6 +60,38 @@ export const ladder: LadderStep[] = [
     what: "I take your project the way I take projects for friends: vision call, build, demo, hand-over and a month of fixes.",
     when: "Weeks, agreed up front",
     action: {label: "Start the talk", href: "/contact?step=personal"},
+  },
+]
+
+export type Extra = {
+  id: "companion" | "site"
+  title: string
+  price: string
+  what: string
+  tiers?: {price: string; label: string}[]
+  action: {label: string; href: string}
+}
+
+/** Beside the ladder: a monthly companion and websites at three sizes. */
+export const extras: Extra[] = [
+  {
+    id: "companion",
+    title: "AI companion",
+    price: "$1,000 / month",
+    what: "Like a friend who knows AI: a call every week, any question about AI, and one demo, prototype or feature.",
+    action: {label: "Start the talk", href: "/contact?step=companion"},
+  },
+  {
+    id: "site",
+    title: "A website",
+    price: "from 500 CHF",
+    what: "For your practice, studio or project. You say what it is for; agents build it, I check it.",
+    tiers: [
+      {price: "500 CHF", label: "from one prompt"},
+      {price: "2,000 CHF", label: "with your changes"},
+      {price: "5,000 CHF", label: "a big site"},
+    ],
+    action: {label: "Ask for a site", href: "/contact?step=site"},
   },
 ]
 

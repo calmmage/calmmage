@@ -24,7 +24,7 @@ export function CaseList() {
   const shown = filter === "all" ? cases : cases.filter((c) => c.services.includes(filter))
   const tabs: {id: ServiceId | "all"; label: string; n: number}[] = [
     {id: "all", label: "All", n: cases.length},
-    ...services.map((s) => ({id: s.id, label: s.title, n: cases.filter((c) => c.services.includes(s.id)).length})),
+    ...services.map((s) => ({id: s.id, label: s.title, n: cases.filter((c) => c.services.includes(s.id)).length})).filter((t) => t.n > 0),
   ]
 
   return (

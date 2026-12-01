@@ -1,6 +1,6 @@
 // Services, how working with Petr goes, real objections. Source: offering data, 27 Oct 2026.
 
-export type ServiceId = "consulting" | "agent-setup" | "turnkey" | "workshop"
+export type ServiceId = "consulting" | "agent-setup" | "turnkey" | "companion" | "site" | "workshop"
 
 export type Service = {
   id: ServiceId
@@ -47,6 +47,22 @@ export const services: Service[] = [
       "Timeline agreed up front",
     ],
     action: {label: "Start the talk", href: "/contact?step=personal"},
+  },
+  {
+    id: "companion",
+    title: "AI companion",
+    price: "$1,000 / month",
+    line: "Like a friend who knows AI, on call every week.",
+    get: ["A call every week", "Any question about AI", "One demo, prototype or feature"],
+    action: {label: "Start the talk", href: "/contact?step=companion"},
+  },
+  {
+    id: "site",
+    title: "A website",
+    price: "500 · 2,000 · 5,000 CHF",
+    line: "For your practice, studio or project.",
+    get: ["500 CHF: a site from one prompt", "2,000 CHF: with your changes", "5,000 CHF: a big site"],
+    action: {label: "Ask for a site", href: "/contact?step=site"},
   },
   {
     id: "workshop",
