@@ -49,3 +49,6 @@ WARP.md
 
 # planner trajectory: local only (repo is public)
 /trajectory/
+
+# after-build journey reports stay local
+journey/
