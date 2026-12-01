@@ -1,0 +1,29 @@
+// What people said, not tied to one case. Roles only, no names.
+
+export type Quote = {text: string; gloss?: string; by: string}
+
+export const quotes: Quote[] = [
+  {
+    text: "Ты видишь на самом деле всё, что происходит на самом переднем крае",
+    gloss: "You actually see everything that happens at the very frontier.",
+    by: "Venture investor, London",
+  },
+  {
+    text: "If you learn to set it up for ordinary people, I love you. This is expensive, but it's worth it.",
+    by: "Brother, after I set up agents for our parents remotely",
+  },
+  {
+    text: "Вы — крутой специалист, и было очень ценно наблюдать за тем, как вы мыслите и подходите к работе. Я вообще пересмотрела взгляд на работу с ИИ",
+    gloss: "Watching how you think and work was valuable. I completely changed my view of working with AI.",
+    by: "Project collaborator",
+  },
+  {
+    text: "Вот хочу новый AI-проект сделать, кого поставить? Ну, Петю, давай спросим у него.",
+    gloss: "I want to do a new AI project, who do we put on it? Petya. Let's ask him.",
+    by: "Friend, on a group call",
+  },
+  {
+    text: "It was really nice working with you and thank you for all the tips and hours spent on learning Taskflow!",
+    by: "Program Manager, Google Zurich",
+  },
+]

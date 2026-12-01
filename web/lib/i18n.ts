@@ -1,7 +1,7 @@
 export const locales = ["en", "ru"] as const
 export type Locale = (typeof locales)[number]
 
-export type NavKey = "home" | "blog" | "projects" | "art" | "about"
+export type NavKey = "services" | "work" | "contact" | "blog" | "art" | "about"
 
 export type LifeIconKey =
   | "reading"
@@ -15,11 +15,12 @@ export type LifeIconKey =
   | "yoga"
 
 export const navItems: {key: NavKey; href: string}[] = [
-  {key: "home", href: "/"},
-  {key: "blog", href: "/blog"},
-  {key: "projects", href: "/projects"},
-  {key: "art", href: "/art"},
+  {key: "services", href: "/services"},
+  {key: "work", href: "/work"},
   {key: "about", href: "/about"},
+  {key: "art", href: "/art"},
+  {key: "blog", href: "/blog"},
+  {key: "contact", href: "/contact"},
 ]
 
 type LifeItem = {
@@ -109,14 +110,15 @@ export const copy: Record<Locale, Copy> = {
       {icon: "yoga", label: "Yoga23"},
     ],
     nav: {
-      home: "Home",
+      services: "Services",
+      work: "Work",
+      contact: "Contact",
       blog: "Blog",
-      projects: "Projects",
       art: "Art",
       about: "About",
     },
     ogTitle: "Petr Lavrov",
-    ogDescription: "Engineer in Zurich · Superlinear. Curious? Book a chat.",
+    ogDescription: "I set up AI agents so they do real work. Services, real cases, and how to start.",
   },
   ru: {
     name: "Петр Лавров",
@@ -180,9 +182,10 @@ export const copy: Record<Locale, Copy> = {
       {icon: "yoga", label: "Yoga23"},
     ],
     nav: {
-      home: "Главная",
+      services: "Услуги",
+      work: "Кейсы",
+      contact: "Связаться",
       blog: "Блог",
-      projects: "Проекты",
       art: "Арт",
       about: "Обо мне",
     },

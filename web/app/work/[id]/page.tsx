@@ -1,0 +1,84 @@
+import type {Metadata} from "next"
+import Link from "next/link"
+import {notFound} from "next/navigation"
+import {Navigation} from "@/components/navigation"
+import {SiteFooter} from "@/components/site-footer"
+import {formatMonth, hostOf} from "@/components/work/case-row"
+import {caseById, cases} from "@/lib/offer/cases"
+import {services} from "@/lib/offer/services"
+
+export function generateStaticParams() {
+  return cases.map((c) => ({id: c.id}))
+}
+
+export function generateMetadata({params}: {params: {id: string}}): Metadata {
+  const c = caseById(params.id)
+  return c ? {title: c.title, description: c.outcome ?? c.built} : {}
+}
+
+/** e) Proof: one case. */
+export default function CasePage({params}: {params: {id: string}}) {
+  const c = caseById(params.id)
+  if (!c) notFound()
+  const its = services.filter((s) => c.services.includes(s.id))
+  const rows = [
+    {k: "For", v: c.for},
+    {k: "Built", v: c.built},
+    {k: "Hard part", v: c.hard},
+    {k: "Outcome", v: c.outcome},
+  ].filter((r) => r.v)
+
+  return (
+    <main className="min-h-screen bg-background">
+      <Navigation />
+      <article className="mx-auto max-w-3xl px-6 pb-24 pt-28 md:pt-36">
+        <Link href="/work" className="text-sm text-muted-foreground hover:text-primary">
+          ← All cases
+        </Link>
+        <p className="mt-8 font-mono text-xs text-muted-foreground">{formatMonth(c.date)}</p>
+        <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-4xl">{c.title}</h1>
+
+        <dl className="mt-10 space-y-6">
+          {rows.map((r) => (
+            <div key={r.k} className="grid gap-1 md:grid-cols-[8rem_1fr] md:gap-6">
+              <dt className="text-sm text-muted-foreground">{r.k}</dt>
+              <dd className="leading-relaxed text-foreground/90">{r.v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {c.quote ? (
+          <blockquote className="mt-12 border-l-2 border-primary pl-5">
+            <p className="text-xl leading-relaxed text-foreground">«{c.quote}»</p>
+            {c.gloss ? <p className="mt-2 text-muted-foreground">{c.gloss}</p> : null}
+            <footer className="mt-3 text-sm text-muted-foreground">{c.by}</footer>
+          </blockquote>
+        ) : null}
+
+        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+          {c.live ? (
+            <a href={c.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-medium text-foreground hover:border-primary hover:text-primary">
+              Open {hostOf(c.live)} ↗
+            </a>
+          ) : null}
+          <Link href="/contact" className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90">
+            Start something like this
+          </Link>
+        </div>
+
+        <p className="mt-10 text-sm text-muted-foreground">
+          Service:{" "}
+          {its.map((s, i) => (
+            <span key={s.id}>
+              {i > 0 ? " · " : null}
+              <Link href={`/services#${s.id}`} className="text-primary hover:underline">
+                {s.title}
+              </Link>
+            </span>
+          ))}
+        </p>
+      </article>
+      <SiteFooter />
+    </main>
+  )
+}
