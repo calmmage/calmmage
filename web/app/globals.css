@@ -96,3 +96,8 @@
         url("/hero-poster.jpg") center / cover no-repeat,
         oklch(0.08 0.02 240);
 }
+
+/* Lev's site-compat: the canvas carries the poster too, so it is never empty without 3D */
+.demoscene-poster canvas {
+    background: inherit;
+}
