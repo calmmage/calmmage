@@ -150,7 +150,7 @@ export function CaseList() {
         </div>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-20">{current ? <CasePreview c={current} /> : null}</div>
+          <div className="sticky top-20">{current ? <CasePreview key={current.id} c={current} /> : null}</div>
         </aside>
       </div>
       <ListNext filter={filter} />

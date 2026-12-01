@@ -1,23 +1,15 @@
 import Link from "next/link"
 import type {DemoInfo} from "@/components/demoscene/catalog"
+import {LabFilm} from "./lab-film"
 
 /** One direction: its film loops muted; the live piece is one click away. */
 export function LabCard({demo, isHero}: {demo: DemoInfo; isHero: boolean}) {
   return (
     <article id={demo.slug} className="flex scroll-mt-24 flex-col">
-      <Link href={`/lab/${demo.slug}`} data-tip={`How it is made: ${demo.stack}\nClick: open it live, full screen`} className="lift group relative block overflow-hidden rounded-xl border border-border bg-black">
-        <video
-          className="aspect-video w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-          src={`/lab/films/${demo.slug}.mp4`}
-          poster={`/demoscene/${demo.slug}.jpg`}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
+      <Link href={`/lab/${demo.slug}`} data-tip={`How it is made: ${demo.stack}\nClick: open it live, full screen`} className="lift group relative block overflow-hidden rounded-lg border border-border bg-black">
+        <LabFilm slug={demo.slug} />
         {isHero && (
-          <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
+          <span className="absolute left-3 top-3 rounded bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
             On the home page now
           </span>
         )}
@@ -35,14 +27,14 @@ export function LabCard({demo, isHero}: {demo: DemoInfo; isHero: boolean}) {
         <Link
           href={`/lab/${demo.slug}`}
           data-tip={`Full screen, live in your browser. ${demo.hint}`}
-          className="inline-flex h-11 items-center justify-center rounded-lg bg-primary/15 px-5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="inline-flex h-11 items-center justify-center rounded-md md:h-9 bg-primary/15 px-4 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           Open it live
         </Link>
         <a
           href={`/?demo=${demo.slug}`}
           data-tip={`The home page with ${demo.title} behind the text`}
-          className="inline-flex h-11 items-center justify-center rounded-lg border border-foreground/25 px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/50"
+          className="inline-flex h-11 items-center justify-center rounded-md md:h-9 border border-foreground/25 px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground/50"
         >
           See it on the home page
         </a>

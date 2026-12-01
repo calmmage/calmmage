@@ -14,10 +14,10 @@ export default function NotFound() {
           This page isn&apos;t here
         </h1>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Link href="/work" data-tip="What was asked, what got built, what people said" className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-7 font-medium text-primary-foreground hover:bg-primary/90">
+          <Link href="/work" data-tip="What was asked, what got built, what people said" className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium md:h-10 text-primary-foreground hover:bg-primary/90">
             See the cases
           </Link>
-          <Link href="/contact" data-tip={formTip} className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-7 font-medium text-foreground hover:border-primary hover:text-primary">
+          <Link href="/contact" data-tip={formTip} className="inline-flex h-11 items-center justify-center rounded-md border border-border px-5 text-sm font-medium md:h-10 text-foreground hover:border-primary hover:text-primary">
             Tell me your task
           </Link>
         </div>

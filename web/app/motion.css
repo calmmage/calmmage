@@ -87,3 +87,23 @@
 .hover-row .dim-until-hover:is(a, button):active {
     opacity: 0.72;
 }
+
+/* A pane whose content follows the pointer (the /work preview): the next case settles in over 140 ms instead of popping.
+   From 0.5, not 0: running the pointer down the list must not strobe. */
+@keyframes swap-in {
+    from { opacity: 0.5; translate: 0 2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .swap-in { animation: swap-in 140ms var(--e-out); }
+}
+
+/* «100+ times a day … No animation. Ever.» (Emil Kowalski, via his saved reels): whatever the keyboard starts — T for the
+   hero text, ↑↓ in the cases, ←→ on the offer — changes at once. components/tip-layer.tsx sets data-input. */
+[data-input="keys"] *,
+[data-input="keys"] *::before,
+[data-input="keys"] *::after {
+    transition-duration: 0ms !important;
+}
+[data-input="keys"] .swap-in {
+    animation: none;
+}

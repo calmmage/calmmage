@@ -29,7 +29,7 @@ export function CaseRow({c, thumb}: {c: Case; thumb?: boolean}) {
         <div className="min-w-0">
           <h3 className="truncate text-base font-medium text-foreground" data-tip={caseTip(c)}>
             <Link href={`/work/${c.id}`} className="after:absolute after:inset-0">
-              <span className="group-hover:text-primary">{shortTitle(c)}</span>
+              <span className="transition-colors duration-150 ease-out group-hover:text-primary">{shortTitle(c)}</span>
               {restTitle(c) ? <span className="font-normal text-muted-foreground">: {restTitle(c)}</span> : null}
             </Link>
           </h3>

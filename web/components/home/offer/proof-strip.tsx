@@ -48,8 +48,8 @@ export function ProofStrip({track}: {track: Track}) {
               data-tip={actionTip({href: `/work/${c.id}`})}
               className="lift group flex h-full flex-col gap-1.5 rounded-md border border-border px-3 py-2"
             >
-              <span className="text-sm font-medium text-foreground group-hover:text-primary">
-                {shortTitle(c)} <span aria-hidden className="text-muted-foreground group-hover:text-primary">→</span>
+              <span className="text-sm font-medium text-foreground transition-colors duration-150 ease-out group-hover:text-primary">
+                {shortTitle(c)} <span aria-hidden className="text-muted-foreground transition-colors duration-150 ease-out group-hover:text-primary">→</span>
               </span>
               <CaseState c={c} />
             </Link>

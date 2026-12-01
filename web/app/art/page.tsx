@@ -67,7 +67,7 @@ export default function ArtPage() {
               {particleSimulations.map((demo) => (
                 <div
                   key={demo.title}
-                  className="lift rounded-2xl border border-border/60 bg-card/40 p-4 backdrop-blur hover:bg-card/70"
+                  className="lift rounded-lg border border-border/60 bg-card/40 p-4 backdrop-blur hover:bg-card/70"
                 >
                   <button
                     onClick={() => setSelectedDemo(demo.title)}
@@ -76,7 +76,7 @@ export default function ArtPage() {
                   >
                     {demo.title}
                   </button>
-                  <div className="overflow-hidden rounded-xl border border-border/60 bg-background/60 aspect-square">
+                  <div className="overflow-hidden rounded-md border border-border/60 bg-background/60 aspect-square">
                     <iframe
                       title={demo.title}
                       src={demo.src}
@@ -90,9 +90,9 @@ export default function ArtPage() {
             </div>
           ) : (
             // Single demo view
-            <div className="rounded-2xl border border-border/60 bg-card/40 p-6 backdrop-blur">
+            <div className="rounded-lg border border-border/60 bg-card/40 p-6 backdrop-blur">
               <h2 className="mb-6 text-2xl font-semibold text-foreground">{selectedDemo}</h2>
-              <div className="overflow-hidden rounded-xl border border-border/60 bg-background/60">
+              <div className="overflow-hidden rounded-md border border-border/60 bg-background/60">
                 <iframe
                   title={selectedDemo}
                   src={particleSimulations.find((d) => d.title === selectedDemo)?.src}

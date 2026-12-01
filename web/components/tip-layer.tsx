@@ -74,8 +74,15 @@ export function TipLayer() {
     const tipOf = (t: EventTarget | null) =>
       t instanceof Element ? (t.closest("[data-tip]") as HTMLElement | null) : null
 
+    // basic-visual-decency 2.4: what is started from the keyboard does not animate (app/motion.css `[data-input="keys"]`)
+    const root = document.documentElement
+    const input = (how: "keys" | "pointer") => {
+      if (root.dataset.input !== how) root.dataset.input = how
+    }
+    const onMove = () => input("pointer")
     const onDown = (e: PointerEvent) => {
       lastPointer = e.pointerType || "mouse"
+      input("pointer")
     }
     const onOver = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return
@@ -105,10 +112,12 @@ export function TipLayer() {
       if (el && el.matches(":focus-visible") && !el.matches("input, textarea")) show(el)
     }
     const onKey = (e: KeyboardEvent) => {
+      if (!["Shift", "Control", "Alt", "Meta"].includes(e.key)) input("keys")
       if (e.key === "Escape") hide()
     }
 
     document.addEventListener("pointerdown", onDown, true)
+    document.addEventListener("pointermove", onMove, {passive: true})
     document.addEventListener("pointerover", onOver)
     document.addEventListener("pointerout", onOut)
     document.addEventListener("click", onClick, true)
@@ -119,6 +128,7 @@ export function TipLayer() {
     window.addEventListener("resize", hide)
     return () => {
       document.removeEventListener("pointerdown", onDown, true)
+      document.removeEventListener("pointermove", onMove)
       document.removeEventListener("pointerover", onOver)
       document.removeEventListener("pointerout", onOut)
       document.removeEventListener("click", onClick, true)

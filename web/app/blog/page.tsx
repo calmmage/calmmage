@@ -49,7 +49,7 @@ export default function BlogPage() {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="lift block rounded-2xl border border-border/60 bg-card/40 p-6 text-left hover:bg-card/70"
+                  className="lift block rounded-lg border border-border/60 bg-card/40 p-6 text-left hover:bg-card/70"
                 >
                   <h3 className="text-xl font-semibold text-foreground">{post.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{post.date}</p>
@@ -85,7 +85,7 @@ export default function BlogPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-tip={feed.description}
-                className="lift hover-row block rounded-2xl border border-border/60 bg-card/40 p-6 text-left hover:bg-card/70"
+                className="lift hover-row block rounded-lg border border-border/60 bg-card/40 p-6 text-left hover:bg-card/70"
               >
                 <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground">
                   {feed.logo}

@@ -8,7 +8,7 @@ import {hostOf} from "./case-row"
 /** Right pane of /work (design-code «List left, preview right»): the case the pointer or ↑↓ is on, whole, without leaving the list. */
 export function CasePreview({c}: {c: Case}) {
   return (
-    <article className="rounded-lg border border-border bg-card/40 p-4" aria-live="polite">
+    <article className="swap-in rounded-lg border border-border bg-card/40 p-4" aria-live="polite">
       <h2 className="text-base font-medium leading-snug text-foreground">
         {shortTitle(c)}
         {restTitle(c) ? <span className="font-normal text-muted-foreground">: {restTitle(c)}</span> : null}
