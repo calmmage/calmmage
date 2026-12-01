@@ -10,6 +10,7 @@ import {TelegramLogo} from "@/components/brand-icons"
 import {Mail} from "lucide-react"
 import {cn} from "@/lib/utils"
 import {logEvent} from "@/lib/log/client"
+import {SwapLabel} from "@/components/swap-label"
 
 /** dont-shit-in-my-eyes 4.2 «each level of the grouping is 3-5 items max»: two named groups of three, «Not sure yet» under them. */
 const groups: {name: string; ids: ChoiceId[]}[] = [
@@ -141,7 +142,7 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
           Send ↗
         </a>
         <button type="button" onClick={copy} data-tip="No mail app? Copy the text and send it from anywhere." className={outline}>
-          {copied === "ok" ? "Copied ✓" : "Copy the text"}
+          <SwapLabel on={copied === "ok"} idle="Copy the text" done="Copied ✓" />
         </button>
       </div>
       {sent && (

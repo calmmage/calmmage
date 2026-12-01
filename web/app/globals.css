@@ -44,8 +44,11 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
+    /* basic-visual-decency 4.2 «BETTER FONTS!!!» + 4.3 «LOOKS LIKE AN APPLE PRODUCT» (node 15): the face of his role models,
+       the Calm widget and Calm Dashboards (SwiftUI, SF Pro), wherever the system has it; Geist (the Next.js default) only
+       as the fallback on Windows / Android. */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-geist-sans), system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", var(--font-geist-mono), Menlo, monospace;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-pen: var(--pen);
@@ -114,7 +117,7 @@
     border-radius: 6px;
     background: oklch(0.94 0.01 240);
     color: oklch(0.16 0.02 240);
-    font: 500 12.5px/1.4 var(--font-geist-sans), system-ui, sans-serif;
+    font: 500 12.5px/1.4 var(--font-sans);
     white-space: pre-line;
     pointer-events: none;
     box-shadow: 0 6px 24px oklch(0 0 0 / 0.45);

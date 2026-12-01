@@ -47,6 +47,15 @@
         transition-duration: var(--t-press);
     }
 
+    /* Buttons too: «glow border … ON ALL elements» (node 15, after-build web-ea82df r2). A 1 px raise, never a shove. */
+    :where(a[href], button, [role="button"]):is(.inline-flex):is(.h-8, .h-9, .h-10, .h-11, .h-12, .min-h-11):not(:disabled):hover {
+        translate: 0 -1px;
+        box-shadow: 0 0 0 1px var(--glow), 0 6px 20px -10px var(--glow);
+    }
+    :where(a[href], button, [role="button"]):is(.inline-flex):is(.h-8, .h-9, .h-10, .h-11, .h-12, .min-h-11):not(:disabled):active {
+        translate: 0 0;
+    }
+
     /* The current page, the picked tab, the chosen option: still answer under the pointer. */
     :where(a[aria-current], [aria-selected="true"], [aria-checked="true"], [aria-pressed="true"]):hover {
         filter: brightness(1.22);
@@ -78,6 +87,11 @@
     button:active,
     [role="button"]:active {
         scale: none !important;
+    }
+    a[href]:hover,
+    button:hover,
+    [role="button"]:hover {
+        translate: none !important;
     }
 }
 

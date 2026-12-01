@@ -15,8 +15,6 @@ const EDGE = 18 // iOS back/forward swipes start at the screen edge: leave them 
 const COMMIT = 0.3
 const FLICK = 0.35 // px per ms: a quick thumb flick (75 px in ~170 ms) goes too
 const MS = 220
-const NUDGE = 96 // the next page's icon shows
-const NUDGED = "screens.nudged"
 
 type Peek = {to: Neighbour; side: "left" | "right"}
 
@@ -69,52 +67,8 @@ export function PageSwipe() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
-  // once per browser: show that the pages sit side by side. The page shifts to show the next page's edge, then
-  // settles back. Only at the top, before the first touch; a touch cancels it.
-  useEffect(() => {
-    if (!window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    try {
-      if (localStorage.getItem(NUDGED)) return
-    } catch {
-      return
-    }
-    const next = neighbours(pathname, localeFromPath(pathname)).next
-    if (!next) return
-    let touched = false
-    const off = () => (touched = true)
-    document.addEventListener("touchstart", off, {passive: true})
-    const timers: number[] = []
-    const later = (ms: number, f: () => void) => timers.push(window.setTimeout(() => !touched && f(), ms))
-    later(2600, () => {
-      const main = document.querySelector("main")
-      if (busy.current || !main || window.scrollY > 40) return
-      try {
-        localStorage.setItem(NUDGED, "1")
-      } catch {}
-      const parts = movers(main)
-      setPeek({to: next, side: "right"})
-      later(40, () => {
-        const p = panel.current
-        const ease = "transform 460ms cubic-bezier(.3,.7,.2,1)"
-        main.style.overflowX = "clip"
-        move(parts, {transition: ease, transform: `translate3d(${-NUDGE}px,0,0)`})
-        if (p) Object.assign(p.style, {transition: ease, transform: `translate3d(${window.innerWidth - NUDGE}px,0,0)`})
-        later(1000, () => {
-          move(parts, {transform: ""})
-          if (p) p.style.transform = `translate3d(${window.innerWidth}px,0,0)`
-          later(480, () => {
-            move(parts, {transition: ""})
-            main.style.overflowX = ""
-            setPeek(null)
-          })
-        })
-      })
-    })
-    return () => {
-      timers.forEach((t) => window.clearTimeout(t))
-      document.removeEventListener("touchstart", off)
-    }
-  }, [pathname])
+  // Node 13's one-time nudge (the page slid 96 px by itself to show the next page's edge) is gone:
+  // basic-visual-decency 2.4 «Nothing moves unless something happened» (node 15, after-build web-ea82df r2).
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: coarse)").matches) return

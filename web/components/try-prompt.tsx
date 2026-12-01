@@ -3,6 +3,7 @@
 import {useState} from "react"
 import {setupPrompt} from "@/lib/offer/actions"
 import {cn} from "@/lib/utils"
+import {SwapLabel} from "@/components/swap-label"
 
 /** The free route made concrete: a setup prompt to paste into your own agent, its repo one click away. */
 export function TryPrompt({repo, summary, tip, className}: {repo: string; summary: string; tip?: string; className?: string}) {
@@ -30,7 +31,7 @@ export function TryPrompt({repo, summary, tip, className}: {repo: string; summar
             data-tip="Copies the prompt: paste it into Claude Code, Codex or Cursor"
             className="inline-flex h-10 items-center rounded-lg bg-primary/15 px-4 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
           >
-            {copied ? "Copied ✓" : "Copy the prompt"}
+            <SwapLabel on={Boolean(copied)} idle="Copy the prompt" done="Copied ✓" />
           </button>
           <a href={repo} target="_blank" rel="noopener noreferrer" data-tip="The code on GitHub, open" className="text-sm text-muted-foreground hover:text-primary">
             {repo.replace("https://", "")} ↗
