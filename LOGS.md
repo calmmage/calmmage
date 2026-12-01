@@ -2,6 +2,8 @@
 
 Every page opened, click, contact pick, copy, mail / Telegram hand-off, demoscene decision and script error on calmmage.com is one line: `POST /api/log` (`web/app/api/log/route.ts`).
 
+The blog (blog.calmmage.com, blog.platform.calmmage.com) writes its pages, clicks, video plays and errors to the same endpoint since 1 Dec 2026; its lines read `blog.calmmage.com/<slug>` and land in the same store and dashboard row.
+
 | Where | What | Read it |
 |---|---|---|
 | Vercel runtime logs, project `calmmage` | one `site-event <time> <action> ok\|FAIL <path> «what» → to (why) [device country session]` line + its JSON; refused lines (`site-event refused 400: …`) and store failures (`site-log store failed: …`) | `python3 tools/sitelog.py pull` → `logs/site-events.log` (local copy, gitignored); `tail` |

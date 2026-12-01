@@ -69,7 +69,7 @@ export function line(e: StoredEvent): string {
     e.at,
     e.action,
     e.ok ? "ok" : "FAIL",
-    e.path,
+    e.from ? `${e.from}${e.path}` : e.path,
     e.what && `«${e.what}»`,
     e.to && `→ ${e.to}`,
     e.ms !== undefined && `${e.ms} ms`,

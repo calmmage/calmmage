@@ -7,6 +7,8 @@ export const dynamic = "force-dynamic"
 
 /** Only this site's pages write here (and a local dev server). */
 const ALLOWED = /^https:\/\/(www\.)?calmmage\.com$|^https:\/\/calmmage-[a-z0-9-]+\.vercel\.app$|^http:\/\/localhost(:\d+)?$/
+/** The blog's pages write here too, so its clicks land in the same kept log and dashboard row; their lines carry the host. */
+const BLOG = /^https:\/\/blog(\.platform)?\.calmmage\.com$/
 
 /**
  * actually-works 1.1 «add logs for everything and store them» · 1.2 «ADD LOGS SO THAT NEXT TIME WE HAVE FULL CLARITY»:
@@ -15,7 +17,7 @@ const ALLOWED = /^https:\/\/(www\.)?calmmage\.com$|^https:\/\/calmmage-[a-z0-9-]
  */
 export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin") ?? ""
-  if (origin && !ALLOWED.test(origin)) return refuse(`origin ${origin}`, 403)
+  if (origin && !ALLOWED.test(origin) && !BLOG.test(origin)) return refuse(`origin ${origin}`, 403)
   const declared = Number(req.headers.get("content-length") ?? 0)
   if (declared > 4000) return refuse(`${declared} bytes declared`, 413)
   const text = await req.text()
@@ -36,6 +38,7 @@ export async function POST(req: NextRequest) {
     at: now.toISOString(),
     country: req.headers.get("x-vercel-ip-country") ?? undefined,
     build: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7),
+    from: BLOG.test(origin) ? new URL(origin).host : undefined,
   }
   console.log(`site-event ${line(event)} ${JSON.stringify(event)}`)
   const kept = await store(event)
