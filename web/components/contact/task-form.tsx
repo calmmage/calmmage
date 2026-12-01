@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import {useMemo, useState} from "react"
 import {booking, extras, ladder} from "@/lib/offer/ladder"
 import {services} from "@/lib/offer/services"
@@ -118,6 +119,12 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
       </div>
       <p className="text-sm text-muted-foreground">
         Opens your mail app or Telegram, filled in. Nothing is sent until you press send.
+      </p>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        <span className="text-pen">Next:</span> a call → my agents build → before the next call you get repo + url + demo video.{" "}
+        <Link href="/services#how" className="text-primary hover:underline">
+          How it goes →
+        </Link>
       </p>
       {copied === "manual" && (
         <textarea readOnly rows={8} value={plain} className={cn(field, "font-mono text-sm")} onFocus={(e) => e.currentTarget.select()} />

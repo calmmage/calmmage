@@ -3,7 +3,8 @@ import Link from "next/link"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {ServiceBlock} from "@/components/services/service-block"
-import {howItWorks, objections, services, type ServiceId} from "@/lib/offer/services"
+import {Process} from "@/components/services/process"
+import {objections, services, type ServiceId} from "@/lib/offer/services"
 import {tracks} from "@/lib/offer/tracks"
 
 export const metadata: Metadata = {
@@ -29,21 +30,7 @@ export default function ServicesPage() {
           different ways.
         </p>
 
-        <section aria-labelledby="how" className="mt-16">
-          <h2 id="how" className="text-xl font-semibold text-foreground">Process</h2>
-          <ol className="mt-6 grid gap-8 md:grid-cols-3">
-            {howItWorks.map((s, i) => (
-              <li key={s.title} className="border-t border-primary/60 pt-4">
-                <p className="font-mono text-xs text-primary">{i + 1}</p>
-                <h3 className="mt-2 font-medium text-foreground">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-          <Link href="/contact" className="mt-8 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
-            It starts with your task: tell me →
-          </Link>
-        </section>
+        <Process />
 
         {groups.map((g) => (
           <section key={g.track} id={g.track} aria-labelledby={`${g.track}-h`} className="mt-20 scroll-mt-24">

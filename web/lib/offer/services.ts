@@ -73,18 +73,54 @@ export const services: Service[] = [
   },
 ]
 
-export const howItWorks = [
+/** What the visitor does right now, before any step (explaining: «What do I need to do?» comes first).
+ * The three lines are the form's own field names; «Nothing is sent until you press send» is the form's own line. */
+export const yourMove = {
+  now: "Write me your task. Three lines, on the Contact page:",
+  lines: ["What you want", "By when", "What you have now"],
+  /** The two buttons by their names on the form, then what appears. */
+  press: {buttons: ["Open the email", "Send in Telegram"], then: "It opens filled in. Nothing is sent until you press send."},
+  action: {label: "Write the task", href: "/contact"},
+}
+
+export type ProcessStep = {
+  who: "Together" | "Me + agents" | "You get"
+  title: string
+  text: string
+  /** What the visitor does during this step. */
+  you: string
+  /** Evidence or a shortcut, with its link. */
+  more?: {lead: string; links: {label: string; href: string; external?: boolean}[]}
+}
+
+/** His friends format (18–24 Oct 2026): call → agents build → repo + url + video. Titles and texts are his. */
+export const howItWorks: ProcessStep[] = [
   {
+    who: "Together",
     title: "Call",
     text: "A call, recorded. I show you something I've made: live demo, hand-off. On your project or on a separate one.",
+    you: "Bring what you have: links, files, a screenshot.",
+    more: {lead: "Only a consultation?", links: [{label: "Book the hour yourself", href: "https://calendar.app.google/EXZSvf6pPzS6i9AK8", external: true}]},
   },
   {
+    who: "Me + agents",
     title: "Agents build",
     text: "After the call I put all the materials into my agents and check that they made something good.",
+    you: "Nothing. You wait.",
+    more: {
+      lead: "How long it took in real cases:",
+      links: [
+        {label: "Habit tracker 14 h", href: "/work/habit-tracker"},
+        {label: "Work orchestrator 5 days", href: "/work/orchestrator"},
+      ],
+    },
   },
   {
+    who: "You get",
     title: "Repo + url + demo video",
     text: "The video: what you asked for versus what got made.",
+    // «before the next call he gets repo + url + demo video»: his 25 Oct 2026 note. «a couple of fixes»: his one-shot line.
+    you: "It comes before the next call. Open the link, watch the video, write what to fix: a couple of fixes.",
   },
 ]
 
