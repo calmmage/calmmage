@@ -125,7 +125,7 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
             setSent("mail")
             logEvent("mail", {what: subject, why: `draft handed to the mail app · ${filled()}`})
           }}
-          data-tip={`Your mail app opens with this filled in, to ${booking.email}. ${nothingSent}`} className={cn(btn, "gap-2 bg-primary text-primary-foreground hover:bg-primary/85")}>
+          data-tip={`Your mail app opens with this filled in, to ${booking.email}. ${nothingSent}`} data-tip-touch="off" className={cn(btn, "gap-2 bg-primary text-primary-foreground hover:bg-primary/85")}>
           <Mail className="h-4 w-4" aria-hidden />
           Open the email
         </a>
@@ -137,11 +137,12 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
             setSent("tg")
             logEvent("telegram", {what: subject, why: `draft opened in Telegram · ${filled()}`})
           }}
-          data-tip={`Telegram opens a chat with me with this as a draft. ${nothingSent}`} aria-label="Send in Telegram" className={cn(outline, "gap-2")}>
+          data-tip={`Telegram opens a chat with me with this as a draft. ${nothingSent}`} data-tip-touch="off" aria-label="Send in Telegram" className={cn(outline, "gap-2")}>
           <TelegramLogo />
           Send ↗
         </a>
-        <button type="button" onClick={copy} data-tip="No mail app? Copy the text and send it from anywhere." className={outline}>
+        {/* a tap here already acts (and says so): no tap tooltip over the next button (after-build web-ea82df r3) */}
+        <button type="button" onClick={copy} data-tip="No mail app? Copy the text and send it from anywhere." data-tip-touch="off" className={outline}>
           <SwapLabel on={copied === "ok"} idle="Copy the text" done="Copied ✓" />
         </button>
       </div>

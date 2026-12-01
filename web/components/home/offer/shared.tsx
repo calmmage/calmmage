@@ -19,8 +19,8 @@ export function OfferHeading() {
           All {services.length} services →
         </Link>
       </div>
-      {/* dont-shit-in-my-eyes «ONE LINERS»: the line that sets the price at rest; his whole rule (and the Russian he said) on hover */}
-      <blockquote className="mt-3 flex w-fit max-w-2xl gap-3 border-l-2 border-primary/60 pl-4 text-base leading-relaxed text-foreground/75" data-tip={`${ladderRule.en}\n«${ruleTip}»`}>
+      {/* dont-shit-in-my-eyes «ONE LINERS»: the line that sets the price at rest, one line on a 390 px phone too (after-build r3); his whole rule (and the Russian he said) on hover */}
+      <blockquote className="mt-3 flex w-fit max-w-2xl gap-2 border-l-2 border-primary/60 pl-3 text-[15px] leading-relaxed text-foreground/75 sm:gap-3 sm:pl-4 sm:text-base" data-tip={`${ladderRule.en}\n«${ruleTip}»`}>
         <Quote className="mt-1 h-4 w-4 shrink-0 rotate-180 fill-primary/30 text-primary" aria-hidden />
         <p>
           <Cue text={ruleBold[0]} bold={ruleBold} />
