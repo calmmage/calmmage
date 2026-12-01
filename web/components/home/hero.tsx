@@ -1,7 +1,6 @@
 "use client"
 
 import {PageWhy} from "@/components/page-why"
-import Image from "next/image"
 import Link from "next/link"
 import {useEffect, useState} from "react"
 import {ArrowRight, BotMessageSquare, MessageSquareText, PackageCheck} from "lucide-react"
@@ -62,10 +61,15 @@ export function Hero() {
 
       <div className={cn("relative z-10 mx-auto w-full max-w-6xl px-5 [text-shadow:0_1px_16px_oklch(0.08_0.02_240/0.95)] md:px-6", fade)} aria-hidden={!text}>
         <div className="max-w-lg">
-          {/* his «I want calligraphy … handcrafted … 3D letters, architectural … make my name also part of the demo scene,
-              but also make sure it's readable» (1 Dec 2026): wordmark 09 «Letters as architecture», chalk piers over the pillars */}
-          <h1 className="wordmark-float -ml-1 w-[min(84vw,21rem)] md:w-[30rem]">
-            <Image src="/wordmark.webp" alt="Petr Lavrov" width={1200} height={296} priority sizes="(min-width: 768px) 480px, 84vw" className="h-auto w-full [filter:drop-shadow(0_8px_22px_oklch(0.08_0.02_240/0.9))_brightness(0.92)]" />
+          {/* his pick, 1 Dec 2026: «Pick the first one, and make it a gif, not a static thing (keep static version too).
+              Find the actual original simulation, make it 8k quality» — logo 01: his Feb 2024 lemniscate simulation
+              (public/showcase/demo3-lemniscate) as a seamless 20-frame loop, still frame for reduced motion */}
+          <h1 className="wordmark-float -ml-1 w-[min(92vw,24rem)] md:w-[36rem]">
+            <picture>
+              <source srcSet="/wordmark-still.webp" media="(prefers-reduced-motion: reduce)" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- animated WebP: next/image would freeze it */}
+              <img src="/wordmark.webp" alt="Petr Lavrov · calmmage" width={1440} height={243} fetchPriority="high" className="h-auto w-full [filter:drop-shadow(0_8px_22px_oklch(0.08_0.02_240/0.9))_brightness(0.92)]" />
+            </picture>
           </h1>
           <p className="mt-3 text-xl font-medium leading-snug text-[oklch(0.83_0.02_235)] md:mt-4 md:text-2xl">We make it just work. For you.</p>
           {/* dont-shit-in-my-eyes «ONE LINERS»: who it is for in one line; his whole sentence one hover away */}
