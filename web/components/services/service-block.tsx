@@ -10,23 +10,23 @@ export function ServiceBlock({service: s}: {service: Service}) {
   const behind = cases.filter((c) => c.services.includes(s.id))
   const shown = chipsShown(behind.length)
   return (
-    <article id={s.id} className="grid scroll-mt-24 gap-6 border-b border-border py-12 md:grid-cols-[16rem_1fr] md:gap-12">
+    <article id={s.id} className="grid scroll-mt-20 gap-3 py-6 md:grid-cols-[14rem_1fr] md:gap-10">
       <div>
-        <h3 className="text-2xl font-semibold text-foreground">{s.title}</h3>
-        <p className="mt-2 text-lg text-primary">{s.price}</p>
+        <h3 className="text-lg font-semibold text-foreground">{s.title}</h3>
+        <p className="mt-0.5 text-[15px] text-primary">{s.price}</p>
         {s.action.external ? (
-          <a href={s.action.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground hover:border-primary hover:text-primary">
+          <a href={s.action.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:h-9">
             {s.action.label} ↗
           </a>
         ) : (
-          <Link href={s.action.href} className="mt-5 inline-flex h-11 items-center rounded-lg bg-primary/15 px-5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground">
+          <Link href={s.action.href} className="mt-3 inline-flex h-11 items-center rounded-md bg-primary/15 px-4 text-sm font-medium text-primary transition-colors duration-100 hover:bg-primary hover:text-primary-foreground md:h-9">
             {s.action.label}
           </Link>
         )}
       </div>
       <div>
-        <p className="text-lg leading-relaxed text-foreground/90">{s.line}</p>
-        <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+        <p className="text-[15px] leading-relaxed text-foreground/90">{s.line}</p>
+        <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
           {s.get.map((g) => (
             <li key={g} className="flex gap-3">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
@@ -35,19 +35,19 @@ export function ServiceBlock({service: s}: {service: Service}) {
           ))}
         </ul>
         {behind.length > 0 ? (
-          <div className="mt-6">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">Cases · {behind.length}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <p className="mr-1 text-[11px] uppercase tracking-wider text-muted-foreground">Cases</p>
+            <ul className="contents">
               {behind.slice(0, shown).map((c) => (
                 <li key={c.id}>
-                  <Link href={`/work/${c.id}`} title={c.outcome ? `${c.title} · ${c.outcome}` : c.title} className="inline-flex min-h-9 items-center rounded-full border border-border px-3 text-sm text-foreground/80 hover:border-primary hover:text-primary">
+                  <Link href={`/work/${c.id}`} title={c.outcome ? `${c.title} · ${c.outcome}` : c.title} className="inline-flex min-h-8 items-center rounded-md border border-border px-2 text-[13px] text-foreground/80 transition-colors duration-100 hover:border-primary hover:text-primary md:min-h-7">
                     {shortTitle(c)}
                   </Link>
                 </li>
               ))}
               {behind.length > shown ? (
                 <li>
-                  <Link href={`/work?service=${s.id}`} className="inline-flex min-h-9 items-center px-2 text-sm text-primary hover:underline">
+                  <Link href={`/work?service=${s.id}`} className="inline-flex min-h-8 items-center px-1.5 text-[13px] text-primary hover:underline md:min-h-7">
                     +{behind.length - shown} more →
                   </Link>
                 </li>

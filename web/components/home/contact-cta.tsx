@@ -1,33 +1,45 @@
-import Link from "next/link"
 import {booking} from "@/lib/offer/ladder"
 import {hello, telegramDraft} from "@/lib/offer/actions"
 
-const outline =
-  "flex h-14 items-center justify-center rounded-lg border border-border px-6 font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+const quiet = "inline-flex min-h-10 items-center text-sm font-medium text-muted-foreground transition-colors duration-100 hover:text-primary"
 
-/** f) Booking on the landing: the three ways to start, the task first. Telegram opens his DM with the first line typed. */
+/** f) Booking on the landing. design-code «Type to create»: the task field itself, not a button to a form.
+ * Enter or «Continue» opens /contact with the task typed in (plain GET: works without JS). The paid hour and Telegram sit beside it. */
 export function ContactCta() {
   return (
-    <section className="border-t border-border/60">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Contact</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+    <section id="contact">
+      <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-14">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">Contact</h2>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
           Professional work is paid by default. I also choose projects and people I want to give my time to.
         </p>
-        <div className="mt-10 grid gap-3 sm:grid-cols-3">
-          <Link
-            href="/contact"
-            className="flex h-14 items-center justify-center rounded-lg bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+        <form action="/contact" method="get" className="mt-6 flex max-w-2xl gap-2">
+          <label className="sr-only" htmlFor="cta-task">
+            What you want
+          </label>
+          <input
+            id="cta-task"
+            name="task"
+            autoComplete="off"
+            placeholder="What you want"
+            className="h-11 min-w-0 flex-1 rounded-md border border-border bg-card/60 px-3 text-[15px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none md:h-10"
+          />
+          <button
+            type="submit"
+            title="Opens the task form with this filled in. Nothing is sent yet."
+            className="inline-flex h-11 shrink-0 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary/85 active:scale-[0.98] md:h-10"
           >
-            Write the task
-          </Link>
-          <a href={booking.consultation} target="_blank" rel="noopener noreferrer" className={outline}>
+            Continue →
+          </button>
+        </form>
+        <p className="mt-2 flex flex-wrap gap-x-6">
+          <a href={booking.consultation} target="_blank" rel="noopener noreferrer" className={quiet}>
             Book a paid hour · 500 CHF ↗
           </a>
-          <a href={telegramDraft(`${hello} My task: `)} target="_blank" rel="noopener noreferrer" className={outline}>
+          <a href={telegramDraft(`${hello} My task: `)} target="_blank" rel="noopener noreferrer" className={quiet}>
             Write in Telegram ↗
           </a>
-        </div>
+        </p>
       </div>
     </section>
   )

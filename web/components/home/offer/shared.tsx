@@ -8,8 +8,8 @@ import {cn} from "@/lib/utils"
 export function OfferHeading() {
   return (
     <>
-      <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Services</h2>
-      <blockquote className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground" title={ladderRule.ru}>
+      <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">Services</h2>
+      <blockquote className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground" title={ladderRule.ru}>
         &quot;{ladderRule.en}&quot;
       </blockquote>
     </>
@@ -27,7 +27,7 @@ export function arrowChoice(e: React.KeyboardEvent<HTMLElement>, at: number, cou
   items[next]?.focus()
 }
 
-const base = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-medium transition-colors"
+const base = "inline-flex h-11 items-center justify-center rounded-md px-4 text-sm font-medium transition-colors duration-100 active:scale-[0.98] md:h-9"
 
 /** Inside links get the filled look; outside links (calendar, channel) the outlined one with ↗. */
 export function ActionButton({action, strong, className}: {action: Action; strong?: boolean; className?: string}) {
@@ -63,7 +63,7 @@ export function ServicesLink() {
   return (
     <Link
       href="/services"
-      className="mt-8 inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+      className="mt-6 inline-flex h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:h-9"
     >
       All {services.length} services →
     </Link>

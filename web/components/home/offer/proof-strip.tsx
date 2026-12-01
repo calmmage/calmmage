@@ -7,7 +7,7 @@ import {CaseState} from "@/components/work/case-state"
 export function ProofStrip({track}: {track: Track}) {
   const shown = track.proof.map(caseById).filter((c) => c !== undefined)
   return (
-    <div className="mt-6 grid gap-4 md:grid-cols-[auto_1fr] md:items-start md:gap-8">
+    <div className="mt-4 grid gap-3 md:grid-cols-[auto_1fr] md:items-start md:gap-8">
       {track.get ? (
         <div className="text-sm text-muted-foreground md:pt-2">
           <p className="flex items-center gap-2">
@@ -26,7 +26,7 @@ export function ProofStrip({track}: {track: Track}) {
             <Link
               href={`/work/${c.id}`}
               title={c.outcome}
-              className="group flex h-full flex-col gap-2 rounded-lg border border-border px-4 py-3 transition-colors hover:border-primary"
+              className="group flex h-full flex-col gap-1.5 rounded-md border border-border px-3 py-2 transition-colors duration-100 hover:border-primary"
             >
               <span className="text-sm font-medium text-foreground group-hover:text-primary">
                 {shortTitle(c)} <span aria-hidden className="text-muted-foreground group-hover:text-primary">→</span>

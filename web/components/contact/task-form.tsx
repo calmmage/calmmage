@@ -12,19 +12,29 @@ const site = extras.find((x) => x.id === "site")!
 
 /** Each choice and what happens after you send it, in his lines from the offer. */
 const choices = [
-  {id: "oneshot", label: "One shot · $100", next: said("oneshot")},
-  {id: "multiagent", label: "Multi-agent · $1,000", next: said("multiagent")},
-  {id: "personal", label: "Personal attention · $10,000", next: said("personal")},
-  {id: "companion", label: "AI companion · $1,000 / month", next: extras.find((x) => x.id === "companion")!.what},
-  {id: "site", label: "A website · from 500 CHF", next: (site.tiers ?? []).map((t) => `${t.price}: ${t.label}`).join(" · ")},
-  {id: "workshop", label: "Lectures and workshops", next: services.find((x) => x.id === "workshop")!.line},
-  {id: "unsure", label: "Not sure yet", next: "The offer starts from what you need, and the price from how much of me it needs."},
+  {id: "oneshot", title: "One shot", price: "$100", next: said("oneshot")},
+  {id: "multiagent", title: "Multi-agent", price: "$1,000", next: said("multiagent")},
+  {id: "personal", title: "Personal attention", price: "$10,000", next: said("personal")},
+  {id: "companion", title: "AI companion", price: "$1,000 / month", next: extras.find((x) => x.id === "companion")!.what},
+  {id: "site", title: "A website", price: "from 500 CHF", next: (site.tiers ?? []).map((t) => `${t.price}: ${t.label}`).join(" · ")},
+  {id: "workshop", title: "Lectures and workshops", price: "per team", next: services.find((x) => x.id === "workshop")!.line},
+  {id: "unsure", title: "Not sure yet", price: "", next: "The offer starts from what you need, and the price from how much of me it needs."},
 ] as const
 
 type ChoiceId = (typeof choices)[number]["id"]
 
+/** Two groups of three side by side (build it for me · the rest), «Not sure yet» under them. */
+const place = [
+  "sm:col-start-1 sm:row-start-1", "sm:col-start-1 sm:row-start-2", "sm:col-start-1 sm:row-start-3",
+  "sm:col-start-2 sm:row-start-1", "sm:col-start-2 sm:row-start-2", "sm:col-start-2 sm:row-start-3",
+  "sm:col-start-1 sm:row-start-4",
+]
+
 const field =
-  "w-full rounded-lg border border-border bg-card/60 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+  "w-full rounded-md border border-border bg-card/60 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none md:text-[15px]"
+
+const btn = "inline-flex h-11 items-center justify-center rounded-md px-4 text-sm font-medium transition-colors duration-100 active:scale-[0.98] md:h-10"
+const outline = cn(btn, "border border-border text-foreground hover:border-primary hover:text-primary")
 
 /** f) Write the task: pick a step (and see what it leads to), three questions, the email or a Telegram DM opens ready to send. */
 export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string; initialTask?: string}) {
@@ -37,7 +47,8 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
   const [copied, setCopied] = useState<"" | "ok" | "manual">("")
 
   const {href, plain, tg} = useMemo(() => {
-    const label = choices.find((c) => c.id === step)?.label ?? ""
+    const c = choices.find((x) => x.id === step)
+    const label = c ? [c.title, c.price].filter(Boolean).join(" · ") : ""
     const subject = `Task for you · ${label}`
     const body = [`What I want:\n${task || "…"}`, `By when:\n${when || "…"}`, `What I have now (links, files):\n${links || "…"}`].join("\n\n")
     return {
@@ -57,63 +68,59 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
   }
 
   return (
-    <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+    <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+      {/* design-code «Type to create»: the task first, nothing between the visitor and typing */}
+      <label className="block">
+        <span className="text-sm font-medium text-foreground">What you want</span>
+        <textarea rows={3} value={task} onChange={(e) => setTask(e.target.value)} className={cn(field, "mt-1.5")} placeholder="A bot that…, a site for…, an agent that…" />
+      </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block">
+          <span className="text-sm font-medium text-foreground">By when</span>
+          <input value={when} onChange={(e) => setWhen(e.target.value)} className={cn(field, "mt-1.5")} placeholder="This week, by March…" />
+        </label>
+        <label className="block">
+          <span className="text-sm font-medium text-foreground">What you have now</span>
+          <input value={links} onChange={(e) => setLinks(e.target.value)} className={cn(field, "mt-1.5")} placeholder="Links, files, a screenshot" />
+        </label>
+      </div>
+
       <fieldset>
         <legend className="text-sm font-medium text-foreground">What you are after</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {choices.map((c) => (
+        {/* option rows, not chips: two groups of three, then «Not sure yet» */}
+        <div className="mt-1.5 grid gap-x-4 sm:grid-cols-2">
+          {choices.map((c, i) => (
             <button
               key={c.id}
               type="button"
-              aria-pressed={step === c.id}
+              role="radio"
+              aria-checked={step === c.id}
               onClick={() => setStep(c.id)}
               className={cn(
-                "min-h-11 rounded-full border px-4 text-sm transition-colors",
-                step === c.id ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground hover:text-foreground",
+                "group flex min-h-10 items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors duration-100 md:min-h-8",
+                place[i],
+                step === c.id ? "bg-primary/12 text-foreground" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
               )}
             >
-              {c.label}
+              <span className={cn("h-3 w-3 shrink-0 rounded-full border transition-colors", step === c.id ? "border-primary bg-primary" : "border-foreground/35 group-hover:border-foreground/60")} aria-hidden />
+              <span className="flex-1">{c.title}</span>
+              <span className="font-mono text-xs text-muted-foreground">{c.price}</span>
             </button>
           ))}
         </div>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground" aria-live="polite">
+        <p className="mt-1.5 max-w-xl px-2 text-sm leading-relaxed text-muted-foreground" aria-live="polite">
           {choices.find((c) => c.id === step)?.next}
         </p>
       </fieldset>
 
-      <label className="block">
-        <span className="text-sm font-medium text-foreground">What you want</span>
-        <textarea rows={4} value={task} onChange={(e) => setTask(e.target.value)} className={cn(field, "mt-2")} placeholder="A bot that…, a site for…, an agent that…" />
-      </label>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <label className="block">
-          <span className="text-sm font-medium text-foreground">By when</span>
-          <input value={when} onChange={(e) => setWhen(e.target.value)} className={cn(field, "mt-2")} placeholder="This week, by March…" />
-        </label>
-        <label className="block">
-          <span className="text-sm font-medium text-foreground">What you have now</span>
-          <input value={links} onChange={(e) => setLinks(e.target.value)} className={cn(field, "mt-2")} placeholder="Links, files, a screenshot" />
-        </label>
-      </div>
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a href={href} className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-7 font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <a href={href} className={cn(btn, "bg-primary text-primary-foreground hover:bg-primary/85")}>
           Open the email
         </a>
-        <a
-          href={tg}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-        >
+        <a href={tg} target="_blank" rel="noopener noreferrer" className={outline}>
           Send in Telegram ↗
         </a>
-        <button
-          type="button"
-          onClick={copy}
-          title="No mail app? Copy the text and send it from anywhere."
-          className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-medium text-foreground transition-colors hover:border-primary"
-        >
+        <button type="button" onClick={copy} title="No mail app? Copy the text and send it from anywhere." className={outline}>
           {copied === "ok" ? "Copied ✓" : "Copy the text"}
         </button>
       </div>

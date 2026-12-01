@@ -14,14 +14,14 @@ export function OfferTracks() {
   const track = tracks.find((t) => t.id === open)!
   const at = tracks.indexOf(track)
   return (
-    <section id="offer" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-20 md:py-28">
+    <section id="offer" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-10 md:px-6 md:py-14">
       <OfferHeading />
 
       <div
         role="tablist"
         aria-label="Services"
         onKeyDown={(e) => arrowChoice(e, at, tracks.length, (i) => setOpen(tracks[i].id))}
-        className="mt-10 flex flex-wrap gap-2"
+        className="mt-6 flex flex-wrap gap-2"
       >
         {tracks.map((t) => (
           <button
@@ -33,7 +33,7 @@ export function OfferTracks() {
             tabIndex={t.id === open ? 0 : -1}
             onClick={() => setOpen(t.id)}
             className={cn(
-              "flex min-h-11 flex-col items-start justify-center rounded-2xl border px-5 py-2 text-left text-sm font-medium transition-colors",
+              "flex min-h-11 flex-col items-start justify-center rounded-lg border px-3.5 py-1.5 text-left text-sm font-medium transition-colors duration-100",
               t.id === open
                 ? "border-primary bg-primary/15 text-primary"
                 : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground",
@@ -47,34 +47,34 @@ export function OfferTracks() {
         ))}
       </div>
 
-      <div id="track-panel" role="tabpanel" aria-labelledby={`track-${open}`} className="mt-6">
-        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">{track.lead}</p>
-        <ul className="mt-6 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
+      <div id="track-panel" role="tabpanel" aria-labelledby={`track-${open}`} className="mt-4">
+        <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{track.lead}</p>
+        <ul className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
           {track.options.map((o, i) => (
             <li
               key={o.key}
               className={cn(
                 "flex bg-background",
-                o.what ? "flex-col p-6" : "items-baseline justify-between gap-4 px-6 py-4 md:flex-col md:justify-start md:gap-0 md:p-6",
+                o.what ? "flex-col p-5" : "items-baseline justify-between gap-4 px-5 py-3 md:flex-col md:justify-start md:gap-0 md:p-5",
               )}
             >
-              <p className={cn("font-semibold tracking-tight text-foreground", o.what ? "text-3xl" : "text-2xl md:text-3xl")}>
+              <p className={cn("font-semibold tracking-tight text-foreground", "text-2xl")}>
                 {o.price}
               </p>
               <h3 className={cn("font-medium text-foreground", o.what ? "mt-1" : "md:mt-1")}>{o.title}</h3>
-              {o.what && <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{o.what}</p>}
-              {o.when && <p className="mt-4 text-xs uppercase tracking-wider text-muted-foreground">{o.when}</p>}
+              {o.what && <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{o.what}</p>}
+              {o.when && <p className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">{o.when}</p>}
               {!track.action && (
                 <ActionButton action={o.action} strong={i === 0 && !o.action.external} className="mt-4" />
               )}
             </li>
           ))}
         </ul>
-        {track.action && <ActionButton action={track.action} strong className="mt-4 h-12 px-7" />}
+        {track.action && <ActionButton action={track.action} strong className="mt-4" />}
         <ProofStrip track={track} />
       </div>
 
-      <div className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+      <div className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         <p>
           <span className="font-medium text-foreground">{freeStep.price}:</span>{" "}
           {freeStep.what}{" "}

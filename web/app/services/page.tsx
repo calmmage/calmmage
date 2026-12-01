@@ -23,9 +23,9 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
-      <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:pt-36">
-        <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Services</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-24 md:px-6 md:pt-28">
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Services</h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
           Honestly, I fell in love with AI almost at once and understood: this is my thing. Now I enjoy it in a million
           different ways.
         </p>
@@ -33,27 +33,27 @@ export default function ServicesPage() {
         <Process />
 
         {groups.map((g) => (
-          <section key={g.track} id={g.track} aria-labelledby={`${g.track}-h`} className="mt-20 scroll-mt-24">
+          <section key={g.track} id={g.track} aria-labelledby={`${g.track}-h`} className="mt-12 scroll-mt-20">
             <h2 id={`${g.track}-h`} className="text-xl font-semibold text-foreground">
               {tracks.find((t) => t.id === g.track)?.label}
             </h2>
-            <div className="mt-6 border-t border-border">
+            <div className="mt-1 md:pl-6">
               {g.ids.map((id) => services.find((s) => s.id === id)).map((s) => (s ? <ServiceBlock key={s.id} service={s} /> : null))}
             </div>
           </section>
         ))}
 
-        <section aria-labelledby="doubts" className="mt-20">
-          <h2 id="doubts" className="text-xl font-semibold text-foreground">Objections</h2>
-          <dl className="mt-6 grid gap-8 md:grid-cols-2">
+        <section aria-labelledby="doubts" className="mt-12">
+          <h2 id="doubts" className="text-lg font-semibold text-foreground">Objections</h2>
+          <dl className="mt-3 grid gap-6 md:grid-cols-3">
             {objections.map((o) => (
               <div key={o.q}>
                 <dt className="text-foreground/90" title={o.q}>
                   &quot;{o.gloss}&quot;
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{o.a}</dd>
+                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{o.a}</dd>
                 <dd>
-                  <Link href={o.action.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
+                  <Link href={o.action.href} className="inline-flex min-h-9 items-center text-sm font-medium text-primary hover:underline">
                     {o.action.label} →
                   </Link>
                 </dd>
@@ -62,11 +62,11 @@ export default function ServicesPage() {
           </dl>
         </section>
 
-        <div className="mt-20 flex flex-col gap-3 sm:flex-row">
-          <Link href="/contact" className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-7 font-medium text-primary-foreground hover:bg-primary/90">
+        <div className="mt-10 flex gap-2.5">
+          <Link href="/contact" className="inline-flex h-11 flex-1 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary/85 sm:flex-none md:h-9">
             Tell me your task
           </Link>
-          <Link href="/work" className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-7 font-medium text-foreground hover:border-primary hover:text-primary">
+          <Link href="/work" className="inline-flex h-11 flex-1 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary sm:flex-none md:h-9">
             See all cases
           </Link>
         </div>

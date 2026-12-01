@@ -13,7 +13,7 @@ const tone: Record<CaseTone, string> = {
 export function CaseState({c, className}: {c: Case; className?: string}) {
   return (
     <span className={cn("inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs", className)}>
-      <span className={cn("inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 font-medium", tone[c.state.tone])}>
+      <span className={cn("inline-flex h-5 items-center gap-1.5 rounded-full border px-2 text-[11px] font-medium", tone[c.state.tone])}>
         <span className="h-1.5 w-1.5 rounded-full bg-[var(--dot)]" aria-hidden />
         {c.state.label}
       </span>

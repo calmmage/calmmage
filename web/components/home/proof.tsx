@@ -8,28 +8,28 @@ import {services} from "@/lib/offer/services"
 export function Proof() {
   const featured = featuredCaseIds.map(caseById).filter((c) => c !== undefined)
   return (
-    <section id="proof" className="border-t border-border/60">
-      <div className="mx-auto max-w-6xl px-6 pb-20 pt-12 md:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Cases</h2>
+    <section id="proof">
+      <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-14">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">Cases</h2>
           <Link href="/work" className="text-sm font-medium text-primary hover:underline">
             All {cases.length} cases →
           </Link>
         </div>
-        <div className="mt-6 border-t border-border">
+        <div className="mt-4">
           {featured.map((c) => (
             <CaseRow key={c.id} c={c} />
           ))}
         </div>
 
-        <h3 className="mt-20 text-xl font-semibold text-foreground">Reviews</h3>
-        <ul className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <h3 className="mt-12 text-lg font-semibold text-foreground">Reviews</h3>
+        <ul className="mt-4 grid gap-6 md:grid-cols-3">
           {quotes.slice(0, 3).map((q) => (
             <li key={q.text}>
-              <blockquote className="text-base leading-relaxed text-foreground/90" title={q.gloss ? q.text : undefined}>
+              <blockquote className="text-[15px] leading-relaxed text-foreground/90" title={q.gloss ? q.text : undefined}>
                 &quot;{q.gloss ?? q.text}&quot;
               </blockquote>
-              <p className="mt-2 text-sm text-muted-foreground">{q.by}</p>
+              <p className="mt-1.5 text-xs text-muted-foreground">{q.by}</p>
               <ServiceLink id={q.service} />
             </li>
           ))}
@@ -44,7 +44,7 @@ function ServiceLink({id}: {id?: string}) {
   const s = services.find((x) => x.id === id)
   if (!s) return null
   return (
-    <Link href={`/services#${s.id}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
+    <Link href={`/services#${s.id}`} className="mt-1 inline-flex min-h-9 items-center text-sm font-medium text-primary hover:underline">
       {s.title} · {s.price} →
     </Link>
   )

@@ -1,11 +1,11 @@
 import Link from "next/link"
 import {caseById} from "@/lib/offer/cases"
 
-/** Marks on the real /contact form (captured live by trajectory node 09, `form_shot.py`): positions in % of each crop.
+/** Marks on the real /contact form (captured by trajectory node 09's `form_shot.py`; re-shot by node 10 after the form put the task first): positions in % of each crop.
  * 1–3 sit at the right end of the three field labels, the ring goes round the two send buttons. */
 const shots = {
-  laptop: {w: 1400, h: 872, marks: [{x: 16.2, y: 5.7}, {x: 10.3, y: 50}, {x: 69.9, y: 50}], ring: {left: 2.3, top: 73.4, right: 55.7, bottom: 84.4}},
-  phone: {w: 732, h: 1348, marks: [{x: 29.9, y: 3.1}, {x: 18.6, y: 31.8}, {x: 38, y: 47.5}], ring: {left: 3.3, top: 62.6, right: 96.7, bottom: 78.6}},
+  laptop: {w: 1480, h: 1134, marks: [{x: 15.3, y: 4.4}, {x: 9.7, y: 29.5}, {x: 68.2, y: 29.5}], ring: {left: 2.2, top: 83.1, right: 42.4, bottom: 90.1}},
+  phone: {w: 748, h: 1912, marks: [{x: 29.3, y: 2.2}, {x: 18.2, y: 17.6}, {x: 37.2, y: 26.8}], ring: {left: 3.2, top: 77.0, right: 96.8, bottom: 87.0}},
 } as const
 
 function Marked({tag, className}: {tag: keyof typeof shots; className: string}) {

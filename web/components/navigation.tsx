@@ -30,20 +30,23 @@ export function Navigation({locale}: {locale?: Locale}) {
         open ? "bottom-0 bg-background md:bottom-auto" : "bg-background/80",
       )}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="text-xl font-mono font-bold text-foreground hover:text-primary transition-colors">
+      <div className="max-w-6xl mx-auto px-5 md:px-6">
+        <div className="flex h-12 items-center justify-between">
+          <Link href="/" className="text-lg font-mono font-bold text-foreground hover:text-primary transition-colors">
             {"<dev />"}
           </Link>
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center gap-7">
             {navItems.map((item) => (
               <Link
                 key={item.key}
                 href={localizedHref(item.href, resolvedLocale)}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  isActive(item.href) ? "text-primary" : "text-muted-foreground",
+                  "text-sm font-medium transition-colors duration-100",
+                  // design-code «Key action in sight»: Contact is the one action every page exists for
+                  item.key === "contact"
+                    ? "-my-1 rounded-md border border-primary/50 px-3 py-1 text-primary hover:bg-primary hover:text-primary-foreground"
+                    : isActive(item.href) ? "text-primary" : "text-muted-foreground hover:text-primary",
                 )}
               >
                 {labels[item.key]}
@@ -53,6 +56,12 @@ export function Navigation({locale}: {locale?: Locale}) {
 
           <div className="flex items-center gap-3">
             <LanguageToggle locale={resolvedLocale} />
+            <Link
+              href={localizedHref("/contact", resolvedLocale)}
+              className="md:hidden rounded-md border border-primary/50 px-2.5 py-1 text-sm font-medium text-primary"
+            >
+              {labels.contact}
+            </Link>
             <button
               type="button"
               className="md:hidden p-2 text-muted-foreground hover:text-primary transition-colors"
@@ -68,7 +77,7 @@ export function Navigation({locale}: {locale?: Locale}) {
         </div>
 
         {open && (
-          <div className="md:hidden mt-4 flex flex-col border-t border-border pt-2">
+          <div className="md:hidden flex flex-col border-t border-border pt-2">
             {navItems.map((item) => (
               <Link
                 key={item.key}
