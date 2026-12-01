@@ -9,10 +9,16 @@ export function ProofStrip({track}: {track: Track}) {
   return (
     <div className="mt-6 grid gap-4 md:grid-cols-[auto_1fr] md:items-start md:gap-8">
       {track.get ? (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground md:pt-2">
-          You get <span aria-hidden>→</span>
-          <span className="font-medium text-foreground">{track.get}</span>
-        </p>
+        <div className="text-sm text-muted-foreground md:pt-2">
+          <p className="flex items-center gap-2">
+            You get <span aria-hidden>→</span>
+            <span className="font-medium text-foreground">{track.get}</span>
+          </p>
+          {/* explaining: the words here, the steps with pictures one click away */}
+          <Link href="/services#how" className="mt-1 inline-flex min-h-9 items-center text-primary hover:underline">
+            How it goes →
+          </Link>
+        </div>
       ) : null}
       <ul className={track.get ? "grid gap-2 sm:grid-cols-3" : "grid gap-2 sm:grid-cols-3 md:col-span-2"} aria-label="Real cases">
         {shown.map((c) => (
