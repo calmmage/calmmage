@@ -84,7 +84,7 @@ export const howItWorks = [
   },
   {
     title: "Repo + url + demo video",
-    text: "A link to the repository. A link to the deployment. A demo video: what you asked for versus what got made.",
+    text: "The video: what you asked for versus what got made.",
   },
 ]
 
