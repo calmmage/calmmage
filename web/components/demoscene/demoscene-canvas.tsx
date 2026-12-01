@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from "react"
 import {softwareGL, watchFrames} from "./guard"
 import {LOADERS} from "./loaders"
 import type {DemoHandle} from "./types"
+import {logEvent} from "@/lib/log/client"
 
 type Props = {
   slug: string
@@ -47,6 +48,7 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
     const frozen = opts.still || opts.fixedT !== null
     if (!frozen && !params.has("force") && softwareGL()) {
       console.info(`demoscene ${slug}: software WebGL, showing the poster`)
+      logEvent("demo", {what: `${slug} → poster`, why: "software WebGL: no real GPU here"})
       setState("failed")
       return () => io.disconnect()
     }
@@ -61,9 +63,11 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
         document.addEventListener("visibilitychange", apply)
         canvas.dataset.ready = "1"
         setState("live")
+        if (!frozen) logEvent("demo", {what: `${slug} → live`, why: opts.phone ? "phone size" : "laptop size"})
         if (!frozen && !params.has("force")) {
           stopWatch = watchFrames(() => {
             console.info(`demoscene ${slug}: under 20 fps here, showing the poster`)
+            logEvent("demo", {what: `${slug} → poster`, why: "under 20 fps here"})
             // fade to the poster under it, never a cut (basic-visual-decency 3.2)
             canvas.style.opacity = "0"
             window.setTimeout(() => {
@@ -77,6 +81,7 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
       })
       .catch((err) => {
         console.warn(`demoscene ${slug}:`, err)
+        logEvent("demo", {ok: false, what: `${slug} → poster`, why: `failed to start: ${err instanceof Error ? err.message : String(err)}`})
         if (!disposed) setState("failed")
       })
 

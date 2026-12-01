@@ -52,3 +52,6 @@ WARP.md
 
 # after-build journey reports stay local
 journey/
+
+# site log local copy (tools/sitelog.py pull)
+/logs/
