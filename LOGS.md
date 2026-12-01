@@ -5,7 +5,7 @@ Every page opened, click, contact pick, copy, mail / Telegram hand-off, demoscen
 | Where | What | Read it |
 |---|---|---|
 | Vercel runtime logs, project `calmmage` | one `site-event <time> <action> ok\|FAIL <path> «what» → to (why) [device country session]` line + its JSON; refused lines (`site-event refused 400: …`) and store failures (`site-log store failed: …`) | `python3 tools/sitelog.py pull` → `logs/site-events.log` (local copy, gitignored); `tail` |
-| Blob store `calmmage-site-log` (private), once connected | one JSON file per line: `events/<day>/<time>~<action>~ok\|FAIL~<id>.json` | `vercel blob list --prefix events/` |
+| Blob store `calmmage-site-log` (private, fra1, connected 1 Dec 2026) | one JSON file per line, kept for good: `events/<day>/<time>~<action>~ok\|FAIL~<id>.json` | Vercel dashboard → Storage → calmmage-site-log; the CLI needs the store token: `BLOB_READ_WRITE_TOKEN=… vercel blob list --prefix events/` |
 | `GET https://calmmage.com/api/log` | the store, the build, lines and failures in the last 24 h | `python3 tools/sitelog.py health` |
 
 Never logged: IP addresses, anything the visitor typed (only its length), the query of a link that leaves the site.
