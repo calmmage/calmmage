@@ -35,7 +35,28 @@ export function Navigation({locale}: {locale?: Locale}) {
           </Link>
 
           <div className="hidden md:flex items-center gap-7">
-            {navItems.map((item) => (
+            {/* his pick, 1 Dec 2026 (eye check 4.2, 3–5 links per level): «Fold into one» — Art and Blog share one link, both open on hover */}
+            {navItems.filter((item) => item.key !== "blog").map((item) => item.key === "art" ? (
+              <div key="art-blog" className="group relative">
+                <Link
+                  href={localizedHref("/art", resolvedLocale)}
+                  aria-current={isActive("/art") || isActive("/blog") ? "page" : undefined}
+                  className={cn("text-sm font-medium transition-colors duration-100", isActive("/art") || isActive("/blog") ? "text-primary" : "text-muted-foreground hover:text-primary")}
+                >
+                  {labels.art} · {labels.blog}
+                </Link>
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-100 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div className="w-72 rounded-lg border border-border bg-background/95 p-1.5 shadow-xl backdrop-blur">
+                    {(["art", "blog"] as const).map((k) => (
+                      <Link key={k} href={localizedHref(`/${k}`, resolvedLocale)} className="block rounded-md px-3 py-2 hover:bg-primary/10">
+                        <span className={cn("block text-sm font-medium", isActive(`/${k}`) ? "text-primary" : "text-foreground")}>{labels[k]}</span>
+                        <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{tips[k]}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
               <Link
                 key={item.key}
                 href={localizedHref(item.href, resolvedLocale)}
