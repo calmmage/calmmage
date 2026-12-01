@@ -2,7 +2,7 @@
 // pulse fronts sweeping through. Raw WebGL 2: a low-res raymarch (color + packed depth), a full-res
 // composite, then thousands of sprites snapped onto the surface and depth-tested against the march.
 import type {DemoMount} from "../types"
-import {slowGate} from "../adapt"
+import {slowGate, slowStep} from "../adapt"
 import {cameraAt, pathPoint, pointAlong, SPEED, type V3} from "./camera"
 import {acquireGL} from "./context"
 import {freeTarget, program, seeds, target, triangle, type Target} from "./gpu"
@@ -123,10 +123,10 @@ export const mount: DemoMount = async (canvas, opts) => {
     prev = now
     draw()
     frames += 1
-    if (frames === 30) {
+    if (frames === 30 || acc > 700) {
       const avg = acc / frames
       if (slow(avg) && scale > 0.3) {
-        scale *= 0.85
+        scale = Math.max(0.3, scale * slowStep(avg))
         ceiling = scale
       } else if (avg < 17.5 && scale < ceiling) scale = Math.min(ceiling, scale * 1.06)
       frames = 0
