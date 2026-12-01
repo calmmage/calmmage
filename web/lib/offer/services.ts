@@ -4,6 +4,11 @@
 // workshops = his old note in «Все мои идеи продуктов»; how it goes = his friends format, 18–24 Oct 2026.
 // Bullets only where they add meaning (writing-rules: «as much as is useful», not three each).
 
+import {booking, extras, ladder} from "./ladder"
+
+const hour = ladder.find((x) => x.id === "consultation")!
+const siteTiers = extras.find((x) => x.id === "site")!.tiers ?? []
+
 export type ServiceId = "consulting" | "agent-setup" | "turnkey" | "companion" | "site" | "workshop"
 
 export type Service = {
@@ -21,14 +26,14 @@ export const services: Service[] = [
   {
     id: "consulting",
     title: "Consultation",
-    price: "500 CHF / hour",
+    price: hour.price,
     line: "LLM, automation, productivity. Software engineering, maths, physics.",
     get: [
       "We look at your specific cases and help you build them, improve them or find a solution",
       "An abstract idea, a fantasy: you describe it to me → a prototype",
       "I show you a lot: an overview of today's AI tech for what you ask. Or I point you to the right specialists",
     ],
-    action: {label: "Book the hour", href: "https://calendar.app.google/EXZSvf6pPzS6i9AK8", external: true},
+    action: {label: "Book the hour", href: booking.consultation, external: true},
   },
   {
     id: "agent-setup",
@@ -63,7 +68,7 @@ export const services: Service[] = [
     title: "A website",
     price: "500 · 2,000 · 5,000 CHF",
     line: "Say my massage therapist is giving me a massage. I can ask: do you have a website? Want one?",
-    get: ["500 CHF: a site from one prompt", "2,000 CHF: with tweaks to your wishes", "5,000 CHF: a mega site"],
+    get: siteTiers.map((t) => `${t.price}: ${t.label}`),
     action: {label: "Ask for a site", href: "/contact?step=site"},
   },
   {
@@ -103,7 +108,7 @@ export const howItWorks: ProcessStep[] = [
     title: "Call",
     text: "A call, recorded. I show you something I've made: live demo, hand-off. On your project or on a separate one.",
     you: "Bring what you have: links, files, a screenshot.",
-    more: {lead: "Only a consultation?", links: [{label: "Book the hour yourself", href: "https://calendar.app.google/EXZSvf6pPzS6i9AK8", external: true}]},
+    more: {lead: "Only a consultation?", links: [{label: "Book the hour yourself", href: booking.consultation, external: true}]},
   },
   {
     who: "Me + agents",

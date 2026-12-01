@@ -5,7 +5,7 @@ import {TelegramLogo} from "@/components/brand-icons"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {TaskForm} from "@/components/contact/task-form"
-import {booking} from "@/lib/offer/ladder"
+import {booking, hourPrice} from "@/lib/offer/ladder"
 import {caseAsk, hello, stepOf, telegramDraft} from "@/lib/offer/actions"
 import {caseById} from "@/lib/offer/cases"
 import {policyTip} from "@/lib/offer/tips"
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 }
 
 const calls = [
-  {title: "Paid consultation", price: "500 CHF / hour", href: booking.consultation, note: "LLM, automation, productivity. Software engineering, maths, physics.", Icon: MessagesSquare},
+  {title: "Paid consultation", price: `${hourPrice} / hour`, href: booking.consultation, note: "LLM, automation, productivity. Software engineering, maths, physics.", Icon: MessagesSquare},
   {title: "Casual chat", price: "free", href: booking.casual, note: "General discussion and friendly chatter, limited slots.", Icon: Coffee},
 ]
 

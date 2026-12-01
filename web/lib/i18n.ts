@@ -1,3 +1,5 @@
+import {hourPrice} from "./offer/ladder"
+
 export const locales = ["en", "ru"] as const
 export type Locale = (typeof locales)[number]
 
@@ -84,7 +86,7 @@ export const copy: Record<Locale, Copy> = {
       {
         label: "petrlavrov.com",
         href: "https://petrlavrov.com",
-        blurb: "Paid consultation 500 CHF / 1 hour",
+        blurb: `Paid consultation ${hourPrice} / hour`,
       },
     ],
     lifeTitle: "Life",

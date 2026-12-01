@@ -1,5 +1,5 @@
 // tooltips-hover: the hover answer of every action, from the data it points at (no invented lines).
-import {booking} from "./ladder"
+import {booking, hourPrice} from "./ladder"
 import {caseById, shortTitle} from "./cases"
 import {choices} from "./choices"
 import {ladderRule} from "./ladder"
@@ -23,7 +23,7 @@ export function actionTip(a: Act): string {
     return `The task form${picked}${written}. ${nothingSent}`
   }
   if (a.href === "/contact") return formTip
-  if (a.href === booking.consultation) return "Google Calendar: pick a slot for a paid hour, 500 CHF"
+  if (a.href === booking.consultation) return `Google Calendar: pick a slot for a paid hour, ${hourPrice}`
   if (a.href === booking.casual) return "Google Calendar: a free slot to chat, limited"
   if (a.href === booking.telegram) return "Telegram channel, in Russian: AI tools I use, what I build with them"
   if (a.href === booking.dm) return "Opens a Telegram chat with me (@petr_lavrov)"

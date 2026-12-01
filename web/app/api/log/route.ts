@@ -16,6 +16,8 @@ const ALLOWED = /^https:\/\/(www\.)?calmmage\.com$|^https:\/\/calmmage-[a-z0-9-]
 export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin") ?? ""
   if (origin && !ALLOWED.test(origin)) return refuse(`origin ${origin}`, 403)
+  const declared = Number(req.headers.get("content-length") ?? 0)
+  if (declared > 4000) return refuse(`${declared} bytes declared`, 413)
   const text = await req.text()
   if (text.length > 4000) return refuse(`${text.length} bytes`, 413)
   let raw: unknown

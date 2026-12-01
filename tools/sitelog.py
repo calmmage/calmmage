@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "logs" / "site-events.log"
 JSONL = ROOT / "logs" / "site-events.jsonl"
 SEEN = ROOT / "logs" / ".seen"
+HEALTH = "https://calmmage.com/api/log"
 MARKS = ("site-event ", "site-log store failed", "site-event refused")
 
 
@@ -45,10 +46,11 @@ def vercel_lines(since: str) -> list[dict]:
     """Every row since then. The CLI answers with the newest 50 whatever -n says, so it pages back with --until."""
     rows: dict[str, dict] = {}
     until = None
-    for _ in range(200):
+    for n in range(1, 201):
         page = _query(since, until)
         fresh = [r for r in page if r.get("id") not in rows]
         rows.update({r.get("id"): r for r in page})
+        print(f"page {n}: {len(page)} rows, {len(fresh)} new, {len(rows)} so far", file=sys.stderr)
         if len(page) < 50 or not fresh:
             break
         until = _iso(min(r.get("timestamp") or 0 for r in page) + 1)
@@ -80,12 +82,15 @@ def pull(since: str) -> int:
             msg = text
             new.append((event["at"] if event else _iso(row.get("timestamp")), msg, event))
     new.sort(key=lambda x: x[0])
+    # seen first (atomic): a crash mid-append loses at most these lines, it never doubles them on the next pull
+    tmp = SEEN.with_suffix(".tmp")
+    tmp.write_text("\n".join(sorted(seen)))
+    tmp.replace(SEEN)
     with LOG.open("a") as log, JSONL.open("a") as jl:
         for _, msg, event in new:
             log.write(msg + "\n")
             if event:
                 jl.write(json.dumps(event, ensure_ascii=False) + "\n")
-    SEEN.write_text("\n".join(sorted(seen)))
     print(f"{len(new)} new line(s) → {LOG}")
     return 0
 
@@ -101,8 +106,12 @@ def tail(n: int) -> int:
 
 
 def health() -> int:
-    with urllib.request.urlopen("https://calmmage.com/api/log", timeout=20) as r:
-        data = json.load(r)
+    try:
+        with urllib.request.urlopen(HEALTH, timeout=20) as r:
+            data = json.load(r)
+    except (OSError, ValueError) as e:
+        print(f"{HEALTH} did not answer: {getattr(e, 'reason', e)}", file=sys.stderr)
+        return 2
     print(json.dumps(data, indent=2, ensure_ascii=False))
     return 0 if data.get("ok") else 1
 

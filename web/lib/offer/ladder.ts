@@ -13,6 +13,9 @@ export const booking = {
   email: "petrlavrov@calmmage.com",
 } as const
 
+/** His hour, 500 CHF (petrlavrov.com): every price line and tooltip that names it reads it from here. */
+export const hourPrice = "500 CHF"
+
 export type StepId = "free" | "oneshot" | "consultation" | "multiagent" | "personal"
 
 export type LadderStep = {
@@ -44,7 +47,7 @@ export const ladder: LadderStep[] = [
   },
   {
     id: "consultation",
-    price: "500 CHF / hour",
+    price: `${hourPrice} / hour`,
     title: "Consultation",
     what: "LLM, automation, productivity. Software engineering, maths, physics.",
     short: "LLM, automation, productivity.",

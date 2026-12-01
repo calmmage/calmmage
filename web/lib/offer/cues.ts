@@ -10,13 +10,6 @@ export const ruleBold = ["You pay me to take away your headache."]
 
 export const trackIcon: Record<Track["id"], LucideIcon> = {build: Hammer, site: Globe, learn: GraduationCap}
 
-/** The build lead: the rule that sets the price. */
-export const leadBold: Record<Track["id"], string[]> = {
-  build: ["The less involvement, the cheaper."],
-  site: ["do you have a website? Want one?"],
-  learn: ["an overview of today's AI tech for what you ask"],
-}
-
 /** Per option on the landing and the contact form: the phrase that says what you get. */
 export const stepBold: Partial<Record<StepId | "companion" | "workshop" | "unsure", string[]>> = {
   oneshot: ["feed them to an agent", "fed to an agent"],

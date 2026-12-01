@@ -2,7 +2,7 @@ import type {LucideIcon} from "lucide-react"
 import {Navigation} from "@/components/navigation"
 import {lifeIcons, sectionIcons} from "@/lib/icons"
 import {copy, type Locale} from "@/lib/i18n"
-import {site} from "@/lib/site"
+import {booking, hourPrice} from "@/lib/offer/ladder"
 
 function SectionTitle({icon: Icon, children}: {icon: LucideIcon; children: string}) {
   return (
@@ -33,10 +33,10 @@ export function AboutView({locale}: {locale: Locale}) {
             ))}
           </p>
           <a
-            href={site.bookingUrl}
+            href={booking.consultation}
             target="_blank"
             rel="noopener noreferrer"
-            data-tip={locale === "ru" ? "Google Календарь: платный час, 500 CHF" : "Google Calendar: a paid hour, 500 CHF"}
+            data-tip={locale === "ru" ? `Google Календарь: платный час, ${hourPrice}` : `Google Calendar: a paid hour, ${hourPrice}`}
             className="mt-8 inline-flex items-center gap-2 rounded-lg border border-primary/50 px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
           >
             <BookIcon aria-hidden className="h-4 w-4" strokeWidth={1.5} />

@@ -55,3 +55,6 @@ journey/
 
 # site log local copy (tools/sitelog.py pull)
 /logs/
+
+# screenshots from checks: never at the repo root (repo is public)
+/*.png
