@@ -26,7 +26,6 @@ export const cases: Case[] = [
     services: ["turnkey"],
     state: {label: "Live", tone: "live"},
     took: "14 h, ask → web app",
-    shot: true,
   },
   {
     id: "orchestrator",
