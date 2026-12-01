@@ -1,7 +1,8 @@
+import {CalendarDays, Send} from "lucide-react"
 import {booking} from "@/lib/offer/ladder"
 import {hello, telegramDraft} from "@/lib/offer/actions"
 
-const quiet = "inline-flex min-h-10 items-center text-sm font-medium text-muted-foreground transition-colors duration-100 hover:text-primary"
+const quiet = "inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors duration-100 hover:text-primary"
 
 /** f) Booking on the landing. design-code «Type to create»: the task field itself, not a button to a form.
  * Enter or «Continue» opens /contact with the task typed in (plain GET: works without JS). The paid hour and Telegram sit beside it. */
@@ -34,9 +35,11 @@ export function ContactCta() {
         </form>
         <p className="mt-2 flex flex-wrap gap-x-6">
           <a href={booking.consultation} target="_blank" rel="noopener noreferrer" className={quiet}>
+            <CalendarDays className="h-3.5 w-3.5" aria-hidden />
             Book a paid hour · 500 CHF ↗
           </a>
           <a href={telegramDraft(`${hello} My task: `)} target="_blank" rel="noopener noreferrer" className={quiet}>
+            <Send className="h-3.5 w-3.5" aria-hidden />
             Write in Telegram ↗
           </a>
         </p>
