@@ -6,6 +6,9 @@ import {booking, extras, ladder} from "@/lib/offer/ladder"
 import {services} from "@/lib/offer/services"
 import {hello, telegramDraft} from "@/lib/offer/actions"
 import {TelegramLogo} from "@/components/brand-icons"
+import {Mail} from "lucide-react"
+import {Cue} from "@/components/cue"
+import {stepBold} from "@/lib/offer/cues"
 import {cn} from "@/lib/utils"
 
 const said = (id: string) => ladder.find((x) => x.id === id)?.what ?? ""
@@ -110,12 +113,13 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
           ))}
         </div>
         <p className="mt-1.5 max-w-xl px-2 text-sm leading-relaxed text-muted-foreground" aria-live="polite">
-          {choices.find((c) => c.id === step)?.next}
+          <Cue text={choices.find((c) => c.id === step)?.next ?? ""} bold={stepBold[step as keyof typeof stepBold]} />
         </p>
       </fieldset>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <a href={href} className={cn(btn, "bg-primary text-primary-foreground hover:bg-primary/85")}>
+        <a href={href} className={cn(btn, "gap-2 bg-primary text-primary-foreground hover:bg-primary/85")}>
+          <Mail className="h-4 w-4" aria-hidden />
           Open the email
         </a>
         <a href={tg} target="_blank" rel="noopener noreferrer" title="Send in Telegram" className={cn(outline, "gap-2")}>
@@ -127,10 +131,10 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
         </button>
       </div>
       <p className="text-sm text-muted-foreground">
-        Opens your mail app or Telegram, filled in. Nothing is sent until you press send.
+        Opens your mail app or Telegram, filled in. <strong className="font-semibold text-foreground">Nothing is sent until you press send.</strong>
       </p>
       <p className="text-sm leading-relaxed text-muted-foreground">
-        <span className="text-pen">Next:</span> a call → my agents build → before the next call you get repo + url + demo video.{" "}
+        <span className="text-pen">Next:</span> a call → my agents build → before the next call you get <strong className="font-semibold text-foreground">repo + url + demo video</strong>.{" "}
         <Link href="/services#how" className="text-primary hover:underline">
           How it goes →
         </Link>

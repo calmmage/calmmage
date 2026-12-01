@@ -1,4 +1,7 @@
 import Link from "next/link"
+import {Quote} from "lucide-react"
+import {Cue} from "@/components/cue"
+import {ruleBold} from "@/lib/offer/cues"
 import {services} from "@/lib/offer/services"
 import {ladderRule} from "@/lib/offer/ladder"
 import type {Action} from "@/lib/offer/tracks"
@@ -9,8 +12,11 @@ export function OfferHeading() {
   return (
     <>
       <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">Services</h2>
-      <blockquote className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground" title={ladderRule.ru}>
-        &quot;{ladderRule.en}&quot;
+      <blockquote className="mt-3 flex max-w-2xl gap-3 border-l-2 border-primary/60 pl-4 text-base leading-relaxed text-foreground/75" title={ladderRule.ru}>
+        <Quote className="mt-1 h-4 w-4 shrink-0 rotate-180 fill-primary/30 text-primary" aria-hidden />
+        <p>
+          <Cue text={ladderRule.en} bold={ruleBold} />
+        </p>
       </blockquote>
     </>
   )

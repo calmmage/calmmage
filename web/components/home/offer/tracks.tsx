@@ -7,6 +7,9 @@ import {ActionButton, arrowChoice, OfferHeading, ServicesLink} from "./shared"
 import {ProofStrip} from "./proof-strip"
 import {TryPrompt} from "@/components/try-prompt"
 import {freeTry} from "@/lib/offer/actions"
+import {Gift} from "lucide-react"
+import {Cue} from "@/components/cue"
+import {involvement, involvementLabel, leadBold, stepBold, stepIcon, trackIcon} from "@/lib/offer/cues"
 
 /** B) Offer by what you need: three tracks, one open at a time, the free route under them. */
 export function OfferTracks() {
@@ -39,7 +42,10 @@ export function OfferTracks() {
                 : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground",
             )}
           >
-            <span>{t.label}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <TrackIcon id={t.id} />
+              {t.label}
+            </span>
             <span className={cn("text-xs font-normal", t.id === open ? "text-primary/80" : "text-muted-foreground/80")}>
               {t.hint}
             </span>
@@ -48,7 +54,9 @@ export function OfferTracks() {
       </div>
 
       <div id="track-panel" role="tabpanel" aria-labelledby={`track-${open}`} className="mt-4">
-        <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{track.lead}</p>
+        <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+          <Cue text={track.lead} bold={leadBold[track.id]} />
+        </p>
         <ul className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
           {track.options.map((o, i) => (
             <li
@@ -58,11 +66,17 @@ export function OfferTracks() {
                 o.what ? "flex-col p-5" : "items-baseline justify-between gap-4 px-5 py-3 md:flex-col md:justify-start md:gap-0 md:p-5",
               )}
             >
-              <p className={cn("font-semibold tracking-tight text-foreground", "text-2xl")}>
-                {o.price}
-              </p>
-              <h3 className={cn("font-medium text-foreground", o.what ? "mt-1" : "md:mt-1")}>{o.title}</h3>
-              {o.what && <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{o.what}</p>}
+              <p className="text-2xl font-semibold tracking-tight text-foreground">{o.price}</p>
+              <h3 className={cn("inline-flex items-center gap-2 font-medium text-foreground", o.what ? "mt-1" : "md:mt-1")}>
+                <OptionIcon k={o.key} />
+                {o.title}
+              </h3>
+              <Involvement k={o.key} />
+              {o.what && (
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  <Cue text={o.what} bold={stepBold[o.key as keyof typeof stepBold]} />
+                </p>
+              )}
               {o.when && <p className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">{o.when}</p>}
               {!track.action && (
                 <ActionButton action={o.action} strong={i === 0 && !o.action.external} className="mt-4" />
@@ -76,7 +90,8 @@ export function OfferTracks() {
 
       <div className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         <p>
-          <span className="font-medium text-foreground">{freeStep.price}:</span>{" "}
+          <Gift className="mr-1.5 inline h-4 w-4 -translate-y-px text-primary" aria-hidden />
+          <span className="font-semibold text-foreground">{freeStep.price}:</span>{" "}
           {freeStep.what}{" "}
           <a
             href={freeStep.action.href}
@@ -92,5 +107,31 @@ export function OfferTracks() {
 
       <ServicesLink />
     </section>
+  )
+}
+
+function TrackIcon({id}: {id: Track["id"]}) {
+  const Icon = trackIcon[id]
+  return <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+}
+
+function OptionIcon({k}: {k: string}) {
+  const Icon = stepIcon[k as keyof typeof stepIcon]
+  return Icon ? <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden /> : null
+}
+
+/** How much of him the option takes: three bars, filled by his rule «the less involvement, the cheaper», with its words. */
+function Involvement({k}: {k: string}) {
+  const n = involvement[k as keyof typeof involvement]
+  if (!n) return null
+  return (
+    <p className="mt-1.5 inline-flex items-center gap-2 text-xs text-muted-foreground" title="How much of me it takes">
+      <span className="inline-flex gap-0.5" aria-hidden>
+        {[1, 2, 3].map((i) => (
+          <span key={i} className={cn("h-1.5 w-4 rounded-full", i <= n ? "bg-primary" : "bg-foreground/15")} />
+        ))}
+      </span>
+      {involvementLabel[n]}
+    </p>
   )
 }

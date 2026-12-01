@@ -1,6 +1,8 @@
 import Link from "next/link"
 import {cases, shortTitle} from "@/lib/offer/cases"
 import type {Service} from "@/lib/offer/services"
+import {Cue} from "@/components/cue"
+import {serviceBold, serviceIcon} from "@/lib/offer/cues"
 
 /** Up to 5 case chips show whole; more → 4 and «+N more», the rest one click away on /work, filtered. */
 const chipsShown = (n: number) => (n <= 5 ? n : 4)
@@ -9,11 +11,15 @@ const chipsShown = (n: number) => (n <= 5 ? n : 4)
 export function ServiceBlock({service: s}: {service: Service}) {
   const behind = cases.filter((c) => c.services.includes(s.id))
   const shown = chipsShown(behind.length)
+  const Icon = serviceIcon[s.id]
   return (
     <article id={s.id} className="grid scroll-mt-20 gap-3 py-6 md:grid-cols-[14rem_1fr] md:gap-10">
       <div>
-        <h3 className="text-lg font-semibold text-foreground">{s.title}</h3>
-        <p className="mt-0.5 text-[15px] text-primary">{s.price}</p>
+        <h3 className="flex items-start gap-2 text-lg font-semibold text-foreground">
+          <Icon className="mt-[5px] h-[18px] w-[18px] shrink-0 text-primary" aria-hidden />
+          {s.title}
+        </h3>
+        <p className="mt-0.5 text-[15px] font-semibold text-primary">{s.price}</p>
         {s.action.external ? (
           <a href={s.action.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:h-9">
             {s.action.label} ↗
@@ -25,12 +31,16 @@ export function ServiceBlock({service: s}: {service: Service}) {
         )}
       </div>
       <div>
-        <p className="text-[15px] leading-relaxed text-foreground/90">{s.line}</p>
+        <p className="text-[15px] leading-relaxed text-foreground/80">
+          <Cue text={s.line} bold={serviceBold[s.id]} />
+        </p>
         <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
           {s.get.map((g) => (
             <li key={g} className="flex gap-3">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
-              {g}
+              <span>
+                <Cue text={g} nums />
+              </span>
             </li>
           ))}
         </ul>

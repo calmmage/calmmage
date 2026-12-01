@@ -1,5 +1,6 @@
 import type {Metadata} from "next"
-import {Mail} from "lucide-react"
+import {Coffee, Mail, MessagesSquare} from "lucide-react"
+import {Cue} from "@/components/cue"
 import {TelegramLogo} from "@/components/brand-icons"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
 }
 
 const calls = [
-  {title: "Paid consultation", price: "500 CHF / hour", href: booking.consultation, note: "LLM, automation, productivity. Software engineering, maths, physics."},
-  {title: "Casual chat", price: "free", href: booking.casual, note: "General discussion and friendly chatter, limited slots."},
+  {title: "Paid consultation", price: "500 CHF / hour", href: booking.consultation, note: "LLM, automation, productivity. Software engineering, maths, physics.", Icon: MessagesSquare},
+  {title: "Casual chat", price: "free", href: booking.casual, note: "General discussion and friendly chatter, limited slots.", Icon: Coffee},
 ]
 
 /** Where the visitor came from (a case, a lab piece) becomes the first line of the task and picks the step. */
@@ -37,7 +38,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
         <section>
           <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Contact</h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Professional work is paid by default. I also choose projects and people I want to give my time to.
+            <Cue text="Professional work is paid by default. I also choose projects and people I want to give my time to." bold={["paid by default"]} />
           </p>
           <div className="mt-6">
             <TaskForm key={`${from.step}-${from.task}`} initialStep={from.step} initialTask={from.task} />
@@ -56,8 +57,11 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
                   className="block rounded-md border border-border px-3 py-2.5 transition-colors duration-100 hover:border-primary"
                 >
                   <span className="flex items-baseline justify-between gap-3">
-                    <span className="font-medium text-foreground">{c.title} ↗</span>
-                    <span className="text-sm text-muted-foreground">{c.price}</span>
+                    <span className="inline-flex items-center gap-2 font-medium text-foreground">
+                      <c.Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                      {c.title} ↗
+                    </span>
+                    <span className={c.price === "free" ? "text-sm font-semibold text-emerald-300" : "text-sm font-semibold text-foreground"}>{c.price}</span>
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">{c.note}</span>
                 </a>

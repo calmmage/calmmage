@@ -1,4 +1,5 @@
 import {CalendarDays} from "lucide-react"
+import {Cue} from "@/components/cue"
 import {TelegramLogo} from "../brand-icons"
 import {booking} from "@/lib/offer/ladder"
 import {hello, telegramDraft} from "@/lib/offer/actions"
@@ -13,7 +14,7 @@ export function ContactCta() {
       <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-14">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">Contact</h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          Professional work is paid by default. I also choose projects and people I want to give my time to.
+          <Cue text="Professional work is paid by default. I also choose projects and people I want to give my time to." bold={["paid by default"]} />
         </p>
         <form action="/contact" method="get" className="mt-6 flex max-w-2xl gap-2">
           <label className="sr-only" htmlFor="cta-task">

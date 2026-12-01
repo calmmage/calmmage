@@ -1,4 +1,7 @@
 import Link from "next/link"
+import {Quote} from "lucide-react"
+import {Cue} from "@/components/cue"
+import {reviewBold} from "@/lib/offer/cues"
 import {CaseRow} from "@/components/work/case-row"
 import {caseById, cases, featuredCaseIds} from "@/lib/offer/cases"
 import {quotes} from "@/lib/offer/quotes"
@@ -18,16 +21,17 @@ export function Proof() {
         </div>
         <div className="mt-4">
           {featured.map((c) => (
-            <CaseRow key={c.id} c={c} />
+            <CaseRow key={c.id} c={c} thumb />
           ))}
         </div>
 
         <h3 className="mt-12 text-lg font-semibold text-foreground">Reviews</h3>
         <ul className="mt-4 grid gap-6 md:grid-cols-3">
           {quotes.slice(0, 3).map((q) => (
-            <li key={q.text}>
-              <blockquote className="text-[15px] leading-relaxed text-foreground/90" title={q.gloss ? q.text : undefined}>
-                &quot;{q.gloss ?? q.text}&quot;
+            <li key={q.text} className="border-l-2 border-primary/50 pl-4">
+              <Quote className="h-4 w-4 rotate-180 fill-primary/30 text-primary" aria-hidden />
+              <blockquote className="mt-1.5 text-[15px] leading-relaxed text-foreground/80" title={q.gloss ? q.text : undefined}>
+                &quot;<Cue text={q.gloss ?? q.text} bold={reviewBold} />&quot;
               </blockquote>
               <p className="mt-1.5 text-xs text-muted-foreground">{q.by}</p>
               <ServiceLink id={q.service} />

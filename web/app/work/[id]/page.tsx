@@ -1,4 +1,5 @@
 import type {Metadata} from "next"
+import {Cue} from "@/components/cue"
 import Link from "next/link"
 import {notFound} from "next/navigation"
 import {Navigation} from "@/components/navigation"
@@ -75,7 +76,7 @@ export default function CasePage({params}: {params: {id: string}}) {
           {rows.map((r) => (
             <div key={r.k} className="grid gap-0.5 md:grid-cols-[7rem_1fr] md:gap-6">
               <dt className="text-sm text-muted-foreground">{r.k}</dt>
-              <dd className="leading-relaxed text-foreground/90">{r.v}</dd>
+              <dd className="leading-relaxed text-foreground/90">{typeof r.v === "string" ? <Cue text={r.v} nums /> : r.v}</dd>
             </div>
           ))}
         </dl>

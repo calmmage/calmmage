@@ -2,6 +2,10 @@ import Link from "next/link"
 import {caseById, shortTitle} from "@/lib/offer/cases"
 import type {Track} from "@/lib/offer/tracks"
 import {CaseState} from "@/components/work/case-state"
+import {GitBranch, Link2, Video, type LucideIcon} from "lucide-react"
+
+/** What you get, one icon per thing: repo, url, demo video. */
+const getIcon: Record<string, LucideIcon> = {repo: GitBranch, url: Link2, "demo video": Video}
 
 /** Under a track: what you get (his words, left to right), then the real cases that show it. Each opens the whole case. */
 export function ProofStrip({track}: {track: Track}) {
@@ -10,9 +14,18 @@ export function ProofStrip({track}: {track: Track}) {
     <div className="mt-4 grid gap-3 md:grid-cols-[auto_1fr] md:items-start md:gap-8">
       {track.get ? (
         <div className="text-sm text-muted-foreground md:pt-2">
-          <p className="flex items-center gap-2">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             You get <span aria-hidden>→</span>
-            <span className="font-medium text-foreground">{track.get}</span>
+            {track.get.split(" + ").map((g, i) => {
+              const Icon = getIcon[g]
+              return (
+                <span key={g} className="inline-flex items-center gap-1 font-semibold text-foreground">
+                  {i > 0 ? <span className="mr-1 font-normal text-muted-foreground">+</span> : null}
+                  {Icon ? <Icon className="h-3.5 w-3.5 text-primary" aria-hidden /> : null}
+                  {g}
+                </span>
+              )
+            })}
           </p>
           {/* explaining: the words here, the steps with pictures one click away */}
           <Link href="/services#how" className="mt-1 inline-flex min-h-9 items-center text-primary hover:underline">

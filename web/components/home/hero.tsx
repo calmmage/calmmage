@@ -2,8 +2,17 @@
 
 import Link from "next/link"
 import {useEffect, useState} from "react"
+import {ArrowRight, BotMessageSquare, MessageSquareText, PackageCheck} from "lucide-react"
 import {cn} from "@/lib/utils"
+import {Cue} from "@/components/cue"
 import {HeroDemo} from "./hero-demo"
+
+/** His «You say what you want → my agents build it → you get repo + url + demo video», as three steps read left to right. */
+const flow = [
+  {Icon: MessageSquareText, text: "You say what you want"},
+  {Icon: BotMessageSquare, text: "my agents build it"},
+  {Icon: PackageCheck, text: "you get ", strong: "repo + url + demo video"},
+]
 
 /** a) Hero: the realtime demoscene piece behind who he is and the two next steps.
  * Lines: his «Делаем, чтобы просто работало. За вас…» (27–29 Oct 2026) and his 25 Oct 2026 note «… says what he wants on the call →
@@ -41,12 +50,23 @@ export function Hero() {
           <h1 className="text-4xl font-bold tracking-tight text-[oklch(0.87_0.025_235)] md:text-6xl">Petr Lavrov</h1>
           <p className="mt-3 text-xl font-medium leading-snug text-[oklch(0.83_0.02_235)] md:mt-4 md:text-2xl">We make it just work. For you.</p>
           <p className="mt-3 text-[15px] leading-relaxed text-[oklch(0.78_0.02_235)] md:text-base">
-            For people who have the money but no time to poke at AI and set it up. Or who already tried and found out
-            it doesn&apos;t work the way they thought.
+            <Cue
+              text="For people who have the money but no time to poke at AI and set it up. Or who already tried and found out it doesn't work the way they thought."
+              bold={["the money but no time", "doesn't work the way they thought"]}
+            />
           </p>
-          <p className="mt-2 text-[15px] leading-relaxed text-[oklch(0.78_0.02_235)] md:text-base">
-            You say what you want → my agents build it → you get repo + url + demo video.
-          </p>
+          <ol className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-[15px] text-[oklch(0.83_0.02_235)] md:w-max md:text-base">
+            {flow.map(({Icon, text, strong}, i) => (
+              <li key={text} className="inline-flex items-center gap-1.5">
+                <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                <span>
+                  {text}
+                  {strong ? <strong className="font-semibold text-foreground">{strong}</strong> : null}
+                </span>
+                {i < flow.length - 1 ? <ArrowRight className="h-3.5 w-3.5 text-foreground/45" aria-label="then" /> : null}
+              </li>
+            ))}
+          </ol>
           <div className="mt-6 flex gap-2.5">
             <Link
               href="/contact"

@@ -6,6 +6,9 @@ import {ServiceBlock} from "@/components/services/service-block"
 import {Process} from "@/components/services/process"
 import {objections, services, type ServiceId} from "@/lib/offer/services"
 import {tracks} from "@/lib/offer/tracks"
+import {MessageCircleQuestion} from "lucide-react"
+import {Cue} from "@/components/cue"
+import {answerBold, trackIcon} from "@/lib/offer/cues"
 
 export const metadata: Metadata = {
   title: "Services",
@@ -26,33 +29,42 @@ export default function ServicesPage() {
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-24 md:px-6 md:pt-28">
         <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Services</h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          Honestly, I fell in love with AI almost at once and understood: this is my thing. Now I enjoy it in a million
-          different ways.
+          <Cue
+            text="Honestly, I fell in love with AI almost at once and understood: this is my thing. Now I enjoy it in a million different ways."
+            bold={["this is my thing"]}
+          />
         </p>
 
         <Process />
 
-        {groups.map((g) => (
+        {groups.map((g) => {
+          const Icon = trackIcon[g.track]
+          return (
           <section key={g.track} id={g.track} aria-labelledby={`${g.track}-h`} className="mt-12 scroll-mt-20">
-            <h2 id={`${g.track}-h`} className="text-xl font-semibold text-foreground">
+            <h2 id={`${g.track}-h`} className="inline-flex items-center gap-2.5 text-xl font-semibold text-foreground">
+              <Icon className="h-5 w-5 text-primary" aria-hidden />
               {tracks.find((t) => t.id === g.track)?.label}
             </h2>
             <div className="mt-1 md:pl-6">
               {g.ids.map((id) => services.find((s) => s.id === id)).map((s) => (s ? <ServiceBlock key={s.id} service={s} /> : null))}
             </div>
           </section>
-        ))}
+          )
+        })}
 
         <section aria-labelledby="doubts" className="mt-12">
           <h2 id="doubts" className="text-lg font-semibold text-foreground">Objections</h2>
           <dl className="mt-3 grid gap-6 md:grid-cols-3">
             {objections.map((o) => (
               <div key={o.q}>
-                <dt className="text-foreground/90" title={o.q}>
-                  &quot;{o.gloss}&quot;
+                <dt className="flex gap-2 border-l-2 border-pen/60 pl-3 italic text-foreground/90" title={o.q}>
+                  <MessageCircleQuestion className="mt-1 h-4 w-4 shrink-0 not-italic text-pen" aria-hidden />
+                  <span>&quot;{o.gloss}&quot;</span>
                 </dt>
-                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{o.a}</dd>
-                <dd>
+                <dd className="mt-2 pl-[calc(0.75rem+2px)] text-sm leading-relaxed text-muted-foreground">
+                  <Cue text={o.a} bold={answerBold} />
+                </dd>
+                <dd className="pl-[calc(0.75rem+2px)]">
                   <Link href={o.action.href} className="inline-flex min-h-9 items-center text-sm font-medium text-primary hover:underline">
                     {o.action.label} →
                   </Link>

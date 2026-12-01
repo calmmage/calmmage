@@ -1,4 +1,6 @@
 import Link from "next/link"
+import {Cue} from "@/components/cue"
+import {outcomeBold} from "@/lib/offer/cues"
 import {restTitle, shortTitle, type Case} from "@/lib/offer/cases"
 import {CaseState} from "./case-state"
 import {hostOf} from "./case-row"
@@ -13,7 +15,7 @@ export function CasePreview({c}: {c: Case}) {
       </h2>
       <p className="mt-1 text-xs text-muted-foreground">For: {c.for}</p>
       <CaseState c={c} className="mt-2.5" />
-      {c.outcome ? <p className="mt-2 text-sm leading-relaxed text-foreground/90">{c.outcome}</p> : null}
+      {c.outcome ? <p className="mt-2 text-sm leading-relaxed text-foreground/90"><Cue text={c.outcome} bold={outcomeBold} nums /></p> : null}
       {c.shot ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={`/work/${c.id}.jpg`} alt={`${shortTitle(c)}, as it looks live`} width={1280} height={800} className="mt-3 aspect-[16/10] w-full rounded-md border border-border object-cover object-top" />
