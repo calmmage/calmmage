@@ -14,7 +14,7 @@ const calls = [
   {title: "Casual chat", price: "free · limited slots", href: booking.casual, note: "General talk, when slots are open."},
 ]
 
-export default function ContactPage() {
+export default function ContactPage({searchParams}: {searchParams: {step?: string}}) {
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
@@ -25,7 +25,7 @@ export default function ContactPage() {
             I ask for the task first and name the price last.
           </p>
           <div className="mt-10">
-            <TaskForm />
+            <TaskForm initialStep={searchParams.step} />
           </div>
         </section>
 

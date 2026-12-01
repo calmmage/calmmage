@@ -1,6 +1,6 @@
 "use client"
 
-import {useEffect, useMemo, useState} from "react"
+import {useMemo, useState} from "react"
 import {booking} from "@/lib/offer/ladder"
 import {cn} from "@/lib/utils"
 
@@ -18,16 +18,12 @@ const field =
   "w-full rounded-lg border border-border bg-card/60 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
 
 /** f) Write the task: pick a step, three questions, the email opens ready to send. */
-export function TaskForm() {
-  const [step, setStep] = useState<ChoiceId>("unsure")
+export function TaskForm({initialStep}: {initialStep?: string}) {
+  const known = choices.find((c) => c.id === initialStep)
+  const [step, setStep] = useState<ChoiceId>(known ? known.id : "unsure")
   const [task, setTask] = useState("")
   const [when, setWhen] = useState("")
   const [links, setLinks] = useState("")
-
-  useEffect(() => {
-    const s = new URLSearchParams(window.location.search).get("step")
-    if (s && choices.some((c) => c.id === s)) setStep(s as ChoiceId)
-  }, [])
 
   const href = useMemo(() => {
     const label = choices.find((c) => c.id === step)?.label ?? ""
