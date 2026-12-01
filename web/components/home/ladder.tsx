@@ -1,14 +1,12 @@
 import Link from "next/link"
-import {extras, ladder, ladderRule} from "@/lib/offer/ladder"
+import {extras, ladder} from "@/lib/offer/ladder"
+import {OfferHeading, ServicesLink} from "./offer/shared"
 
-/** b) The product offering as one ladder: free → $10,000, each step with its own next action. */
+/** A) The product offering as one ladder: free → $10,000, each step with its own next action. */
 export function Ladder() {
   return (
     <section id="offer" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-20 md:py-28">
-      <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Work with me</h2>
-      <blockquote className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground" title={ladderRule.ru}>
-        «{ladderRule.en}»
-      </blockquote>
+      <OfferHeading />
 
       <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-5">
         {ladder.map((step, i) => (
@@ -71,12 +69,7 @@ export function Ladder() {
         ))}
       </ul>
 
-      <Link
-        href="/services"
-        className="mt-8 inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-      >
-        What each service includes, with its cases →
-      </Link>
+      <ServicesLink />
     </section>
   )
 }
