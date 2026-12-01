@@ -15,6 +15,17 @@ export function OfferHeading() {
   )
 }
 
+/** ←/→ (and ↑/↓) move the choice in a tab list or radio group and focus it; Home/End jump to the ends. */
+export function arrowChoice(e: React.KeyboardEvent<HTMLElement>, at: number, count: number, pick: (i: number) => void) {
+  const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]
+  const next = step !== undefined ? (at + step + count) % count : e.key === "Home" ? 0 : e.key === "End" ? count - 1 : -1
+  if (next < 0) return
+  e.preventDefault()
+  pick(next)
+  const items = e.currentTarget.querySelectorAll<HTMLElement>("[role=tab],[role=radio]")
+  items[next]?.focus()
+}
+
 const base = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-medium transition-colors"
 
 /** Inside links get the filled look; outside links (calendar, channel) the outlined one with ↗. */

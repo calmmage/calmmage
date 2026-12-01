@@ -3,7 +3,7 @@
 import {useState} from "react"
 import {involvement, sideOffers} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
-import {ActionButton, OfferHeading, ServicesLink} from "./shared"
+import {ActionButton, arrowChoice, OfferHeading, ServicesLink} from "./shared"
 
 /** C) Offer as one dial: how much of me the work needs, from you alone to me on your project. */
 export function OfferDial() {
@@ -22,12 +22,18 @@ export function OfferDial() {
           style={{width: `${(at / last) * 80}%`}}
           aria-hidden
         />
-        <div role="radiogroup" aria-label="How much of me does it need?" className="relative grid grid-cols-5">
+        <div
+          role="radiogroup"
+          aria-label="How much of me does it need?"
+          onKeyDown={(e) => arrowChoice(e, at, involvement.length, setAt)}
+          className="relative grid grid-cols-5"
+        >
           {involvement.map((s, i) => (
             <button
               key={s.option.key}
               role="radio"
               aria-checked={i === at}
+              tabIndex={i === at ? 0 : -1}
               onClick={() => setAt(i)}
               className="group flex flex-col items-center gap-2 px-1 pb-1 text-center"
             >

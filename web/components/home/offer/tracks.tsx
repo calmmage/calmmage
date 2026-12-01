@@ -3,18 +3,24 @@
 import {useState} from "react"
 import {freeStep, tracks, type Track} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
-import {ActionButton, OfferHeading, ServicesLink} from "./shared"
+import {ActionButton, arrowChoice, OfferHeading, ServicesLink} from "./shared"
 
 /** B) Offer by what you need: three tracks, one open at a time, the free route under them. */
 export function OfferTracks() {
   const [open, setOpen] = useState<Track["id"]>("build")
   const track = tracks.find((t) => t.id === open)!
+  const at = tracks.indexOf(track)
   return (
     <section id="offer" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-20 md:py-28">
       <OfferHeading />
 
       <p className="mt-10 text-sm font-medium text-foreground">What do you need?</p>
-      <div role="tablist" aria-label="What do you need?" className="mt-3 flex flex-wrap gap-2">
+      <div
+        role="tablist"
+        aria-label="What do you need?"
+        onKeyDown={(e) => arrowChoice(e, at, tracks.length, (i) => setOpen(tracks[i].id))}
+        className="mt-3 flex flex-wrap gap-2"
+      >
         {tracks.map((t) => (
           <button
             key={t.id}
@@ -22,6 +28,7 @@ export function OfferTracks() {
             id={`track-${t.id}`}
             aria-selected={t.id === open}
             aria-controls="track-panel"
+            tabIndex={t.id === open ? 0 : -1}
             onClick={() => setOpen(t.id)}
             className={cn(
               "flex min-h-11 flex-col items-start justify-center rounded-2xl border px-5 py-2 text-left text-sm font-medium transition-colors",
