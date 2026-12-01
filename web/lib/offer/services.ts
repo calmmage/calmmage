@@ -35,7 +35,7 @@ export const services: Service[] = [
     line: "I want to set up AI things for people. Mine is set up amazingly and it flies, and lots of people have theirs half set up or haven't even started.",
     get: [
       "$100, one shot: we take your specs, feed them to an agent, a couple of fixes, and that's it",
-      "$1,000, multi-agent: I put all the materials into my agents and check that they made something good",
+      "$1,000, multi-agent: my personal agentic setup, the way it goes above",
     ],
     action: {label: "Send the task", href: "/contact?step=oneshot"},
   },
@@ -67,7 +67,7 @@ export const services: Service[] = [
     id: "workshop",
     title: "Lectures and workshops",
     price: "Per team",
-    line: "On AI. I've already run a few, one-off, on different topics: for programmers, for business people…",
+    line: "I've already run several on AI, one-off, on different topics: for programmers, for business people…",
     get: [],
     action: {label: "Ask about a date", href: "/contact?step=workshop"},
   },
