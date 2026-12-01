@@ -3,7 +3,7 @@
 import {useState} from "react"
 import {freeStep, tracks, type Track} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
-import {ActionButton, arrowChoice, OfferHeading, ServicesLink} from "./shared"
+import {ActionButton, arrowChoice, OfferHeading} from "./shared"
 import {ProofStrip} from "./proof-strip"
 import {TryPrompt} from "@/components/try-prompt"
 import {freeTry} from "@/lib/offer/actions"
@@ -11,17 +11,14 @@ import {Gift} from "lucide-react"
 import {Cue} from "@/components/cue"
 import {involvement, involvementLabel, stepBold, stepIcon, trackIcon} from "@/lib/offer/cues"
 import {actionTip} from "@/lib/offer/tips"
-import {useLook} from "../look"
 
 /** B) Offer by what you need: three tracks, one open at a time, the free route under them. */
 export function OfferTracks() {
   const [open, setOpen] = useState<Track["id"]>("build")
   const track = tracks.find((t) => t.id === open)!
   const at = tracks.indexOf(track)
-  // next: no lone «All 6 services» button at the end any more, so the offer ends on the free line without its empty tail
-  const tight = useLook() === "next"
   return (
-    <section id="offer" className={cn("mx-auto max-w-6xl scroll-mt-16 px-5 py-10 md:px-6 md:py-14", tight && "pb-4 md:pb-4")}>
+    <section id="offer" className="mx-auto max-w-6xl scroll-mt-16 px-5 pb-4 pt-10 md:px-6 md:pb-4 md:pt-14">
       <OfferHeading />
 
       <div
@@ -109,7 +106,6 @@ export function OfferTracks() {
         <TryPrompt repo={freeTry.repo} summary="Try one in your agent" tip={`${freeTry.name}: ${freeTry.what}\nA prompt for your own agent: it sets this up for you, free`} />
       </div>
 
-      <ServicesLink />
     </section>
   )
 }

@@ -3,7 +3,7 @@ import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {ServiceBlock} from "@/components/services/service-block"
 import {Process} from "@/components/services/process"
-import {objections, services, type Service, type ServiceId} from "@/lib/offer/services"
+import {objections, services, type ServiceId} from "@/lib/offer/services"
 import {tracks} from "@/lib/offer/tracks"
 import {MessageCircleQuestion} from "lucide-react"
 import {Cue} from "@/components/cue"
@@ -16,8 +16,8 @@ const groups: {track: "build" | "learn"; ids: ServiceId[]}[] = [
   {track: "learn", ids: ["consulting", "companion", "workshop"]},
 ]
 
-/** c) Personal services page. servicesFirst (redesign-enhance proposal): what you can buy and for how much on the first screen, Process after it. */
-export function ServicesView({servicesFirst = false}: {servicesFirst?: boolean}) {
+/** c) Personal services page: what you can buy and for how much on the first screen, Process after it (redesign-enhance). */
+export function ServicesView() {
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
@@ -30,8 +30,6 @@ export function ServicesView({servicesFirst = false}: {servicesFirst?: boolean})
           Services
         </h1>
 
-        {servicesFirst ? null : <Process />}
-
         {groups.map((g) => {
           const Icon = trackIcon[g.track]
           return (
@@ -41,13 +39,13 @@ export function ServicesView({servicesFirst = false}: {servicesFirst?: boolean})
               {tracks.find((t) => t.id === g.track)?.label}
             </h2>
             <div className="mt-1 md:pl-6">
-              {g.ids.map((id) => services.find((s) => s.id === id)).map((s) => (s ? <ServiceBlock key={s.id} service={servicesFirst ? below(s) : s} /> : null))}
+              {g.ids.map((id) => services.find((s) => s.id === id)).map((s) => (s ? <ServiceBlock key={s.id} service={s} /> : null))}
             </div>
           </section>
           )
         })}
 
-        {servicesFirst ? <Process /> : null}
+        <Process />
 
         <section aria-labelledby="doubts" className="mt-12">
           <h2 id="doubts" className="text-lg font-semibold text-foreground">Objections</h2>
@@ -85,7 +83,3 @@ export function ServicesView({servicesFirst = false}: {servicesFirst?: boolean})
   )
 }
 
-/** With Process under the services, «the way it goes above» points down. */
-function below(s: Service): Service {
-  return {...s, get: s.get.map((g) => g.replace("the way it goes above", "the way it goes below"))}
-}

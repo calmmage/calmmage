@@ -1,7 +1,7 @@
 import Link from "next/link"
 import {actionTip} from "@/lib/offer/tips"
 import {extras, ladder} from "@/lib/offer/ladder"
-import {OfferHeading, ServicesLink} from "./offer/shared"
+import {OfferHeading} from "./offer/shared"
 
 /** A) The product offering as one ladder: free → $10,000, each step with its own next action. */
 export function Ladder() {
@@ -73,7 +73,6 @@ export function Ladder() {
         ))}
       </ul>
 
-      <ServicesLink />
     </section>
   )
 }

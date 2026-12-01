@@ -35,7 +35,7 @@ export const services: Service[] = [
     line: "I want to set up AI things for people. Mine is set up amazingly and it flies, and lots of people have theirs half set up or haven't even started.",
     get: [
       "$100, one shot: we take your specs, feed them to an agent, a couple of fixes, and that's it",
-      "$1,000, multi-agent: my personal agentic setup, the way it goes above",
+      "$1,000, multi-agent: my personal agentic setup, the way it goes below",
     ],
     action: {label: "Send the task", href: "/contact?step=oneshot"},
   },

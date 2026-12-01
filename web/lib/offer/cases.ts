@@ -324,7 +324,8 @@ export const cases: Case[] = [
   },
 ]
 
-export const featuredCaseIds = ["habit-tracker", "146-platform", "trading-research"]
+/** The landing's three: none of the build track's proof cards again (they sit right above), three different kinds of work. */
+export const featuredCaseIds = ["146-platform", "trading-research", "kids-games"]
 
 export function caseById(id: string): Case | undefined {
   return cases.find((c) => c.id === id)

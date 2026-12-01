@@ -3,7 +3,7 @@
 import {useState} from "react"
 import {involvement, sideOffers} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
-import {ActionButton, arrowChoice, OfferHeading, ServicesLink} from "./shared"
+import {ActionButton, arrowChoice, OfferHeading} from "./shared"
 
 /** C) Offer as one dial: how much of me the work needs, from you alone to me on your project. */
 export function OfferDial() {
@@ -90,7 +90,6 @@ export function OfferDial() {
         ))}
       </ul>
 
-      <ServicesLink />
     </section>
   )
 }
