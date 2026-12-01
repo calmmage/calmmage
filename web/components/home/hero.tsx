@@ -65,11 +65,16 @@ export function Hero() {
               Find the actual original simulation, make it 8k quality» — logo 01: his Feb 2024 lemniscate simulation
               (public/showcase/demo3-lemniscate) as a seamless 20-frame loop, still frame for reduced motion */}
           <h1 className="wordmark-float -ml-1 w-[min(92vw,24rem)] md:w-[36rem]">
-            <picture>
-              <source srcSet="/wordmark-still.webp" media="(prefers-reduced-motion: reduce)" />
-              {/* eslint-disable-next-line @next/next/no-img-element -- animated WebP: next/image would freeze it */}
-              <img src="/wordmark.webp" alt="Petr Lavrov · calmmage" width={1440} height={243} fetchPriority="high" className="h-auto w-full [filter:drop-shadow(0_8px_22px_oklch(0.08_0.02_240/0.9))_brightness(0.92)]" />
-            </picture>
+            {/* the emblem loops; the name is a separate still image so its letters never shimmer between frames */}
+            <span className="flex w-full [filter:drop-shadow(0_8px_22px_oklch(0.08_0.02_240/0.9))_brightness(0.92)]">
+              <picture className="w-[28.333%] shrink-0">
+                <source srcSet="/wordmark-emblem-still.webp" media="(prefers-reduced-motion: reduce)" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- animated WebP: next/image would freeze it */}
+                <img src="/wordmark-emblem.webp" alt="" width={408} height={243} fetchPriority="high" className="block h-auto w-full" />
+              </picture>
+              {/* eslint-disable-next-line @next/next/no-img-element -- pixel-aligned with the emblem beside it */}
+              <img src="/wordmark-name.webp" alt="Petr Lavrov · calmmage" width={1032} height={243} fetchPriority="high" className="block h-auto w-[71.667%] shrink-0" />
+            </span>
           </h1>
           <p className="mt-3 text-xl font-medium leading-snug text-[oklch(0.83_0.02_235)] md:mt-4 md:text-2xl">We make it just work. For you.</p>
           {/* dont-shit-in-my-eyes «ONE LINERS»: who it is for in one line; his whole sentence one hover away */}
