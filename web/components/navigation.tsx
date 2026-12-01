@@ -39,6 +39,7 @@ export function Navigation({locale}: {locale?: Locale}) {
               <Link
                 key={item.key}
                 href={localizedHref(item.href, resolvedLocale)}
+                aria-current={item.key !== "contact" && isActive(item.href) ? "page" : undefined}
                 data-tip={tips[item.key]}
                 className={cn(
                   "text-sm font-medium transition-colors duration-100",

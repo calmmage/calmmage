@@ -2,6 +2,7 @@
 // own slot, in call order, like a construction crew — to build a structure together, hold it, release it,
 // and build the next one. Cursor = a predator they scatter from (and then repair the hole).
 import {Renderer} from "ogl"
+import {slowGate} from "../adapt"
 import type {DemoMount} from "../types"
 import {Stage} from "./draw"
 import type {Look} from "./draw"
@@ -100,6 +101,7 @@ export const mount: DemoMount = async (canvas, opts) => {
   let prev = performance.now()
   let acc = 0
   let frames = 0
+  const slow = slowGate()
   let frameAcc = 0
   const tick = (now: number) => {
     if (!active) return
@@ -117,8 +119,9 @@ export const mount: DemoMount = async (canvas, opts) => {
     frameAcc += dtMs
     if (++frames === 40) {
       const avg = frameAcc / frames
-      if (avg > 24 && scale <= 0.45) lite = true
-      if (avg > 24 && scale > 0.45) scale *= 0.85
+      const isSlow = slow(avg)
+      if (isSlow && scale <= 0.45) lite = true
+      if (isSlow && scale > 0.45) scale *= 0.85
       else if (avg < 14 && scale < 1) scale = Math.min(1, scale * 1.08)
       frames = 0
       frameAcc = 0

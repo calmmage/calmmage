@@ -1,5 +1,6 @@
 // Nebula: stars and dust carried by a GPU stable-fluids simulation, lit by a star behind the cloud.
 import type {DemoMount} from "../types"
+import {slowGate} from "../adapt"
 import {Passes, createContext, pickFormats} from "./gl"
 import {Particles} from "./particles"
 import {Renderer} from "./render"
@@ -102,6 +103,7 @@ export const mount: DemoMount = async (canvas, opts) => {
   let prev = performance.now()
   let acc = 0
   let frames = 0
+  const slow = slowGate()
 
   const tick = (now: number) => {
     const ms = now - prev
@@ -113,7 +115,7 @@ export const mount: DemoMount = async (canvas, opts) => {
     frames += 1
     if (frames === 40) {
       const avg = acc / frames
-      if (avg > 24 && scale > 0.45) scale *= 0.85
+      if (slow(avg) && scale > 0.45) scale *= 0.85
       else if (avg < 14 && scale < (opts.phone ? 0.85 : 1)) scale = Math.min(1, scale * 1.08)
       frames = 0
       acc = 0

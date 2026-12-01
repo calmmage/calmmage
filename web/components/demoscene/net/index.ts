@@ -2,6 +2,7 @@
 // with star knots, hung from a few big stars, billowing in slow wind. Simulated live (position-based
 // cloth on the CPU), rendered with regl: lit fibres, satin sheen, warm light through the gauze, bloom.
 import type {DemoMount} from "../types"
+import {slowGate} from "../adapt"
 import type {Camera} from "./camera"
 import {cameraAt, layoutFor} from "./camera"
 import {attachHands} from "./input"
@@ -48,6 +49,7 @@ export const mount: DemoMount = async (canvas, opts) => {
   let prev = performance.now()
   let acc = 0
   let frames = 0
+  const slow = slowGate()
   let frameMs = 0
 
   const resize = () => {
@@ -105,7 +107,7 @@ export const mount: DemoMount = async (canvas, opts) => {
     frameMs += dt * 1000
     if (++frames === 40) {
       const avg = frameMs / frames
-      if (avg > 24 && scale > 0.4) scale *= 0.85
+      if (slow(avg) && scale > 0.4) scale *= 0.85
       else if (avg < 14 && scale < 1) scale = Math.min(1, scale * 1.08)
       frames = 0
       frameMs = 0

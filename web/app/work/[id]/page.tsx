@@ -63,7 +63,7 @@ export default function CasePage({params}: {params: {id: string}}) {
 
         {c.shot && c.live ? (
           <figure className="mt-6">
-            <a href={c.live} target="_blank" rel="noopener noreferrer" data-tip={`${hostOf(c.live)}, live on 1 Dec 2026. Click: open it`} className="block overflow-hidden rounded-lg border border-border transition-colors hover:border-primary">
+            <a href={c.live} target="_blank" rel="noopener noreferrer" data-tip={`${hostOf(c.live)}, live on 1 Dec 2026. Click: open it`} className="lift block overflow-hidden rounded-lg border border-border">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/work/${c.id}.jpg`} alt={`${hostOf(c.live)}, as it looks live`} width={1280} height={800} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
             </a>

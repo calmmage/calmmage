@@ -46,7 +46,7 @@ export function ProofStrip({track}: {track: Track}) {
             <Link
               href={`/work/${c.id}`}
               data-tip={actionTip({href: `/work/${c.id}`})}
-              className="group flex h-full flex-col gap-1.5 rounded-md border border-border px-3 py-2 transition-colors duration-100 hover:border-primary"
+              className="lift group flex h-full flex-col gap-1.5 rounded-md border border-border px-3 py-2"
             >
               <span className="text-sm font-medium text-foreground group-hover:text-primary">
                 {shortTitle(c)} <span aria-hidden className="text-muted-foreground group-hover:text-primary">→</span>

@@ -18,8 +18,8 @@ export function OfferDial() {
       <div className="relative mt-6">
         <div className="absolute inset-x-[10%] top-[22px] h-px bg-border" aria-hidden />
         <div
-          className="absolute left-[10%] top-[21px] h-[3px] rounded-full bg-primary transition-[width] duration-300 ease-out"
-          style={{width: `${(at / last) * 80}%`}}
+          className="absolute left-[10%] top-[21px] h-[3px] w-[80%] origin-left rounded-full bg-primary transition-transform duration-200 ease-out"
+          style={{transform: `scaleX(${at / last})`}}
           aria-hidden
         />
         <div

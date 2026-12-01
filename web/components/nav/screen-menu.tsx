@@ -21,11 +21,18 @@ export function ScreenMenu({className, tone = "site"}: {className?: string; tone
   const pathname = usePathname()
   const locale = localeFromPath(pathname)
   const [open, setOpen] = useState(false)
+  // basic-visual-decency 2.2: the menu leaves faster than it came (90 ms vs 140 ms), never in one frame
+  const [shown, setShown] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const at = locate(pathname)
   const recent = useRecentSubPages(at?.sub)
 
   useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (open) return setShown(true)
+    const t = window.setTimeout(() => setShown(false), 90)
+    return () => window.clearTimeout(t)
+  }, [open])
   useEffect(() => {
     if (!open) return
     const away = (e: PointerEvent) => {
@@ -59,12 +66,12 @@ export function ScreenMenu({className, tone = "site"}: {className?: string; tone
       >
         {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
       </button>
-      {open && <Panel locale={locale} pathname={pathname} recent={recent} current={at?.sub?.href ?? (at ? screenHref(at.screen, locale) : pathname)} />}
+      {shown && <Panel closing={!open} locale={locale} pathname={pathname} recent={recent} current={at?.sub?.href ?? (at ? screenHref(at.screen, locale) : pathname)} />}
     </div>
   )
 }
 
-function Panel({locale, pathname, recent, current}: {locale: Locale; pathname: string; recent: SubPage[]; current: string}) {
+function Panel({closing, locale, pathname, recent, current}: {closing: boolean; locale: Locale; pathname: string; recent: SubPage[]; current: string}) {
   const [query, setQuery] = useState("")
   const list = useRef<HTMLDivElement>(null)
   const ru = locale === "ru"
@@ -93,7 +100,10 @@ function Panel({locale, pathname, recent, current}: {locale: Locale; pathname: s
     <div
       role="dialog"
       aria-label={ru ? "Все страницы" : "All pages"}
-      className="absolute right-0 top-[calc(100%+8px)] z-[60] w-[min(280px,calc(100vw-24px))] overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-[0_12px_40px_oklch(0_0_0/0.6)] motion-safe:animate-[menu-in_140ms_ease-out]"
+      className={cn(
+        "absolute right-0 top-[calc(100%+8px)] z-[60] origin-top-right w-[min(280px,calc(100vw-24px))] overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-[0_12px_40px_oklch(0_0_0/0.6)]",
+        closing ? "pointer-events-none motion-safe:animate-[menu-out_90ms_var(--e-out)_forwards] motion-reduce:opacity-0" : "motion-safe:animate-[menu-in_140ms_var(--e-out)]",
+      )}
     >
       <label className="flex h-11 items-center gap-2 border-b border-border px-3.5 text-sm">
         <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />

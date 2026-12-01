@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./motion.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -116,16 +117,23 @@
     white-space: pre-line;
     pointer-events: none;
     box-shadow: 0 6px 24px oklch(0 0 0 / 0.45);
+    /* basic-visual-decency 1.3: fades and grows in from its trigger's side over 150 ms, leaves in 90 ms; never from scale(0) */
     opacity: 0;
-    transform: translateY(2px);
-    transition: opacity 110ms ease-out, transform 110ms ease-out;
+    transform: translateY(var(--tip-from, 3px)) scale(0.96);
+    transform-origin: var(--tip-origin, 50% 100%);
+    transition: opacity 90ms var(--e-out), transform 90ms var(--e-out);
 }
 .tipbox.on {
     opacity: 1;
     transform: none;
+    transition-duration: 150ms;
+}
+/* the next tooltip while one is up: no second entrance, it just moves (no flicker along a list) */
+.tipbox.on.swap {
+    transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
-    .tipbox { transition: none; transform: none; }
+    .tipbox { transform: none; transition: opacity 90ms ease-out; }
 }
 
 /* «EVERYTHING ELSE DIMMED OUT - ONLY SHOWN PROMINENTLY WHEN I HOVER» — only where there is a hover (phones keep them plain) */
@@ -150,6 +158,10 @@
 @keyframes menu-in {
     from { opacity: 0; transform: translateY(-4px) scale(0.98); }
     to { opacity: 1; transform: none; }
+}
+
+@keyframes menu-out {
+    to { opacity: 0; transform: translateY(-2px) scale(0.98); }
 }
 
 /* redesign-enhance: the name floats a little over the scene, like the pillars breathing under it */

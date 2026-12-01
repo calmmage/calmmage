@@ -67,7 +67,7 @@ export default function ArtPage() {
               {particleSimulations.map((demo) => (
                 <div
                   key={demo.title}
-                  className="rounded-2xl border border-border/60 bg-card/40 p-4 backdrop-blur transition hover:border-primary/60 hover:bg-card/70"
+                  className="lift rounded-2xl border border-border/60 bg-card/40 p-4 backdrop-blur hover:bg-card/70"
                 >
                   <button
                     onClick={() => setSelectedDemo(demo.title)}

@@ -4,6 +4,7 @@ import type {DemoMount} from "../types"
 import {cameraAt, groundPoint} from "./camera"
 import {fragmentSource, vertexSource} from "./shader"
 import {clockSweep, pointSweep} from "./sweep"
+import {slowGate} from "../adapt"
 
 type GL = WebGLRenderingContext
 
@@ -54,6 +55,7 @@ export const mount: DemoMount = async (canvas, opts) => {
   let raf = 0
   let frames = 0
   let acc = 0
+  const slow = slowGate()
   let prev = performance.now()
   const t0 = prev - 12_000 // start mid-flight, not on an empty first frame
 
@@ -95,7 +97,7 @@ export const mount: DemoMount = async (canvas, opts) => {
     frames += 1
     if (frames === 40) {
       const avg = acc / frames
-      if (avg > 24 && scale > 0.3) scale *= 0.85
+      if (slow(avg) && scale > 0.3) scale *= 0.85
       // phones stop at 0.75: a fast frame must not climb to full density and heat the phone (mobile-navigation, node 13)
       else if (avg < 13 && scale < top) scale = Math.min(top, scale * 1.1)
       frames = 0

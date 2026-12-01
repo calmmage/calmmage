@@ -19,6 +19,7 @@ export function LanguageToggle({
       <Link
         href={aboutHref("en")}
         hrefLang="en"
+        aria-current={locale === "en" ? "true" : undefined}
         data-tip="About, in English"
         className={cn(
           "rounded px-1.5 py-0.5 transition-colors",
@@ -33,6 +34,7 @@ export function LanguageToggle({
       <Link
         href={aboutHref("ru")}
         hrefLang="ru"
+        aria-current={locale === "ru" ? "true" : undefined}
         data-tip={tip ?? "Обо мне, по-русски"}
         className={cn(
           "rounded px-1.5 py-0.5 transition-colors",

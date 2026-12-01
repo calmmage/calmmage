@@ -1,6 +1,7 @@
 // Galaxy (node 02, direction B): the old 5k-point blue star sphere unfolds into a GPU particle galaxy.
 // three.js WebGPURenderer + TSL compute; falls back to WebGL 2 by itself (fewer stars there).
 import * as THREE from "three/webgpu"
+import {slowGate} from "../adapt"
 import type {DemoMount} from "../types"
 import {frameFor, planePoint, poseCamera, type View} from "./camera"
 import {buildGalaxy, countsFor} from "./scene"
@@ -30,6 +31,7 @@ export const mount: DemoMount = async (canvas, opts) => {
   let active = true
   let raf = 0
   let frames = 0
+  const slow = slowGate()
   let acc = 0
   let prev = performance.now()
   let simT = T_START
@@ -77,7 +79,7 @@ export const mount: DemoMount = async (canvas, opts) => {
     frames += 1
     if (frames === 40) {
       const avg = acc / frames
-      if (avg > 24 && scale > 0.45) scale *= 0.85
+      if (slow(avg) && scale > 0.45) scale *= 0.85
       else if (avg < 14 && scale < 1) scale = Math.min(1, scale * 1.08)
       frames = 0
       acc = 0

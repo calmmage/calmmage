@@ -18,14 +18,19 @@ export function TipLayer() {
 
     let owner: HTMLElement | null = null
     let timer = 0
+    let gone = 0
+    let offAt = 0
     let lastPointer = "mouse"
 
+    // basic-visual-decency 1.3: it leaves faster than it came (90 ms fade), then leaves the page
     const hide = () => {
       window.clearTimeout(timer)
       if (owner) owner.removeAttribute("aria-describedby")
+      if (owner) offAt = performance.now()
       owner = null
-      box.hidden = true
-      box.classList.remove("on")
+      box.classList.remove("on", "swap")
+      window.clearTimeout(gone)
+      gone = window.setTimeout(() => (box.hidden = true), 100)
     }
 
     const show = (el: HTMLElement, at?: {x: number; y: number}) => {
@@ -35,11 +40,16 @@ export function TipLayer() {
       const max = el.getAttribute("data-tip-max")
       if (max && window.innerWidth > Number(max)) return
       window.clearTimeout(timer)
+      window.clearTimeout(gone)
+      // one tooltip was up a moment ago: the next one just moves there, no second entrance (no flicker along a list)
+      const swap = box.classList.contains("on") || performance.now() - offAt < 250
+      if (owner && owner !== el) owner.removeAttribute("aria-describedby")
       owner = el
       el.setAttribute("aria-describedby", "tipbox")
       box.textContent = text
       box.hidden = false
-      box.classList.remove("on")
+      box.classList.toggle("swap", swap)
+      if (!swap) box.classList.remove("on")
       const r = el.getBoundingClientRect()
       const w = box.offsetWidth
       const h = box.offsetHeight
@@ -53,6 +63,10 @@ export function TipLayer() {
       if (y + h > window.innerHeight - 8) y = Math.max(8, top - h - 8)
       box.style.left = `${Math.round(x)}px`
       box.style.top = `${Math.round(y)}px`
+      // it grows from the side of its trigger
+      const below = y > top
+      box.style.setProperty("--tip-from", below ? "-3px" : "3px")
+      box.style.setProperty("--tip-origin", `${Math.round(Math.min(Math.max(cx - x, 8), w - 8))}px ${below ? "0%" : "100%"}`)
       void box.offsetWidth
       box.classList.add("on")
     }
@@ -113,6 +127,7 @@ export function TipLayer() {
       document.removeEventListener("keydown", onKey)
       window.removeEventListener("scroll", hide, {capture: true})
       window.removeEventListener("resize", hide)
+      window.clearTimeout(gone)
       box.remove()
     }
   }, [])

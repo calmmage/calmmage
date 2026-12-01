@@ -107,7 +107,7 @@ export function CaseList() {
             >
               details
               <span className={cn("relative h-3.5 w-6 rounded-full border transition-colors", rich ? "border-primary/70 bg-primary/30" : "border-foreground/30")} aria-hidden>
-                <span className={cn("absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full transition-all duration-150", rich ? "left-[13px] bg-primary" : "left-[2px] bg-foreground/50")} />
+                <span className={cn("absolute left-[2px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full transition-[translate,background-color] duration-150 ease-out", rich ? "translate-x-[11px] bg-primary" : "bg-foreground/50")} />
               </span>
             </button>
           </div>
@@ -170,7 +170,7 @@ function Row({c, rich, on, onSel}: {c: Case; rich: boolean; on: boolean; onSel: 
       data-tip-max="1023"
       className={cn(
         "-mx-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 rounded-md px-2 py-2 text-sm transition-colors duration-75 md:py-1.5",
-        on ? "lg:bg-foreground/[0.07]" : "hover:bg-foreground/[0.05]",
+        on ? "hover:bg-foreground/[0.05] lg:bg-foreground/[0.07] lg:hover:bg-foreground/[0.1]" : "hover:bg-foreground/[0.05]",
       )}
     >
       <span className={cn("h-1.5 w-1.5 rounded-full", dot[c.state.tone])} aria-hidden />

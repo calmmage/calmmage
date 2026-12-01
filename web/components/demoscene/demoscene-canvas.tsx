@@ -64,9 +64,14 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
         if (!frozen && !params.has("force")) {
           stopWatch = watchFrames(() => {
             console.info(`demoscene ${slug}: under 20 fps here, showing the poster`)
-            handle?.dispose()
-            handle = null
-            setState("failed")
+            // fade to the poster under it, never a cut (basic-visual-decency 3.2)
+            canvas.style.opacity = "0"
+            window.setTimeout(() => {
+              if (disposed) return
+              handle?.dispose()
+              handle = null
+              setState("failed")
+            }, 300)
           })
         }
       })
@@ -95,7 +100,8 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
         <canvas
           key={slug}
           ref={ref}
-          className="h-full w-full"
+          // the poster under it is a still of the same piece: the live scene fades in over it instead of cutting in
+          className={`h-full w-full transition-opacity duration-300 ease-out ${state === "live" ? "opacity-100" : "opacity-0"}`}
           aria-hidden="true"
         />
       )}

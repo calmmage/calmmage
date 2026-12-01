@@ -53,7 +53,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
                   target="_blank"
                   rel="noopener noreferrer"
                   data-tip={`${c.note}\nGoogle Calendar: pick a slot`}
-                  className="block rounded-md border border-border px-3 py-2.5 transition-colors duration-100 hover:border-primary"
+                  className="lift block rounded-md border border-border px-3 py-2.5"
                 >
                   <span className="flex items-center gap-2 font-medium text-foreground">
                     <c.Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />

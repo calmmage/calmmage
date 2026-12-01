@@ -2,6 +2,7 @@
 // pulse fronts sweeping through. Raw WebGL 2: a low-res raymarch (color + packed depth), a full-res
 // composite, then thousands of sprites snapped onto the surface and depth-tested against the march.
 import type {DemoMount} from "../types"
+import {slowGate} from "../adapt"
 import {cameraAt, pathPoint, pointAlong, SPEED, type V3} from "./camera"
 import {acquireGL} from "./context"
 import {freeTarget, program, seeds, target, triangle, type Target} from "./gpu"
@@ -42,6 +43,7 @@ export const mount: DemoMount = async (canvas, opts) => {
   let active = true
   let raf = 0
   let frames = 0
+  const slow = slowGate()
   let acc = 0
   let prev = performance.now()
   const t0 = prev - 26_000 // start mid-flight: the first frame is the poster
@@ -123,7 +125,7 @@ export const mount: DemoMount = async (canvas, opts) => {
     frames += 1
     if (frames === 30) {
       const avg = acc / frames
-      if (avg > 22 && scale > 0.3) {
+      if (slow(avg) && scale > 0.3) {
         scale *= 0.85
         ceiling = scale
       } else if (avg < 17.5 && scale < ceiling) scale = Math.min(ceiling, scale * 1.06)

@@ -5,9 +5,9 @@ import type {DemoInfo} from "@/components/demoscene/catalog"
 export function LabCard({demo, isHero}: {demo: DemoInfo; isHero: boolean}) {
   return (
     <article id={demo.slug} className="flex scroll-mt-24 flex-col">
-      <Link href={`/lab/${demo.slug}`} data-tip={`How it is made: ${demo.stack}\nClick: open it live, full screen`} className="group relative block overflow-hidden rounded-xl border border-border bg-black">
+      <Link href={`/lab/${demo.slug}`} data-tip={`How it is made: ${demo.stack}\nClick: open it live, full screen`} className="lift group relative block overflow-hidden rounded-xl border border-border bg-black">
         <video
-          className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+          className="aspect-video w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
           src={`/lab/films/${demo.slug}.mp4`}
           poster={`/demoscene/${demo.slug}.jpg`}
           autoPlay

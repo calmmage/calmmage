@@ -1,0 +1,89 @@
+/* basic-visual-decency (node 15): the motion floor for the whole site.
+   Petr: «there should be hover interaction - to get a glow border. And slightly raise the pane» · «tooltips … timing is too sharp»
+   · «Smooth animations … minimalistic and elegant». Rules from his saved reels' sources (Emil Kowalski, Impeccable, UX Engine):
+   hover answers < 100 ms, a press in a blink, ease-out only, transform/opacity/colour only, no `transition: all`.
+   Unlayered on purpose: it sits over Tailwind's utility layer, so every clickable thing gets the same curve and list. */
+
+:root {
+    --e-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --t-hover: 140ms;
+    --t-press: 70ms;
+    --glow: color-mix(in oklch, var(--primary) 55%, transparent);
+}
+
+/* One transition list and one curve for everything you can click. Colour, opacity and transforms; never layout, never `all`. */
+:where(a[href], button, summary, select, label[for], [role="button"], [role="tab"], [role="radio"]) {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, scale, translate, transform, filter;
+    transition-duration: var(--t-hover);
+    transition-timing-function: var(--e-out);
+}
+
+/* A press answers in a blink and comes back eased: a slight dim on everything, a shrink on button-shaped things
+   (a fixed-height inline button; wide rows and tabs only dim: a 600 px row shrinking 18 px reads as a jump). */
+:where(a[href], button, summary, label[for], [role="button"], [role="tab"], [role="radio"]):active {
+    transition-duration: var(--t-press);
+    opacity: 0.78;
+}
+:where(a[href], button, [role="button"]):is(.inline-flex):is(.h-8, .h-9, .h-10, .h-11, .h-12, .min-h-11, .w-9, .w-10):not(:disabled):active,
+.press:active {
+    scale: 0.97;
+}
+
+/* Panes (cards, tiles, previews): the glow border and a 2 px lift on hover, back down on press. Neighbours never move. */
+.lift {
+    transition-property: color, background-color, border-color, box-shadow, translate, opacity;
+    transition-duration: 180ms;
+    transition-timing-function: var(--e-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .lift:hover,
+    .lift:has(:focus-visible) {
+        translate: 0 -2px;
+        border-color: var(--glow);
+        box-shadow: 0 0 0 1px var(--glow), 0 10px 28px -14px var(--glow);
+    }
+    .lift:active {
+        translate: 0 0;
+        transition-duration: var(--t-press);
+    }
+
+    /* The current page, the picked tab, the chosen option: still answer under the pointer. */
+    :where(a[aria-current], [aria-selected="true"], [aria-checked="true"], [aria-pressed="true"]):hover {
+        filter: brightness(1.22);
+    }
+}
+/* the lift is a pointer thing; a pane can still dim on a tap */
+.lift:active {
+    opacity: 0.85;
+}
+
+/* Something that runs once when it comes into view (components/play-in-view.tsx sets data-play). Paused until then. */
+[data-play] * {
+    animation-play-state: paused !important;
+}
+[data-play="on"] * {
+    animation-play-state: running !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lift,
+    :where(a[href], button, summary, select, label[for], [role="button"], [role="tab"], [role="radio"]) {
+        transition-property: color, background-color, border-color, opacity, box-shadow, filter;
+    }
+    .lift:hover,
+    .lift:active {
+        translate: none;
+    }
+    a[href]:active,
+    button:active,
+    [role="button"]:active {
+        scale: none !important;
+    }
+}
+
+/* Dimmed controls (tooltips-hover «dim until hover») answer a press too: their hover rule would otherwise hold opacity at 1. */
+.dim-until-hover:is(a, button):active,
+.dim-until-hover :is(a, button):active,
+.hover-row .dim-until-hover:is(a, button):active {
+    opacity: 0.72;
+}

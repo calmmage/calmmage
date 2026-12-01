@@ -1,6 +1,7 @@
 import Link from "next/link"
 import {howItWorks, yourMove} from "@/lib/offer/services"
 import {actionTip} from "@/lib/offer/tips"
+import {PlayInView} from "@/components/play-in-view"
 import {AgentsVisual, CallVisual, ResultVisual, TaskShot} from "./process-visuals"
 
 const visuals = [CallVisual, AgentsVisual, ResultVisual]
@@ -30,7 +31,7 @@ export function Process() {
           <Link
             href={yourMove.action.href}
             data-tip={`Then press ${yourMove.press.buttons[0]} or ${yourMove.press.buttons[1]}. ${yourMove.press.then}`}
-            className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary/85 md:h-9">
+            className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/85 md:h-9">
             {yourMove.action.label} →
           </Link>
         </div>
@@ -43,7 +44,9 @@ export function Process() {
           const Visual = visuals[i]
           return (
             <li key={s.title} className="flex flex-col">
-              <Visual />
+              <PlayInView>
+                <Visual />
+              </PlayInView>
               <p className="mt-3 flex items-center gap-2 font-mono text-xs text-primary">
                 <span>{i + 1}</span>
                 <span className="text-muted-foreground">·</span>

@@ -32,7 +32,7 @@ export function TaskShot() {
   return (
     <figure>
       {/* The picture of the form opens the form: on a phone it fills a whole screen, which then still leads somewhere. */}
-      <div className="overflow-hidden rounded-lg border border-border bg-background transition-colors hover:border-primary">
+      <div className="lift overflow-hidden rounded-lg border border-border bg-background">
         <Link href="/contact" className="block" aria-label="Open the Contact page" data-tip="The Contact page, filled in from a case. Click: open it">
           <Marked tag="laptop" className="hidden md:block" />
         </Link>
@@ -48,17 +48,20 @@ export function TaskShot() {
 
 const frame = "aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-card"
 const anim = `@media (prefers-reduced-motion: no-preference){
-.pv-rec{animation:pv-blink 1.6s steps(2,start) infinite}
-.pv-wave{animation:pv-slide 4s linear infinite}
-.pv-bar{transform-box:fill-box;transform-origin:left;animation:pv-grow 4.5s ease-in-out infinite}
-.pv-bar.b2{animation-delay:.6s}.pv-bar.b3{animation-delay:1.2s}
-.pv-check{animation:pv-pop 4.5s ease-in-out infinite}}
+.pv-rec{animation:pv-blink .5s steps(2,start) 4}
+.pv-wave{animation:pv-slide .9s cubic-bezier(.23,1,.32,1) both}
+.pv-bar{transform-box:fill-box;transform-origin:left;animation:pv-grow .7s cubic-bezier(.23,1,.32,1) both}
+.pv-bar.b2{animation-delay:.1s}.pv-bar.b3{animation-delay:.2s}
+.pv-check{transform-box:fill-box;transform-origin:center;animation:pv-pop .25s cubic-bezier(.23,1,.32,1) .75s both}}
 @keyframes pv-blink{to{opacity:.25}}
-@keyframes pv-slide{to{transform:translateX(-80px)}}
-@keyframes pv-grow{0%{transform:scaleX(.08)}70%,100%{transform:scaleX(1)}}
-@keyframes pv-pop{0%,62%{opacity:.25}75%,100%{opacity:1}}`
+@keyframes pv-slide{from{transform:translateX(0)}to{transform:translateX(-62.8px)}}
+@keyframes pv-grow{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@keyframes pv-pop{from{opacity:.25;transform:scale(.92)}to{opacity:1;transform:none}}`
 
 const label = {fontSize: 11, fontFamily: "var(--font-geist-mono)", fill: "var(--muted-foreground)"}
+
+/** One-shot illustrations (basic-visual-decency 2.4): each plays once when it comes into view (`PlayInView`), then rests.
+ * The wave moves exactly one period (2π/0.8 × 8 px), so its last frame matches its first. */
 
 /** 1 · Call: a recorded call, me showing a live demo on the shared screen. An illustration, not a screenshot. */
 export function CallVisual() {

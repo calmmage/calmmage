@@ -66,7 +66,7 @@ function TextToggle({text, onText}: {text: boolean; onText: () => void}) {
     >
       text
       <span className={`relative h-3.5 w-6 rounded-full border transition-colors duration-150 ${text ? "border-primary/70 bg-primary/30" : "border-foreground/40"}`} aria-hidden>
-        <span className={`absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full transition-all duration-150 ease-out ${text ? "left-[13px] bg-primary" : "left-[2px] bg-foreground/60"}`} />
+        <span className={`absolute left-[2px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full transition-[translate,background-color] duration-150 ease-out ${text ? "translate-x-[11px] bg-primary" : "bg-foreground/60"}`} />
       </span>
     </button>
   )
