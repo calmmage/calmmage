@@ -49,7 +49,7 @@ export function ProofStrip({track}: {track: Track}) {
               className="lift group flex h-full flex-col gap-1.5 rounded-md border border-border px-3 py-2"
             >
               <span className="text-sm font-medium text-foreground transition-colors duration-150 ease-out group-hover:text-primary">
-                {shortTitle(c)} <span aria-hidden className="text-muted-foreground transition-colors duration-150 ease-out group-hover:text-primary">→</span>
+                {shortTitle(c)} <span aria-hidden className="text-primary opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">→</span>
               </span>
               <CaseState c={c} />
             </Link>

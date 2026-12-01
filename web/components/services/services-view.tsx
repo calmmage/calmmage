@@ -6,7 +6,6 @@ import {Process} from "@/components/services/process"
 import {ServicesContents} from "@/components/services/contents"
 import {objections, services, type ServiceId} from "@/lib/offer/services"
 import {tracks} from "@/lib/offer/tracks"
-import {MessageCircleQuestion} from "lucide-react"
 import {Cue} from "@/components/cue"
 import {answerBold, trackIcon} from "@/lib/offer/cues"
 import {actionTip, formTip} from "@/lib/offer/tips"
@@ -54,9 +53,9 @@ export function ServicesView() {
           <dl className="mt-3 grid gap-6 md:grid-cols-3">
             {objections.map((o) => (
               <div key={o.q} className="hover-row">
-                <dt className="flex gap-2 border-l-2 border-pen/60 pl-3 italic text-foreground/90" data-tip={o.q}>
-                  <MessageCircleQuestion className="mt-1 h-4 w-4 shrink-0 not-italic text-pen" aria-hidden />
-                  <span>&quot;{o.gloss}&quot;</span>
+                {/* dont-shit-in-my-eyes «Icons should be ACCENTS not PADDING»: the amber line marks a doubt, no icon on each */}
+                <dt className="w-fit border-l-2 border-pen/60 pl-3 italic text-foreground/90" data-tip={o.q}>
+                  &quot;{o.gloss}&quot;
                 </dt>
                 <dd className="mt-2 pl-[calc(0.75rem+2px)] text-sm leading-relaxed text-muted-foreground">
                   <Cue text={o.a} bold={answerBold} />

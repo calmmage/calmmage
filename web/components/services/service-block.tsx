@@ -40,7 +40,7 @@ export function ServiceBlock({service: s}: {service: Service}) {
         <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
           {s.get.map((g) => (
             <li key={g} className="flex gap-3">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-foreground/30" aria-hidden />
               <span>
                 <Cue text={g} nums />
               </span>
