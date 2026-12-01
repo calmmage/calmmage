@@ -45,7 +45,7 @@ export function Hero() {
       <HeroDemo text={text} onText={() => setText((v) => !v)} />
       <div
         className={cn(
-          "pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/70 via-30% to-transparent to-55% md:bg-transparent md:bg-[radial-gradient(ellipse_at_16%_55%,oklch(0.08_0.02_240/0.9),oklch(0.08_0.02_240/0.5)_34%,transparent_62%)]",
+          "pointer-events-none absolute inset-0 bg-gradient-to-t from-background from-10% via-background/80 via-50% to-transparent to-[78%] md:bg-transparent md:bg-[radial-gradient(ellipse_at_16%_55%,oklch(0.08_0.02_240/0.9),oklch(0.08_0.02_240/0.5)_34%,transparent_62%)]",
           fade,
         )}
       />

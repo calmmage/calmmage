@@ -80,7 +80,8 @@ export function TipLayer() {
     const onClick = (e: MouseEvent) => {
       if (lastPointer !== "touch") return hide()
       const el = tipOf(e.target)
-      if (!el) return hide()
+      // menu and home buttons: a tap opens them, a box over the open menu would only cover it
+      if (!el || el.dataset.tipTouch === "off") return hide()
       show(el)
       timer = window.setTimeout(hide, 2600)
     }

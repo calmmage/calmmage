@@ -6,6 +6,7 @@ import {Analytics} from "@vercel/analytics/next"
 import {copy} from "@/lib/i18n"
 import {site} from "@/lib/site"
 import {TipLayer} from "@/components/tip-layer"
+import {PageSwipe} from "@/components/nav/page-swipe"
 import "./globals.css"
 
 const en = copy.en
@@ -45,6 +46,7 @@ export default function RootLayout({
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         {children}
         <TipLayer />
+        <PageSwipe />
         <Analytics />
       </body>
     </html>

@@ -42,6 +42,7 @@ export const mount: DemoMount = async (canvas, opts) => {
   const U = {res: u("uRes"), time: u("uTime"), ro: u("uRo"), fwd: u("uFwd"), right: u("uRight"), up: u("uUp"), ptr: u("uPtr"), amp: u("uPtrAmp"), swA: u("uSwA"), swB: u("uSwB"), text: u("uText")}
 
   let scale = opts.phone ? 0.5 : 0.7
+  const top = opts.phone ? 0.75 : 1
   let look: [number, number] = [0, 0]
   let lookTarget: [number, number] = [0, 0]
   let ptr: [number, number] = [0, -999]
@@ -95,7 +96,8 @@ export const mount: DemoMount = async (canvas, opts) => {
     if (frames === 40) {
       const avg = acc / frames
       if (avg > 24 && scale > 0.3) scale *= 0.85
-      else if (avg < 13 && scale < 1) scale = Math.min(1, scale * 1.1)
+      // phones stop at 0.75: a fast frame must not climb to full density and heat the phone (mobile-navigation, node 13)
+      else if (avg < 13 && scale < top) scale = Math.min(top, scale * 1.1)
       frames = 0
       acc = 0
     }

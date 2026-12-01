@@ -1,9 +1,10 @@
 "use client"
 
-import {useState} from "react"
 import Link from "next/link"
 import {usePathname} from "next/navigation"
 import {LanguageToggle} from "@/components/language-toggle"
+import {HomeButton} from "@/components/nav/home-button"
+import {ScreenMenu} from "@/components/nav/screen-menu"
 import {copy, localeFromPath, localizedHref, navItems, type Locale} from "@/lib/i18n"
 import {cn} from "@/lib/utils"
 
@@ -12,7 +13,6 @@ export function Navigation({locale}: {locale?: Locale}) {
   const resolvedLocale = locale ?? localeFromPath(pathname)
   const labels = copy[resolvedLocale].nav
   const tips = copy[resolvedLocale].navTip
-  const [open, setOpen] = useState(false)
 
   const isActive = (href: string) => {
     if (href === "/") {
@@ -26,10 +26,7 @@ export function Navigation({locale}: {locale?: Locale}) {
 
   return (
     <nav
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-border",
-        open ? "bottom-0 bg-background md:bottom-auto" : "bg-background/80",
-      )}
+      className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md"
     >
       <div className="max-w-6xl mx-auto px-5 md:px-6">
         <div className="flex h-12 items-center justify-between">
@@ -56,47 +53,21 @@ export function Navigation({locale}: {locale?: Locale}) {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            <LanguageToggle locale={resolvedLocale} tip={tips.lang} />
+          <div className="flex items-center gap-1.5 md:gap-3">
+            {/* phones: EN/RU sits in the menu, so the bar keeps Contact, Home and the menu */}
+            <LanguageToggle locale={resolvedLocale} tip={tips.lang} className="hidden md:flex" />
             <Link
               href={localizedHref("/contact", resolvedLocale)}
               data-tip={tips.contact}
-              className="md:hidden rounded-md border border-primary/50 px-2.5 py-1 text-sm font-medium text-primary"
+              className="mr-1 md:hidden rounded-md border border-primary/50 px-2.5 py-1 text-sm font-medium text-primary"
             >
               {labels.contact}
             </Link>
-            <button
-              type="button"
-              className="md:hidden p-2 text-muted-foreground hover:text-primary transition-colors"
-              aria-label={open ? "Close menu" : "Menu"}
-              data-tip={open ? "Close menu" : "All pages: Services, Cases, About, Art, Blog, Lab"}
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={open ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"}/>
-              </svg>
-            </button>
+            {/* craft:mobile-navigation: Home next to the menu, the menu last in the top right */}
+            <HomeButton className="md:hidden" />
+            <ScreenMenu className="md:hidden" />
           </div>
         </div>
-
-        {open && (
-          <div className="md:hidden flex flex-col border-t border-border pt-2">
-            {navItems.map((item) => (
-              <Link
-                key={item.key}
-                href={localizedHref(item.href, resolvedLocale)}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "py-3 text-base font-medium transition-colors hover:text-primary",
-                  isActive(item.href) ? "text-primary" : "text-muted-foreground",
-                )}
-              >
-                {labels[item.key]}
-              </Link>
-            ))}
-          </div>
-        )}
       </div>
     </nav>
   )
