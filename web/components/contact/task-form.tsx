@@ -9,6 +9,7 @@ import {hello, telegramDraft} from "@/lib/offer/actions"
 import {TelegramLogo} from "@/components/brand-icons"
 import {Mail} from "lucide-react"
 import {cn} from "@/lib/utils"
+import {logEvent} from "@/lib/log/client"
 
 /** dont-shit-in-my-eyes 4.2 «each level of the grouping is 3-5 items max»: two named groups of three, «Not sure yet» under them. */
 const groups: {name: string; ids: ChoiceId[]}[] = [
@@ -17,7 +18,7 @@ const groups: {name: string; ids: ChoiceId[]}[] = [
 ]
 
 const field =
-  "w-full rounded-md border border-border bg-card/60 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none md:text-[15px]"
+  "w-full rounded-md border border-border bg-card/60 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground/70 transition-colors duration-100 hover:border-foreground/40 focus:border-primary focus:outline-none md:text-[15px]"
 
 const btn = "inline-flex h-11 items-center justify-center rounded-md px-4 text-sm font-medium transition-colors duration-100 active:scale-[0.98] md:h-10"
 const outline = cn(btn, "border border-border text-foreground hover:border-primary hover:text-primary")
@@ -31,25 +32,36 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
   const [links, setLinks] = useState("")
 
   const [copied, setCopied] = useState<"" | "ok" | "manual">("")
+  // actually-works 2.4 «THE BUTTON DIDN'T CHANGE»: after «Open the email» / «Send ↗» the form says what just happened
+  const [sent, setSent] = useState<"" | "mail" | "tg">("")
 
-  const {href, plain, tg} = useMemo(() => {
-    const c = choices.find((x) => x.id === step)
-    const label = c ? [c.title, c.price].filter(Boolean).join(" · ") : ""
-    const subject = `Task for you · ${label}`
+  const {href, plain, tg, subject} = useMemo(() => {
+    const subject = subjectOf(step)
     const body = [`What I want:\n${task || "…"}`, `By when:\n${when || "…"}`, `What I have now (links, files):\n${links || "…"}`].join("\n\n")
     return {
       href: `mailto:${booking.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
       plain: `To: ${booking.email}\nSubject: ${subject}\n\n${body}`,
       tg: telegramDraft(`${hello}\n${subject}\n\n${body}`),
+      subject,
     }
   }, [step, task, when, links])
+
+  // what the visitor filled, never the words themselves
+  const filled = () => `task ${task.trim().length} chars, by when ${when ? "yes" : "no"}, links ${links ? "yes" : "no"}`
+
+  const pick = (id: ChoiceId) => {
+    setStep(id)
+    logEvent("pick", {what: id, why: `mail subject → ${subjectOf(id)}`})
+  }
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(plain)
       setCopied("ok")
-    } catch {
+      logEvent("copy", {what: subject, why: `${plain.length} chars on the clipboard`})
+    } catch (err) {
       setCopied("manual")
+      logEvent("copy", {ok: false, what: subject, why: `clipboard refused: ${err instanceof Error ? `${err.name}: ${err.message}` : String(err)}; text shown to copy by hand`})
     }
   }
 
@@ -81,21 +93,35 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
           {groups.map((g) => (
             <div key={g.name} role="group" aria-label={g.name}>
               <p className="px-2 pb-0.5 text-xs text-foreground/40">{g.name}</p>
-              {g.ids.map((id) => choices.find((c) => c.id === id)).map((c) => (c ? <Choice key={c.id} c={c} on={step === c.id} pick={setStep} /> : null))}
+              {g.ids.map((id) => choices.find((c) => c.id === id)).map((c) => (c ? <Choice key={c.id} c={c} on={step === c.id} pick={pick} /> : null))}
             </div>
           ))}
           <div className="sm:col-span-2 sm:w-[calc(50%-0.5rem)]">
-            <Choice c={choices.find((c) => c.id === "unsure")!} on={step === "unsure"} pick={setStep} />
+            <Choice c={choices.find((c) => c.id === "unsure")!} on={step === "unsure"} pick={pick} />
           </div>
         </div>
       </fieldset>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <a href={href} data-tip={`Your mail app opens with this filled in, to ${booking.email}. ${nothingSent}`} className={cn(btn, "gap-2 bg-primary text-primary-foreground hover:bg-primary/85")}>
+        <a
+          href={href}
+          onClick={() => {
+            setSent("mail")
+            logEvent("mail", {what: subject, why: `draft handed to the mail app · ${filled()}`})
+          }}
+          data-tip={`Your mail app opens with this filled in, to ${booking.email}. ${nothingSent}`} className={cn(btn, "gap-2 bg-primary text-primary-foreground hover:bg-primary/85")}>
           <Mail className="h-4 w-4" aria-hidden />
           Open the email
         </a>
-        <a href={tg} target="_blank" rel="noopener noreferrer" data-tip={`Telegram opens a chat with me with this as a draft. ${nothingSent}`} aria-label="Send in Telegram" className={cn(outline, "gap-2")}>
+        <a
+          href={tg}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => {
+            setSent("tg")
+            logEvent("telegram", {what: subject, why: `draft opened in Telegram · ${filled()}`})
+          }}
+          data-tip={`Telegram opens a chat with me with this as a draft. ${nothingSent}`} aria-label="Send in Telegram" className={cn(outline, "gap-2")}>
           <TelegramLogo />
           Send ↗
         </a>
@@ -103,6 +129,15 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
           {copied === "ok" ? "Copied ✓" : "Copy the text"}
         </button>
       </div>
+      {sent && (
+        <p role="status" className="swap-in text-sm text-foreground">
+          {sent === "mail" ? "Your mail app opened with the draft. Nothing opened? " : "Telegram opened in a new tab with the draft. Not there? "}
+          <button type="button" onClick={copy} className="text-primary hover:underline">
+            {copied === "ok" ? "Copied ✓" : "Copy the text"}
+          </button>
+          {" "}and send it to {booking.email}.
+        </p>
+      )}
       <p className="text-sm leading-relaxed text-muted-foreground">
         <span className="text-pen">Next:</span> a call → my agents build → before the next call you get <strong className="font-semibold text-foreground">repo + url + demo video</strong>.{" "}
         <Link href="/services#how" data-tip="The three steps with pictures: who does what, and what you do meanwhile" className="text-primary hover:underline">
@@ -117,6 +152,11 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
 }
 
 type Choice = (typeof choices)[number]
+
+function subjectOf(step: ChoiceId): string {
+  const c = choices.find((x) => x.id === step)
+  return `Task for you · ${c ? [c.title, c.price].filter(Boolean).join(" · ") : ""}`
+}
 
 /** One option row: its dot, its name and price; what happens after it on hover. */
 function Choice({c, on, pick}: {c: Choice; on: boolean; pick: (id: ChoiceId) => void}) {
