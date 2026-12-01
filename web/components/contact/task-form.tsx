@@ -5,6 +5,7 @@ import {useMemo, useState} from "react"
 import {booking, extras, ladder} from "@/lib/offer/ladder"
 import {services} from "@/lib/offer/services"
 import {hello, telegramDraft} from "@/lib/offer/actions"
+import {TelegramLogo} from "@/components/brand-icons"
 import {cn} from "@/lib/utils"
 
 const said = (id: string) => ladder.find((x) => x.id === id)?.what ?? ""
@@ -117,8 +118,9 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
         <a href={href} className={cn(btn, "bg-primary text-primary-foreground hover:bg-primary/85")}>
           Open the email
         </a>
-        <a href={tg} target="_blank" rel="noopener noreferrer" className={outline}>
-          Send in Telegram ↗
+        <a href={tg} target="_blank" rel="noopener noreferrer" title="Send in Telegram" className={cn(outline, "gap-2")}>
+          <TelegramLogo />
+          Send ↗
         </a>
         <button type="button" onClick={copy} title="No mail app? Copy the text and send it from anywhere." className={outline}>
           {copied === "ok" ? "Copied ✓" : "Copy the text"}

@@ -1,4 +1,5 @@
-import {CalendarDays, Send} from "lucide-react"
+import {CalendarDays} from "lucide-react"
+import {TelegramLogo} from "../brand-icons"
 import {booking} from "@/lib/offer/ladder"
 import {hello, telegramDraft} from "@/lib/offer/actions"
 
@@ -38,9 +39,9 @@ export function ContactCta() {
             <CalendarDays className="h-3.5 w-3.5" aria-hidden />
             Book a paid hour · 500 CHF ↗
           </a>
-          <a href={telegramDraft(`${hello} My task: `)} target="_blank" rel="noopener noreferrer" className={quiet}>
-            <Send className="h-3.5 w-3.5" aria-hidden />
-            Write in Telegram ↗
+          <a href={telegramDraft(`${hello} My task: `)} target="_blank" rel="noopener noreferrer" title="Write in Telegram" className={quiet}>
+            <TelegramLogo className="h-3.5 w-3.5" />
+            Write ↗
           </a>
         </p>
       </div>

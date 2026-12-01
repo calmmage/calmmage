@@ -1,4 +1,6 @@
 import type {Metadata} from "next"
+import {Mail} from "lucide-react"
+import {TelegramLogo} from "@/components/brand-icons"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {TaskForm} from "@/components/contact/task-form"
@@ -62,26 +64,26 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
               </li>
             ))}
           </ul>
-          <div className="text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Email:{" "}
-              <a href={`mailto:${booking.email}`} className="text-primary hover:underline">
+          <ul className="space-y-1.5 text-sm">
+            <li>
+              <a href={`mailto:${booking.email}`} title="Email" className="inline-flex items-center gap-2 text-primary hover:underline">
+                <Mail className="h-4 w-4" aria-label="Email" />
                 {booking.email}
               </a>
-            </p>
-            <p className="mt-2">
-              Telegram:{" "}
-              <a href={telegramDraft(`${hello} `)} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+            </li>
+            <li>
+              <a href={telegramDraft(`${hello} `)} target="_blank" rel="noopener noreferrer" title="Write in Telegram" className="inline-flex items-center gap-2 text-primary hover:underline">
+                <TelegramLogo />
                 @petr_lavrov ↗
               </a>
-            </p>
-            <p className="mt-2">
-              What I build and use, in Russian:{" "}
-              <a href={booking.telegram} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                t.me/petrlavrov ↗
+            </li>
+            <li>
+              <a href={booking.telegram} target="_blank" rel="noopener noreferrer" title="Telegram channel" className="inline-flex items-center gap-2 text-primary hover:underline">
+                <TelegramLogo className="opacity-60" />
+                What I build and use, in Russian ↗
               </a>
-            </p>
-          </div>
+            </li>
+          </ul>
         </aside>
       </div>
       <SiteFooter />
