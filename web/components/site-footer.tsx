@@ -8,6 +8,7 @@ const inside = [
   {label: "About", href: "/about"},
   {label: "Art", href: "/art"},
   {label: "Blog", href: "/blog"},
+  {label: "Demoscene lab", href: "/lab"},
 ]
 
 const elsewhere = [

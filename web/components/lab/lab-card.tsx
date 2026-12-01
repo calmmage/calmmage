@@ -4,7 +4,7 @@ import type {DemoInfo} from "@/components/demoscene/catalog"
 /** One direction: its film loops muted; the live piece is one click away. */
 export function LabCard({demo, isHero}: {demo: DemoInfo; isHero: boolean}) {
   return (
-    <article className="flex flex-col">
+    <article id={demo.slug} className="flex scroll-mt-24 flex-col">
       <Link href={`/lab/${demo.slug}`} className="group relative block overflow-hidden rounded-xl border border-border bg-black">
         <video
           className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"

@@ -24,7 +24,14 @@ export function HeroDemo() {
       ) : (
         <div className="demoscene-poster absolute inset-0" style={{backgroundImage: `url("/demoscene/${HERO_DEFAULT}.jpg")`}} />
       )}
-      <div className="absolute bottom-4 right-6 z-10 hidden items-center gap-3 font-mono text-xs text-foreground/50 md:flex">
+      {/* phone: one tap to the lab (the full label needs the width) */}
+      <Link
+        href="/lab"
+        className="absolute bottom-4 left-6 z-10 font-mono text-xs text-foreground/60 transition-colors hover:text-foreground md:hidden"
+      >
+        realtime · {info.title.toLowerCase()} · all {DEMOS.length} backgrounds →
+      </Link>
+      <div className="absolute bottom-4 right-6 z-10 hidden items-center gap-3 font-mono text-[13px] text-foreground/65 md:flex">
         <Link href={`/lab/${info.slug}`} className="transition-colors hover:text-foreground" title={info.stack}>
           realtime · {info.title.toLowerCase()}
         </Link>
@@ -35,7 +42,7 @@ export function HeroDemo() {
         </a>
         <span aria-hidden="true">·</span>
         <Link href="/lab" className="transition-colors hover:text-foreground">
-          all {DEMOS.length}
+          all {DEMOS.length} backgrounds
         </Link>
       </div>
     </>

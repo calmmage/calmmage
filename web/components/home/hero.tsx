@@ -9,7 +9,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/75 via-45% to-transparent to-75% md:bg-transparent md:bg-[radial-gradient(ellipse_at_15%_50%,oklch(0.08_0.02_240/0.9),transparent_55%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 [text-shadow:0_1px_16px_oklch(0.08_0.02_240/0.95)]">
         <div className="max-w-xl">
           <h1 className="text-5xl font-bold tracking-tight text-[oklch(0.87_0.025_235)] md:text-7xl">Petr Lavrov</h1>
           <p className="mt-5 text-2xl font-medium leading-snug text-[oklch(0.83_0.02_235)] md:text-3xl">

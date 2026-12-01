@@ -11,9 +11,9 @@ export function LabStage({slug, bare = false}: {slug: string; bare?: boolean}) {
       <DemosceneCanvas key={slug} slug={slug} interactive />
       {!bare && (
         <>
-          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 bg-gradient-to-b from-black/60 to-transparent p-5 md:p-8">
+          <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 bg-gradient-to-b from-black/80 via-black/45 to-transparent p-5 pb-16 [text-shadow:0_1px_10px_rgb(0_0_0/0.9)] md:p-8 md:pb-20">
             <div className="pointer-events-auto max-w-md">
-              <Link href="/lab" className="font-mono text-xs text-white/60 hover:text-white">
+              <Link href={`/lab#${slug}`} className="font-mono text-xs text-white/70 hover:text-white">
                 ← Demoscene lab
               </Link>
               <h1 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{d.title}</h1>
@@ -26,9 +26,9 @@ export function LabStage({slug, bare = false}: {slug: string; bare?: boolean}) {
               Next: {next.title} →
             </Link>
           </header>
-          <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/60 to-transparent p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:p-8">
+          <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-5 pt-16 pb-[max(1.25rem,env(safe-area-inset-bottom))] [text-shadow:0_1px_10px_rgb(0_0_0/0.9)] md:p-8 md:pt-20">
             <p className="text-sm text-white/80">{d.hint}</p>
-            <p className="mt-1 font-mono text-xs text-white/50">{d.stack}</p>
+            <p className="mt-1 font-mono text-xs text-white/60">{d.stack}</p>
           </footer>
         </>
       )}
