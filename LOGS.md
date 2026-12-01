@@ -1,0 +1,13 @@
+# Site log
+
+Every page opened, click, contact pick, copy, mail / Telegram hand-off, demoscene decision and script error on calmmage.com is one line: `POST /api/log` (`web/app/api/log/route.ts`).
+
+| Where | What | Read it |
+|---|---|---|
+| Vercel runtime logs, project `calmmage` | one `site-event <time> <action> ok\|FAIL <path> «what» → to (why) [device country session]` line + its JSON; refused lines (`site-event refused 400: …`) and store failures (`site-log store failed: …`) | `python3 tools/sitelog.py pull` → `logs/site-events.log` (local copy, gitignored); `tail` |
+| Blob store `calmmage-site-log` (private), once connected | one JSON file per line: `events/<day>/<time>~<action>~ok\|FAIL~<id>.json` | `vercel blob list --prefix events/` |
+| `GET https://calmmage.com/api/log` | the store, the build, lines and failures in the last 24 h | `python3 tools/sitelog.py health` |
+
+Never logged: IP addresses, anything the visitor typed (only its length), the query of a link that leaves the site.
+
+Code: `web/lib/log/` (event shape, page side, store) · `web/components/site-log.tsx` (pages, clicks, errors).
