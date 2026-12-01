@@ -18,8 +18,9 @@ export default function LabPage() {
       <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:pt-36">
         <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Demoscene lab</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          {DEMOS.length} realtime pieces for the background of this site, each a different technique. Nothing here is a
-          video once you open it: your graphics card draws every frame.
+          <strong className="font-semibold text-foreground">{DEMOS.length} realtime pieces</strong> for the background of this site, each a
+          different technique. Nothing here is a video once you open it:{" "}
+          <strong className="font-semibold text-foreground">your graphics card draws every frame.</strong>
         </p>
         <Link href="/contact?step=site" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
           Want one behind your site? Ask for a site →

@@ -56,14 +56,13 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
                   rel="noopener noreferrer"
                   className="block rounded-md border border-border px-3 py-2.5 transition-colors duration-100 hover:border-primary"
                 >
-                  <span className="flex items-baseline justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 font-medium text-foreground">
-                      <c.Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-                      {c.title} ↗
-                    </span>
-                    <span className={c.price === "free" ? "text-sm font-semibold text-emerald-300" : "text-sm font-semibold text-foreground"}>{c.price}</span>
+                  <span className="flex items-center gap-2 font-medium text-foreground">
+                    <c.Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                    {c.title} ↗
                   </span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{c.note}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    <strong className={c.price === "free" ? "font-semibold text-emerald-300" : "font-semibold text-foreground"}>{c.price}</strong> · {c.note}
+                  </span>
                 </a>
               </li>
             ))}

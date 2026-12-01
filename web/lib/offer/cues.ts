@@ -18,13 +18,14 @@ export const leadBold: Record<Track["id"], string[]> = {
 }
 
 /** Per option on the landing and the contact form: the phrase that says what you get. */
-export const stepBold: Partial<Record<StepId | "companion" | "workshop", string[]>> = {
+export const stepBold: Partial<Record<StepId | "companion" | "workshop" | "unsure", string[]>> = {
   oneshot: ["feed them to an agent"],
   multiagent: ["check that they made something good"],
   personal: ["Me live: on calls, on everything."],
   consultation: ["LLM, automation, productivity."],
   companion: ["a call once a week", "One demo / prototype / feature."],
   workshop: ["for programmers, for business people"],
+  unsure: ["the price from how much of me it needs"],
 }
 
 /** Who does the work at each step: one agent → my agents → me. Same icon on the landing and the services page. */

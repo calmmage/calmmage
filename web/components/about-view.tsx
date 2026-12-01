@@ -47,9 +47,11 @@ export function AboutView({locale}: {locale: Locale}) {
           <div className="space-y-4 text-center">
             <SectionTitle icon={sectionIcons.journey}>{t.journeyTitle}</SectionTitle>
             <div className="space-y-2 text-sm text-muted-foreground md:text-base">
-              <p>{t.companies}</p>
-              <p>{t.cities}</p>
-              <p>{t.fields}</p>
+              {[t.companies, t.cities, t.fields].map((line) => (
+                <p key={line}>
+                  <Now line={line} />
+                </p>
+              ))}
             </div>
           </div>
 
@@ -98,5 +100,16 @@ export function AboutView({locale}: {locale: Locale}) {
         </section>
       </div>
     </main>
+  )
+}
+
+/** Journey lines read newest ← oldest: today's place is the one people look for, so it stands out (text-visual-cues). */
+function Now({line}: {line: string}) {
+  const [now, ...before] = line.split(" ← ")
+  return (
+    <>
+      <strong className="font-semibold text-foreground">{now}</strong>
+      {before.length ? ` ← ${before.join(" ← ")}` : null}
+    </>
   )
 }

@@ -2,17 +2,21 @@ import type {Metadata} from "next"
 import Link from "next/link"
 import {Navigation} from "@/components/navigation"
 import {getBlogPosts} from "@/lib/blog"
+import {Github} from "lucide-react"
+import {TelegramLogo} from "@/components/brand-icons"
 
 const feeds = [
   {
     title: "Лавров, который из Гугла",
     where: "Telegram",
+    logo: <TelegramLogo className="h-3.5 w-3.5 text-primary" />,
     href: "https://t.me/petrlavrov",
     description: "AI tools I actually use, what I build with them, and life in between.",
   },
   {
     title: "calmmage",
     where: "GitHub",
+    logo: <Github className="h-3.5 w-3.5 text-primary" aria-hidden />,
     href: "https://github.com/calmmage",
     description: "Code, bots and experiments.",
   },
@@ -81,7 +85,10 @@ export default function BlogPage() {
                 rel="noopener noreferrer"
                 className="block rounded-2xl border border-border/60 bg-card/40 p-6 text-left transition hover:border-primary/60 hover:bg-card/70"
               >
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">{feed.where}</p>
+                <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground">
+                  {feed.logo}
+                  {feed.where}
+                </p>
                 <h3 className="mt-1 text-xl font-semibold text-foreground">{feed.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground md:text-base">{feed.description}</p>
                 <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
