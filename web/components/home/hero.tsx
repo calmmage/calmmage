@@ -1,21 +1,21 @@
 import Link from "next/link"
-import {DemosceneCanvas} from "@/components/demoscene/demoscene-canvas"
+import {HeroDemo} from "./hero-demo"
 
 /** a) Hero: the realtime demoscene piece behind who he is and the two next steps. */
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 md:items-center md:pb-0">
-      <DemosceneCanvas />
+      <HeroDemo />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/75 via-45% to-transparent to-75% md:bg-transparent md:bg-[radial-gradient(ellipse_at_15%_50%,oklch(0.08_0.02_240/0.9),transparent_55%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
         <div className="max-w-xl">
-          <h1 className="text-5xl font-bold tracking-tight text-foreground md:text-7xl">Petr Lavrov</h1>
-          <p className="mt-5 text-2xl font-medium leading-snug text-foreground md:text-3xl">
+          <h1 className="text-5xl font-bold tracking-tight text-[oklch(0.87_0.025_235)] md:text-7xl">Petr Lavrov</h1>
+          <p className="mt-5 text-2xl font-medium leading-snug text-[oklch(0.83_0.02_235)] md:text-3xl">
             I set up AI agents so they do real work.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-foreground/75 md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-[oklch(0.78_0.02_235)] md:text-lg">
             You tell me the task. You get the repository, a link that works, and a video of what you asked versus
             what was built.
           </p>
@@ -37,9 +37,6 @@ export function Hero() {
         </div>
       </div>
 
-      <p className="absolute bottom-4 right-6 z-10 hidden font-mono text-xs text-foreground/45 md:block">
-        realtime shader · move the cursor
-      </p>
     </section>
   )
 }

@@ -92,9 +92,7 @@
 
 /* Demoscene hero: poster under the canvas (shows when WebGL is missing or before the first frame). */
 .demoscene-poster {
-    background: radial-gradient(ellipse at 70% 80%, oklch(0.35 0.1 220 / 0.55), transparent 60%),
-        url("/hero-poster.jpg") center / cover no-repeat,
-        oklch(0.08 0.02 240);
+    background: oklch(0.08 0.02 240) center / cover no-repeat;
 }
 
 /* Lev's site-compat: the canvas carries the poster too, so it is never empty without 3D */

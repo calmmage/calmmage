@@ -19,7 +19,7 @@ const cross = (a: Vec3, b: Vec3): Vec3 => [
 export function cameraAt(t: number, look: [number, number]): Camera {
   const ro: Vec3 = [Math.sin(t * 0.07) * 3.0 + 0.5, 4.4 + Math.sin(t * 0.13) * 0.35, t * 1.1]
   const yaw = Math.sin(t * 0.05) * 0.25 + look[0] * 0.12
-  const pitch = -0.32 + look[1] * 0.06
+  const pitch = -0.25 + look[1] * 0.06
   const fwd = norm([Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)])
   const right = norm(cross([0, 1, 0], fwd))
   const up = cross(fwd, right)
