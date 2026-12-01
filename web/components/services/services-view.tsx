@@ -4,6 +4,7 @@ import {SiteFooter} from "@/components/site-footer"
 import {ServiceBlock} from "@/components/services/service-block"
 import {Process} from "@/components/services/process"
 import {ServicesContents} from "@/components/services/contents"
+import {PageWhy} from "@/components/page-why"
 import {objections, services, type ServiceId} from "@/lib/offer/services"
 import {tracks} from "@/lib/offer/tracks"
 import {Cue} from "@/components/cue"
@@ -23,12 +24,15 @@ export function ServicesView() {
       <Navigation />
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-24 md:px-6 md:pt-28">
         {/* tooltips-hover: the line under the title → the title's tooltip */}
+        <div className="flex items-center gap-3">
         <h1
           className="w-max text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
           data-tip="Honestly, I fell in love with AI almost at once and understood: this is my thing. Now I enjoy it in a million different ways."
         >
           Services
         </h1>
+        <PageWhy page="services" />
+        </div>
         <ServicesContents />
 
         {groups.map((g) => {

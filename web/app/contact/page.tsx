@@ -1,4 +1,5 @@
 import type {Metadata} from "next"
+import {PageWhy} from "@/components/page-why"
 import {Coffee, Mail, MessagesSquare} from "lucide-react"
 import {TelegramLogo} from "@/components/brand-icons"
 import {Navigation} from "@/components/navigation"
@@ -37,7 +38,10 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-24 md:px-6 md:pt-28 lg:grid-cols-[1fr_18rem] lg:gap-14">
         <section>
           {/* tooltips-hover: the line under the title is extra info → the title's tooltip */}
-          <h1 className="w-max text-3xl font-semibold tracking-tight text-foreground md:text-4xl" data-tip={policyTip}>Contact</h1>
+          <div className="flex items-center gap-3">
+            <h1 className="w-max text-3xl font-semibold tracking-tight text-foreground md:text-4xl" data-tip={policyTip}>Contact</h1>
+            <PageWhy page="contact" />
+          </div>
           <div className="mt-6">
             <TaskForm key={`${from.step}-${from.task}`} initialStep={from.step} initialTask={from.task} />
           </div>

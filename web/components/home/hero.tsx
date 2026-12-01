@@ -1,5 +1,6 @@
 "use client"
 
+import {PageWhy} from "@/components/page-why"
 import Image from "next/image"
 import Link from "next/link"
 import {useEffect, useState} from "react"
@@ -115,6 +116,7 @@ export function Hero() {
                 </a>
               ))}
               <span aria-hidden>↓</span>
+              <PageWhy page="home" up className="ml-1 self-center" />
             </span>
             <span data-tip="LLM engineer at Superlinear. Before: Magic Leap ← Google ← Luxoft ← Yandex ← WorldQuant ← Moscow State University">
               Zurich · LLM engineer<span className="hidden md:inline"> at Superlinear</span> · before: Google, Magic Leap
