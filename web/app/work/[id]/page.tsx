@@ -93,7 +93,8 @@ export default function CasePage({params}: {params: {id: string}}) {
               {i > 0 ? " · " : null}
               <Link href={`/services#${s.id}`} className="text-primary hover:underline">
                 {s.title}
-              </Link>
+              </Link>{" "}
+              <span className="text-foreground/80">{s.price}</span>
             </span>
           ))}
         </p>
