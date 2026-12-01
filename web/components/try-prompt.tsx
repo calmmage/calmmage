@@ -5,7 +5,7 @@ import {setupPrompt} from "@/lib/offer/actions"
 import {cn} from "@/lib/utils"
 
 /** The free route made concrete: a setup prompt to paste into your own agent, its repo one click away. */
-export function TryPrompt({repo, summary, className}: {repo: string; summary: string; className?: string}) {
+export function TryPrompt({repo, summary, tip, className}: {repo: string; summary: string; tip?: string; className?: string}) {
   const prompt = setupPrompt(repo)
   const [copied, setCopied] = useState(false)
   const copy = async () => {
@@ -18,7 +18,7 @@ export function TryPrompt({repo, summary, className}: {repo: string; summary: st
   }
   return (
     <details className={cn("group", className)}>
-      <summary data-tip="A prompt for your own agent: it sets this up for you, free" className="cursor-pointer list-none py-3 font-medium text-primary hover:underline [&::-webkit-details-marker]:hidden">
+      <summary data-tip={tip ?? "A prompt for your own agent: it sets this up for you, free"} className="cursor-pointer list-none py-3 font-medium text-primary hover:underline [&::-webkit-details-marker]:hidden">
         {summary}&nbsp;<span aria-hidden className="inline-block transition-transform group-open:rotate-90">›</span>
       </summary>
       <div className="mt-2 max-w-2xl rounded-lg border border-border bg-card/60 p-4">

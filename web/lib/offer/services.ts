@@ -141,6 +141,6 @@ export const objections = [
     q: "А можно это как-то настроить не с твоего аккаунта, а то это жутко",
     gloss: "Can this be set up not from your account? It's creepy.",
     a: "That was by accident. The bot should write as itself.",
-    action: {label: "A bot that writes as itself: Save-as bot", href: "/work/save-as-bot"},
+    action: {label: "Save-as bot", href: "/work/save-as-bot"},
   },
 ]

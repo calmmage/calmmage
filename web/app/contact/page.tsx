@@ -82,7 +82,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
             <li>
               <a href={booking.telegram} target="_blank" rel="noopener noreferrer" data-tip="Telegram channel, in Russian: AI tools I use, what I build with them" className="inline-flex items-center gap-2 text-primary hover:underline">
                 <TelegramLogo className="opacity-60" />
-                What I build and use, in Russian ↗
+                Channel ↗
               </a>
             </li>
           </ul>

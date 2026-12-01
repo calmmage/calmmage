@@ -32,10 +32,10 @@ export function LabStage({slug, bare = false}: {slug: string; bare?: boolean}) {
               <p className="dim-until-hover pointer-events-auto text-sm text-white/80" data-tip={`How it is made: ${d.stack}`}>{d.hint}</p>
               <Link
                 href={`/contact?demo=${slug}`}
-                data-tip={`The task form, «A website» picked, «a realtime background like ${d.title}» already written. Nothing is sent until you press send.`}
+                data-tip={`Want this behind your site? The task form, «A website» picked, «a realtime background like ${d.title}» already written. Nothing is sent until you press send.`}
                 className="dim-until-hover pointer-events-auto inline-flex h-11 shrink-0 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
               >
-                Want one behind your site? Ask →
+                Get one for your site →
               </Link>
             </div>
           </footer>

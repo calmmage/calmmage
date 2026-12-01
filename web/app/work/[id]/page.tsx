@@ -55,8 +55,8 @@ export default function CasePage({params}: {params: {id: string}}) {
           <CaseState c={c} />
           {c.outcome ? <p className="mt-2 text-base font-medium leading-relaxed text-foreground">{c.outcome}</p> : null}
           {c.live ? (
-            <a href={c.live} target="_blank" rel="noopener noreferrer" data-tip="The live thing, in a new tab" className="mt-3 inline-flex min-h-11 flex-wrap items-center justify-center gap-x-1 rounded-md border border-border px-4 py-1.5 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:min-h-9">
-              Open <span className="whitespace-nowrap">{hostOf(c.live)} ↗</span>
+            <a href={c.live} target="_blank" rel="noopener noreferrer" data-tip={`${hostOf(c.live)}: the live thing, in a new tab`} className="mt-3 inline-flex min-h-11 flex-wrap items-center justify-center gap-x-1 rounded-md border border-border px-4 py-1.5 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:min-h-9">
+              Open it live ↗
             </a>
           ) : null}
         </section>

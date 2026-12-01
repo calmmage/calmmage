@@ -24,8 +24,8 @@ export default function LabPage() {
         >
           Demoscene lab
         </h1>
-        <Link href="/contact?step=site" data-tip={actionTip({href: "/contact?step=site"})} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
-          Want one behind your site? Ask for a site →
+        <Link href="/contact?step=site" data-tip={`Want one behind your site? ${actionTip({href: "/contact?step=site"})}`} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
+          Get one for your site →
         </Link>
         <div className="mt-12 grid gap-10 md:grid-cols-2">
           {DEMOS.map((d) => (

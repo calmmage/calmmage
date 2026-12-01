@@ -103,7 +103,7 @@ export function OfferTracks() {
             {freeStep.action.label} ↗
           </a>
         </p>
-        <TryPrompt repo={freeTry.repo} summary={`Try one in your agent: ${freeTry.name}, ${freeTry.what}`} />
+        <TryPrompt repo={freeTry.repo} summary="Try one in your agent" tip={`${freeTry.name}: ${freeTry.what}\nA prompt for your own agent: it sets this up for you, free`} />
       </div>
 
       <ServicesLink />
