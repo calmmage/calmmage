@@ -4,6 +4,7 @@ import {SiteFooter} from "@/components/site-footer"
 import {DEMOS, HERO_DEFAULT} from "@/components/demoscene/catalog"
 import {LabCard} from "@/components/lab/lab-card"
 import Link from "next/link"
+import {actionTip} from "@/lib/offer/tips"
 
 export const metadata: Metadata = {
   title: "Demoscene lab",
@@ -16,13 +17,14 @@ export default function LabPage() {
     <main className="min-h-screen bg-background">
       <Navigation />
       <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:pt-36">
-        <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Demoscene lab</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          <strong className="font-semibold text-foreground">{DEMOS.length} realtime pieces</strong> for the background of this site, each a
-          different technique. Nothing here is a video once you open it:{" "}
-          <strong className="font-semibold text-foreground">your graphics card draws every frame.</strong>
-        </p>
-        <Link href="/contact?step=site" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
+        {/* tooltips-hover: the intro under the title is extra info → the title's tooltip */}
+        <h1
+          className="w-max max-w-full text-4xl font-semibold tracking-tight text-foreground md:text-5xl"
+          data-tip={`${DEMOS.length} realtime pieces for the background of this site, each a different technique. Nothing here is a video once you open it: your graphics card draws every frame.`}
+        >
+          Demoscene lab
+        </h1>
+        <Link href="/contact?step=site" data-tip={actionTip({href: "/contact?step=site"})} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
           Want one behind your site? Ask for a site →
         </Link>
         <div className="mt-12 grid gap-10 md:grid-cols-2">

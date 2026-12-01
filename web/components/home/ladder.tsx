@@ -1,4 +1,5 @@
 import Link from "next/link"
+import {actionTip} from "@/lib/offer/tips"
 import {extras, ladder} from "@/lib/offer/ladder"
 import {OfferHeading, ServicesLink} from "./offer/shared"
 
@@ -22,6 +23,7 @@ export function Ladder() {
             {step.action.external ? (
               <a
                 href={step.action.href}
+                data-tip={actionTip(step.action)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex h-11 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
@@ -31,6 +33,7 @@ export function Ladder() {
             ) : (
               <Link
                 href={step.action.href}
+                data-tip={actionTip(step.action)}
                 className="mt-4 inline-flex h-11 items-center justify-center rounded-lg bg-primary/15 px-4 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
               >
                 {step.action.label}
@@ -61,6 +64,7 @@ export function Ladder() {
             )}
             <Link
               href={x.action.href}
+              data-tip={actionTip(x.action)}
               className="mt-5 inline-flex h-11 items-center justify-center self-start rounded-lg bg-primary/15 px-5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               {x.action.label}

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import {howItWorks, yourMove} from "@/lib/offer/services"
+import {actionTip} from "@/lib/offer/tips"
 import {AgentsVisual, CallVisual, ResultVisual, TaskShot} from "./process-visuals"
 
 const visuals = [CallVisual, AgentsVisual, ResultVisual]
@@ -25,11 +26,11 @@ export function Process() {
               </li>
             ))}
           </ol>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Then press <b className="font-medium text-foreground">{yourMove.press.buttons[0]}</b> or{" "}
-            <b className="font-medium text-foreground">{yourMove.press.buttons[1]}</b>. {yourMove.press.then}
-          </p>
-          <Link href={yourMove.action.href} className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary/85 md:h-9">
+          {/* tooltips-hover: «then press …» explains the button → the button's tooltip */}
+          <Link
+            href={yourMove.action.href}
+            data-tip={`Then press ${yourMove.press.buttons[0]} or ${yourMove.press.buttons[1]}. ${yourMove.press.then}`}
+            className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary/85 md:h-9">
             {yourMove.action.label} →
           </Link>
         </div>
@@ -61,11 +62,11 @@ export function Process() {
                     <span key={l.href}>
                       {j > 0 ? " · " : null}
                       {l.external ? (
-                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" data-tip={actionTip(l)} className="text-primary hover:underline">
                           {l.label} ↗
                         </a>
                       ) : (
-                        <Link href={l.href} className="text-primary hover:underline">
+                        <Link href={l.href} data-tip={actionTip(l)} className="text-primary hover:underline">
                           {l.label}
                         </Link>
                       )}

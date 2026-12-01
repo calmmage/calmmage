@@ -36,6 +36,7 @@ export function AboutView({locale}: {locale: Locale}) {
             href={site.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-tip={locale === "ru" ? "Google Календарь: платный час, 500 CHF" : "Google Calendar: a paid hour, 500 CHF"}
             className="mt-8 inline-flex items-center gap-2 rounded-lg border border-primary/50 px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
           >
             <BookIcon aria-hidden className="h-4 w-4" strokeWidth={1.5} />
@@ -60,7 +61,7 @@ export function AboutView({locale}: {locale: Locale}) {
             <div className="space-y-2 text-sm text-muted-foreground md:text-base">
               {t.projects.map((project) => (
                 <p key={project.href}>
-                  <a className="text-primary hover:text-primary/80" href={project.href}>
+                  <a className="text-primary hover:text-primary/80" href={project.href} data-tip={hostOf(project.href)}>
                     {project.label}
                   </a>{" "}
                   — {project.blurb}
@@ -85,6 +86,7 @@ export function AboutView({locale}: {locale: Locale}) {
                     {item.href ? (
                       <a
                         href={item.href}
+                        data-tip={hostOf(item.href)}
                         className="inline-flex items-center gap-1.5 text-primary hover:text-primary/80"
                       >
                         {inner}
@@ -102,6 +104,9 @@ export function AboutView({locale}: {locale: Locale}) {
     </main>
   )
 }
+
+/** Where a link goes, as its address (the words beside it already say what it is). */
+const hostOf = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
 
 /** Journey lines read newest ← oldest: today's place is the one people look for, so it stands out (text-visual-cues). */
 function Now({line}: {line: string}) {

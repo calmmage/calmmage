@@ -3,6 +3,7 @@ import {cases, shortTitle} from "@/lib/offer/cases"
 import type {Service} from "@/lib/offer/services"
 import {Cue} from "@/components/cue"
 import {serviceBold, serviceIcon} from "@/lib/offer/cues"
+import {actionTip} from "@/lib/offer/tips"
 
 /** Up to 5 case chips show whole; more → 4 and «+N more», the rest one click away on /work, filtered. */
 const chipsShown = (n: number) => (n <= 5 ? n : 4)
@@ -21,11 +22,11 @@ export function ServiceBlock({service: s}: {service: Service}) {
         </h3>
         <p className="mt-0.5 text-[15px] font-semibold text-primary">{s.price}</p>
         {s.action.external ? (
-          <a href={s.action.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:h-9">
+          <a href={s.action.href} target="_blank" rel="noopener noreferrer" data-tip={actionTip(s.action)} className="mt-3 inline-flex h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:h-9">
             {s.action.label} ↗
           </a>
         ) : (
-          <Link href={s.action.href} className="mt-3 inline-flex h-11 items-center rounded-md bg-primary/15 px-4 text-sm font-medium text-primary transition-colors duration-100 hover:bg-primary hover:text-primary-foreground md:h-9">
+          <Link href={s.action.href} data-tip={actionTip(s.action)} className="mt-3 inline-flex h-11 items-center rounded-md bg-primary/15 px-4 text-sm font-medium text-primary transition-colors duration-100 hover:bg-primary hover:text-primary-foreground md:h-9">
             {s.action.label}
           </Link>
         )}
@@ -50,14 +51,17 @@ export function ServiceBlock({service: s}: {service: Service}) {
             <ul className="contents">
               {behind.slice(0, shown).map((c) => (
                 <li key={c.id}>
-                  <Link href={`/work/${c.id}`} title={c.outcome ? `${c.title} · ${c.outcome}` : c.title} className="inline-flex min-h-8 items-center rounded-md border border-border px-2 text-[13px] text-foreground/80 transition-colors duration-100 hover:border-primary hover:text-primary md:min-h-7">
+                  <Link href={`/work/${c.id}`} data-tip={actionTip({href: `/work/${c.id}`})} className="inline-flex min-h-8 items-center rounded-md border border-border px-2 text-[13px] text-foreground/80 transition-colors duration-100 hover:border-primary hover:text-primary md:min-h-7">
                     {shortTitle(c)}
                   </Link>
                 </li>
               ))}
               {behind.length > shown ? (
                 <li>
-                  <Link href={`/work?service=${s.id}`} className="inline-flex min-h-8 items-center px-1.5 text-[13px] text-primary hover:underline md:min-h-7">
+                  <Link
+                    href={`/work?service=${s.id}`}
+                    data-tip={behind.slice(shown).map(shortTitle).join("\n")}
+                    className="inline-flex min-h-8 items-center px-1.5 text-[13px] text-primary hover:underline md:min-h-7">
                     +{behind.length - shown} more →
                   </Link>
                 </li>

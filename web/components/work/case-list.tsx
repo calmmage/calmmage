@@ -73,8 +73,10 @@ export function CaseList() {
   }, [current, shown, router])
 
   const tabs = [
-    {id: "all" as const, label: "All", n: cases.length},
-    ...services.map((s) => ({id: s.id, label: s.title, n: cases.filter((c) => c.services.includes(s.id)).length})).filter((t) => t.n > 0),
+    {id: "all" as const, label: "All", n: cases.length, tip: `All ${cases.length} cases, newest first`},
+    ...services
+      .map((s) => ({id: s.id, label: s.title, n: cases.filter((c) => c.services.includes(s.id)).length, tip: `${s.title} · ${s.price}\n${s.line}`}))
+      .filter((t) => t.n > 0),
   ]
   const lanes = shown.reduce<{lane: string; items: Case[]}[]>((acc, c) => {
     const lane = laneOf(c.date)
@@ -93,14 +95,14 @@ export function CaseList() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search"
-              title="Search by title, who it was for, outcome ( / )"
+              data-tip="Search by title, who it was for, outcome. Keys: / to search, ↑ ↓ to move, Enter to open, Esc to clear"
               className="h-10 min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none md:h-9 md:text-sm"
             />
             <button
               type="button"
               aria-pressed={rich}
               onClick={() => setRich((v) => !v)}
-              title={rich ? "One line per case" : "Show each case's outcome under its title"}
+              data-tip={rich ? "Back to one line per case" : "Show each case's outcome under its title"}
               className="inline-flex min-h-9 items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               details
@@ -115,6 +117,7 @@ export function CaseList() {
                 key={t.id}
                 role="tab"
                 aria-selected={filter === t.id}
+                data-tip={filter === t.id ? t.tip : `${t.tip}\n${t.n} cases`}
                 onClick={() => pick(t.id)}
                 className={cn(
                   "min-h-9 shrink-0 whitespace-nowrap rounded px-2 text-xs transition-colors duration-100 md:min-h-7",
@@ -163,7 +166,8 @@ function Row({c, rich, on, onSel}: {c: Case; rich: boolean; on: boolean; onSel: 
       href={`/work/${c.id}`}
       onMouseEnter={onSel}
       onFocus={onSel}
-      title={caseTip(c)}
+      data-tip={caseTip(c)}
+      data-tip-max="1023"
       className={cn(
         "-mx-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 rounded-md px-2 py-2 text-sm transition-colors duration-75 md:py-1.5",
         on ? "lg:bg-foreground/[0.07]" : "hover:bg-foreground/[0.05]",

@@ -9,6 +9,7 @@ import {tracks} from "@/lib/offer/tracks"
 import {MessageCircleQuestion} from "lucide-react"
 import {Cue} from "@/components/cue"
 import {answerBold, trackIcon} from "@/lib/offer/cues"
+import {actionTip, formTip} from "@/lib/offer/tips"
 
 export const metadata: Metadata = {
   title: "Services",
@@ -27,13 +28,13 @@ export default function ServicesPage() {
     <main className="min-h-screen bg-background">
       <Navigation />
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-24 md:px-6 md:pt-28">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Services</h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          <Cue
-            text="Honestly, I fell in love with AI almost at once and understood: this is my thing. Now I enjoy it in a million different ways."
-            bold={["this is my thing"]}
-          />
-        </p>
+        {/* tooltips-hover: the line under the title → the title's tooltip */}
+        <h1
+          className="w-max text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+          data-tip="Honestly, I fell in love with AI almost at once and understood: this is my thing. Now I enjoy it in a million different ways."
+        >
+          Services
+        </h1>
 
         <Process />
 
@@ -41,7 +42,7 @@ export default function ServicesPage() {
           const Icon = trackIcon[g.track]
           return (
           <section key={g.track} id={g.track} aria-labelledby={`${g.track}-h`} className="mt-12 scroll-mt-20">
-            <h2 id={`${g.track}-h`} className="inline-flex items-center gap-2.5 text-xl font-semibold text-foreground">
+            <h2 id={`${g.track}-h`} data-tip={tracks.find((t) => t.id === g.track)?.lead} className="inline-flex items-center gap-2.5 text-xl font-semibold text-foreground">
               <Icon className="h-5 w-5 text-primary" aria-hidden />
               {tracks.find((t) => t.id === g.track)?.label}
             </h2>
@@ -56,8 +57,8 @@ export default function ServicesPage() {
           <h2 id="doubts" className="text-lg font-semibold text-foreground">Objections</h2>
           <dl className="mt-3 grid gap-6 md:grid-cols-3">
             {objections.map((o) => (
-              <div key={o.q}>
-                <dt className="flex gap-2 border-l-2 border-pen/60 pl-3 italic text-foreground/90" title={o.q}>
+              <div key={o.q} className="hover-row">
+                <dt className="flex gap-2 border-l-2 border-pen/60 pl-3 italic text-foreground/90" data-tip={o.q}>
                   <MessageCircleQuestion className="mt-1 h-4 w-4 shrink-0 not-italic text-pen" aria-hidden />
                   <span>&quot;{o.gloss}&quot;</span>
                 </dt>
@@ -65,7 +66,7 @@ export default function ServicesPage() {
                   <Cue text={o.a} bold={answerBold} />
                 </dd>
                 <dd className="pl-[calc(0.75rem+2px)]">
-                  <Link href={o.action.href} className="inline-flex min-h-9 items-center text-sm font-medium text-primary hover:underline">
+                  <Link href={o.action.href} data-tip={actionTip(o.action)} className="dim-until-hover inline-flex min-h-9 items-center text-sm font-medium text-primary hover:underline">
                     {o.action.label} →
                   </Link>
                 </dd>
@@ -75,10 +76,10 @@ export default function ServicesPage() {
         </section>
 
         <div className="mt-10 flex gap-2.5">
-          <Link href="/contact" className="inline-flex h-11 flex-1 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary/85 sm:flex-none md:h-9">
+          <Link href="/contact" data-tip={formTip} className="inline-flex h-11 flex-1 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary/85 sm:flex-none md:h-9">
             Tell me your task
           </Link>
-          <Link href="/work" className="inline-flex h-11 flex-1 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary sm:flex-none md:h-9">
+          <Link href="/work" data-tip="All cases month by month: search, filter by service, a preview of each" className="inline-flex h-11 flex-1 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary sm:flex-none md:h-9">
             See all cases
           </Link>
         </div>

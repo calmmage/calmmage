@@ -43,6 +43,8 @@ type Copy = {
   lifeTitle: string
   life: LifeItem[]
   nav: Record<NavKey, string>
+  /** tooltips-hover: what each nav word opens, on hover */
+  navTip: Record<NavKey, string> & {home: string; lang: string}
   ogTitle: string
   ogDescription: string
 }
@@ -117,6 +119,16 @@ export const copy: Record<Locale, Copy> = {
       art: "Art",
       about: "About",
     },
+    navTip: {
+      home: "Home: the offer, prices, cases",
+      services: "Build · website · AI calls: what each costs and what you get",
+      work: "Real builds: what was asked, what got built, what people said",
+      about: "Who I am: Zurich, Superlinear; before Google, Magic Leap",
+      art: "Particle simulations and the cloth mantle: play with them",
+      blog: "My Telegram channel and GitHub: active even when this site is quiet",
+      contact: "Write your task in three lines. Opens filled in your mail or Telegram",
+      lang: "Обо мне, по-русски (only About has a Russian version)",
+    },
     ogTitle: "Petr Lavrov",
     ogDescription: "We make it just work. For you. You say what you want → my agents build it → you get repo + url + demo video.",
   },
@@ -188,6 +200,16 @@ export const copy: Record<Locale, Copy> = {
       blog: "Блог",
       art: "Арт",
       about: "Обо мне",
+    },
+    navTip: {
+      home: "Главная: предложение, цены, кейсы",
+      services: "Сборка · сайт · звонки про AI: сколько стоит и что вы получаете",
+      work: "Настоящие сборки: что просили, что получилось, что сказали люди",
+      about: "Кто я: Цюрих, Superlinear; до этого Google, Magic Leap",
+      art: "Симуляции частиц и мантия из ткани",
+      blog: "Мой Telegram-канал и GitHub",
+      contact: "Опишите задачу в трёх строках",
+      lang: "Обо мне, по-русски",
     },
     ogTitle: "Петр Лавров",
     ogDescription: "Инженер в Цюрихе · Superlinear. Записаться на разговор.",

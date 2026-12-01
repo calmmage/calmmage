@@ -9,7 +9,8 @@ import {TryPrompt} from "@/components/try-prompt"
 import {freeTry} from "@/lib/offer/actions"
 import {Gift} from "lucide-react"
 import {Cue} from "@/components/cue"
-import {involvement, involvementLabel, leadBold, stepBold, stepIcon, trackIcon} from "@/lib/offer/cues"
+import {involvement, involvementLabel, stepBold, stepIcon, trackIcon} from "@/lib/offer/cues"
+import {actionTip} from "@/lib/offer/tips"
 
 /** B) Offer by what you need: three tracks, one open at a time, the free route under them. */
 export function OfferTracks() {
@@ -34,6 +35,7 @@ export function OfferTracks() {
             aria-selected={t.id === open}
             aria-controls="track-panel"
             tabIndex={t.id === open ? 0 : -1}
+            data-tip={t.lead}
             onClick={() => setOpen(t.id)}
             className={cn(
               "flex min-h-11 flex-col items-start justify-center rounded-lg border px-3.5 py-1.5 text-left text-sm font-medium transition-colors duration-100",
@@ -54,10 +56,8 @@ export function OfferTracks() {
       </div>
 
       <div id="track-panel" role="tabpanel" aria-labelledby={`track-${open}`} className="mt-4">
-        <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          <Cue text={track.lead} bold={leadBold[track.id]} />
-        </p>
-        <ul className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
+        {/* tooltips-hover: the track's lead line lives in its tab's tooltip; the three cards say the rest together */}
+        <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
           {track.options.map((o, i) => (
             <li
               key={o.key}
@@ -97,6 +97,7 @@ export function OfferTracks() {
             href={freeStep.action.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-tip={actionTip(freeStep.action)}
             className="font-medium text-primary hover:underline"
           >
             {freeStep.action.label} ↗
@@ -120,18 +121,21 @@ function OptionIcon({k}: {k: string}) {
   return Icon ? <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden /> : null
 }
 
-/** How much of him the option takes: three bars, filled by his rule «the less involvement, the cheaper», with its words. */
+/** How much of him the option takes: three bars, filled by his rule «the less involvement, the cheaper»; its words on hover. */
 function Involvement({k}: {k: string}) {
   const n = involvement[k as keyof typeof involvement]
   if (!n) return null
   return (
-    <p className="mt-1.5 inline-flex items-center gap-2 text-xs text-muted-foreground" title="How much of me it takes">
+    <p
+      className="-my-1 mt-0.5 inline-flex w-max items-center py-1.5"
+      data-tip={`How much of me: ${involvementLabel[n].toLowerCase()}. The less involvement, the cheaper.`}
+      aria-label={`How much of me: ${involvementLabel[n]}`}
+    >
       <span className="inline-flex gap-0.5" aria-hidden>
         {[1, 2, 3].map((i) => (
           <span key={i} className={cn("h-1.5 w-4 rounded-full", i <= n ? "bg-primary" : "bg-foreground/15")} />
         ))}
       </span>
-      {involvementLabel[n]}
     </p>
   )
 }

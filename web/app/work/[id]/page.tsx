@@ -10,6 +10,7 @@ import {caseById, cases, shortTitle} from "@/lib/offer/cases"
 import {services} from "@/lib/offer/services"
 import {caseAction, caseAsk, hello, telegramDraft} from "@/lib/offer/actions"
 import {TryPrompt} from "@/components/try-prompt"
+import {actionTip, nothingSent} from "@/lib/offer/tips"
 
 export function generateStaticParams() {
   return cases.map((c) => ({id: c.id}))
@@ -44,7 +45,7 @@ export default function CasePage({params}: {params: {id: string}}) {
     <main className="min-h-screen bg-background">
       <Navigation />
       <article className="mx-auto max-w-3xl px-5 pb-16 pt-20 md:px-6 md:pt-24">
-        <Link href="/work" className="inline-flex min-h-9 items-center text-sm text-muted-foreground hover:text-primary">
+        <Link href="/work" data-tip={`All ${cases.length} cases, month by month`} className="inline-flex min-h-9 items-center text-sm text-muted-foreground hover:text-primary">
           ← All cases
         </Link>
         <p className="mt-4 font-mono text-xs text-muted-foreground">{formatMonth(c.date)}</p>
@@ -54,7 +55,7 @@ export default function CasePage({params}: {params: {id: string}}) {
           <CaseState c={c} />
           {c.outcome ? <p className="mt-2 text-base font-medium leading-relaxed text-foreground">{c.outcome}</p> : null}
           {c.live ? (
-            <a href={c.live} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 flex-wrap items-center justify-center gap-x-1 rounded-md border border-border px-4 py-1.5 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:min-h-9">
+            <a href={c.live} target="_blank" rel="noopener noreferrer" data-tip="The live thing, in a new tab" className="mt-3 inline-flex min-h-11 flex-wrap items-center justify-center gap-x-1 rounded-md border border-border px-4 py-1.5 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:min-h-9">
               Open <span className="whitespace-nowrap">{hostOf(c.live)} ↗</span>
             </a>
           ) : null}
@@ -62,11 +63,10 @@ export default function CasePage({params}: {params: {id: string}}) {
 
         {c.shot && c.live ? (
           <figure className="mt-6">
-            <a href={c.live} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border border-border transition-colors hover:border-primary">
+            <a href={c.live} target="_blank" rel="noopener noreferrer" data-tip={`${hostOf(c.live)}, live on 1 Dec 2026. Click: open it`} className="block overflow-hidden rounded-lg border border-border transition-colors hover:border-primary">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/work/${c.id}.jpg`} alt={`${hostOf(c.live)}, as it looks live`} width={1280} height={800} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
             </a>
-            <figcaption className="mt-2 text-xs text-muted-foreground">{hostOf(c.live)}, live on 1 Dec 2026</figcaption>
           </figure>
         ) : null}
 
@@ -90,7 +90,7 @@ export default function CasePage({params}: {params: {id: string}}) {
           {its.map((s, i) => (
             <span key={s.id}>
               {i > 0 ? " · " : null}
-              <Link href={`/services#${s.id}`} className="text-primary hover:underline">
+              <Link href={`/services#${s.id}`} data-tip={s.line} className="text-primary hover:underline">
                 {s.title}
               </Link>{" "}
               <span className="text-foreground/80">{s.price}</span>
@@ -115,15 +115,15 @@ function CaseNext({c}: {c: NonNullable<ReturnType<typeof caseById>>}) {
     <div className="mt-8">
       <div className="flex flex-col gap-2 sm:flex-row">
         {next.external ? (
-          <a href={next.href} target="_blank" rel="noopener noreferrer" className={filled}>
+          <a href={next.href} target="_blank" rel="noopener noreferrer" data-tip={actionTip(next)} className={filled}>
             {next.label} ↗
           </a>
         ) : (
-          <Link href={next.href} className={filled}>
+          <Link href={next.href} data-tip={actionTip(next)} className={filled}>
             {next.label}
           </Link>
         )}
-        <a href={telegramDraft(`${hello} ${caseAsk(c)}`)} target="_blank" rel="noopener noreferrer" className={outline}>
+        <a href={telegramDraft(`${hello} ${caseAsk(c)}`)} target="_blank" rel="noopener noreferrer" data-tip={`Telegram opens a chat with me, a line about ${shortTitle(c)} already typed. ${nothingSent}`} className={outline}>
           Write in Telegram ↗
         </a>
       </div>

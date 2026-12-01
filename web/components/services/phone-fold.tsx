@@ -15,6 +15,7 @@ export function PhoneFold({children, label}: {children: React.ReactNode; label: 
       <button
         type="button"
         aria-expanded={open}
+        data-tip={open ? "Fold the picture back" : "The rest of the form picture"}
         onClick={() => setOpen((v) => !v)}
         className="flex min-h-10 w-full items-center justify-center gap-1 border-t border-border text-sm text-muted-foreground transition-colors hover:text-foreground"
       >

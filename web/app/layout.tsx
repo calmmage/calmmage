@@ -5,6 +5,7 @@ import {GeistMono} from "geist/font/mono"
 import {Analytics} from "@vercel/analytics/next"
 import {copy} from "@/lib/i18n"
 import {site} from "@/lib/site"
+import {TipLayer} from "@/components/tip-layer"
 import "./globals.css"
 
 const en = copy.en
@@ -43,6 +44,7 @@ export default function RootLayout({
     <html lang={locale}>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         {children}
+        <TipLayer />
         <Analytics />
       </body>
     </html>

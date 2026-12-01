@@ -23,11 +23,12 @@ export default function ArtPage() {
         {/* Sidebar */}
         <aside className="w-full flex-shrink-0 md:w-64">
           <div className="sticky top-24 space-y-2">
-            <a href="/showcase/cloth/index.html" className="block rounded-lg border border-border/60 bg-card/40 px-4 py-3 font-semibold text-foreground transition hover:border-primary/60 hover:bg-card/70">
+            <a href="/showcase/cloth/index.html" data-tip="A cloth simulated live, full screen: drag the fabric, or cut a seam" className="block rounded-lg border border-border/60 bg-card/40 px-4 py-3 font-semibold text-foreground transition hover:border-primary/60 hover:bg-card/70">
               The mantle ↗
             </a>
             <button
               onClick={() => setSelectedDemo(null)}
+              data-tip={`All ${particleSimulations.length} side by side`}
               className="w-full rounded-lg border border-border/60 bg-card/40 px-4 py-3 text-left font-semibold text-foreground transition hover:border-primary/60 hover:bg-card/70"
             >
               Particle Simulations
@@ -37,6 +38,7 @@ export default function ArtPage() {
                 <button
                   key={demo.title}
                   onClick={() => setSelectedDemo(demo.title)}
+                  data-tip={`${demo.title}, large`}
                   className={`w-full rounded-md px-3 py-2 text-left text-sm transition ${
                     selectedDemo === demo.title
                       ? "bg-primary/20 text-primary font-medium"
@@ -53,10 +55,10 @@ export default function ArtPage() {
         {/* Main Content */}
         <div className="flex-1">
           <header className="mb-8 text-center">
-            <h1 className="text-4xl font-bold text-foreground md:text-5xl">Art</h1>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-              Interactive motion experiments. Click any simulation to explore.
-            </p>
+            {/* tooltips-hover: the line under the title → its tooltip */}
+            <h1 className="mx-auto w-max text-4xl font-bold text-foreground md:text-5xl" data-tip="Interactive motion experiments. Click any simulation to explore">
+              Art
+            </h1>
           </header>
 
           {selectedDemo === null ? (
@@ -69,6 +71,7 @@ export default function ArtPage() {
                 >
                   <button
                     onClick={() => setSelectedDemo(demo.title)}
+                    data-tip="Open it large"
                     className="mb-3 text-lg font-semibold text-foreground hover:text-primary transition-colors"
                   >
                     {demo.title}

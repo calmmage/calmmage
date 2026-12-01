@@ -1,5 +1,6 @@
 import Link from "next/link"
 import {services, type ServiceId} from "@/lib/offer/services"
+import {actionTip} from "@/lib/offer/tips"
 
 /** Under the list: the next step for what is shown, the filtered service's own action or the task form. */
 export function ListNext({filter}: {filter: ServiceId | "all"}) {
@@ -11,11 +12,11 @@ export function ListNext({filter}: {filter: ServiceId | "all"}) {
     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
       <p className="text-base text-foreground">{s ? `${s.title} · ${s.price}` : "Want one like these?"}</p>
       {"external" in action && action.external ? (
-        <a href={action.href} target="_blank" rel="noopener noreferrer" className={cls}>
+        <a href={action.href} target="_blank" rel="noopener noreferrer" data-tip={actionTip(action)} className={cls}>
           {action.label} ↗
         </a>
       ) : (
-        <Link href={action.href} className={cls}>
+        <Link href={action.href} data-tip={actionTip(action)} className={cls}>
           {action.label}
         </Link>
       )}

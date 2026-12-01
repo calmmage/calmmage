@@ -11,14 +11,14 @@ const feeds = [
     where: "Telegram",
     logo: <TelegramLogo className="h-3.5 w-3.5 text-primary" />,
     href: "https://t.me/petrlavrov",
-    description: "AI tools I actually use, what I build with them, and life in between.",
+    description: "AI tools I actually use, what I build with them, and life in between.\nIn Russian · t.me/petrlavrov",
   },
   {
     title: "calmmage",
     where: "GitHub",
     logo: <Github className="h-3.5 w-3.5 text-primary" aria-hidden />,
     href: "https://github.com/calmmage",
-    description: "Code, bots and experiments.",
+    description: "Code, bots and experiments.\ngithub.com/calmmage",
   },
 ]
 
@@ -35,10 +35,10 @@ export default function BlogPage() {
       <Navigation/>
       <div className="mx-auto max-w-4xl px-6 pb-24 pt-24 md:pt-28">
         <header className="text-center">
-          <h1 className="text-4xl font-bold text-foreground md:text-5xl">Blog</h1>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-            The feeds that stay active even when this site is quiet.
-          </p>
+          {/* tooltips-hover: the line under the title → its tooltip */}
+          <h1 className="mx-auto w-max text-4xl font-bold text-foreground md:text-5xl" data-tip="The feeds that stay active even when this site is quiet">
+            Blog
+          </h1>
         </header>
 
         {posts.length > 0 && (
@@ -74,8 +74,9 @@ export default function BlogPage() {
           </div>
         )}
 
-        <div className="mt-16">
-          <h2 className="text-2xl font-semibold text-foreground mb-6">Feeds</h2>
+        <div className={posts.length > 0 ? "mt-16" : "mt-12"}>
+          {/* a «Feeds» header only when there are posts to tell them apart from */}
+          {posts.length > 0 ? <h2 className="mb-6 text-2xl font-semibold text-foreground">Feeds</h2> : null}
           <div className="space-y-6">
             {feeds.map((feed) => (
               <a
@@ -83,15 +84,15 @@ export default function BlogPage() {
                 href={feed.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-2xl border border-border/60 bg-card/40 p-6 text-left transition hover:border-primary/60 hover:bg-card/70"
+                data-tip={feed.description}
+                className="hover-row block rounded-2xl border border-border/60 bg-card/40 p-6 text-left transition hover:border-primary/60 hover:bg-card/70"
               >
                 <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground">
                   {feed.logo}
                   {feed.where}
                 </p>
                 <h3 className="mt-1 text-xl font-semibold text-foreground">{feed.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground md:text-base">{feed.description}</p>
-                <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
+                <span className="dim-until-hover mt-3 inline-flex items-center text-sm font-medium text-primary">
                   Visit →
                 </span>
               </a>

@@ -31,7 +31,7 @@ export function SocialIcons({className}: {className?: string}) {
         <a
           key={l.label}
           href={l.href}
-          title={l.label}
+          data-tip={l.label}
           aria-label={l.label}
           {...(l.href.startsWith("mailto:") ? {} : {target: "_blank", rel: "noopener noreferrer"})}
           className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground transition-colors duration-100 hover:bg-foreground/[0.06] hover:text-primary md:h-8 md:w-8"

@@ -33,21 +33,15 @@ export function TaskShot() {
     <figure>
       {/* The picture of the form opens the form: on a phone it fills a whole screen, which then still leads somewhere. */}
       <div className="overflow-hidden rounded-lg border border-border bg-background transition-colors hover:border-primary">
-        <Link href="/contact" className="block" aria-label="Open the Contact page">
+        <Link href="/contact" className="block" aria-label="Open the Contact page" data-tip="The Contact page, filled in from a case. Click: open it">
           <Marked tag="laptop" className="hidden md:block" />
         </Link>
         <PhoneFold label="Whole form">
-          <Link href="/contact" className="block" aria-label="Open the Contact page">
+          <Link href="/contact" className="block" aria-label="Open the Contact page" data-tip="The Contact page, filled in from a case. Click: open it">
             <Marked tag="phone" className="" />
           </Link>
         </PhoneFold>
       </div>
-      <figcaption className="mt-2 text-xs text-muted-foreground">
-        The Contact page, filled in from a case.{" "}
-        <Link href="/contact" className="text-primary hover:underline">
-          Open it →
-        </Link>
-      </figcaption>
     </figure>
   )
 }
@@ -125,7 +119,7 @@ export function ResultVisual() {
   const c = caseById("orchestrator")
   if (!c) return null
   return (
-    <Link href={`/work/${c.id}`} className={`group relative block ${frame}`} aria-label={`${c.title}: what was asked and what got made`}>
+    <Link href={`/work/${c.id}`} className={`group relative block ${frame}`} aria-label={`${c.title}: what was asked and what got made`} data-tip={`${c.title}\n${c.outcome ?? ""}\nClick: the whole case`}>
       <img src={`/work/${c.id}.jpg`} alt="" width={1280} height={800} loading="lazy" className="h-full w-full object-cover object-top opacity-80 transition-opacity group-hover:opacity-100" />
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/95 to-transparent px-3 pb-2.5 pt-8 text-xs leading-snug">
         <span className="block text-muted-foreground">

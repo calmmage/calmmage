@@ -6,12 +6,18 @@ import {ArrowRight, BotMessageSquare, MessageSquareText, PackageCheck} from "luc
 import {cn} from "@/lib/utils"
 import {Cue} from "@/components/cue"
 import {HeroDemo} from "./hero-demo"
+import {cases} from "@/lib/offer/cases"
+import {formTip} from "@/lib/offer/tips"
+import {tracks} from "@/lib/offer/tracks"
+
+/** All prices on hover of «From $100», so the jump down is a choice, not a guess. */
+const priceTip = tracks.map((t) => `${t.label}: ${t.hint}`).join("\n")
 
 /** His «You say what you want → my agents build it → you get repo + url + demo video», as three steps read left to right. */
 const flow = [
-  {Icon: MessageSquareText, text: "You say what you want"},
-  {Icon: BotMessageSquare, text: "my agents build it"},
-  {Icon: PackageCheck, text: "you get ", strong: "repo + url + demo video"},
+  {Icon: MessageSquareText, text: "You say what you want", tip: "On a call, or three lines on the Contact page"},
+  {Icon: BotMessageSquare, text: "my agents build it", tip: "Several agents at once; I check that they made something good"},
+  {Icon: PackageCheck, text: "you get ", strong: "repo + url + demo video", tip: "The code, a live link, and a video of what you asked versus what got made. Before the next call"},
 ]
 
 /** a) Hero: the realtime demoscene piece behind who he is and the two next steps.
@@ -56,8 +62,8 @@ export function Hero() {
             />
           </p>
           <ol className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-[15px] text-[oklch(0.83_0.02_235)] md:w-max md:text-base">
-            {flow.map(({Icon, text, strong}, i) => (
-              <li key={text} className="inline-flex items-center gap-1.5">
+            {flow.map(({Icon, text, strong, tip}, i) => (
+              <li key={text} className="inline-flex items-center gap-1.5" data-tip={tip}>
                 <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <span>
                   {text}
@@ -70,22 +76,24 @@ export function Hero() {
           <div className="mt-6 flex gap-2.5">
             <Link
               href="/contact"
+              data-tip={formTip}
               className="inline-flex h-11 flex-1 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary/85 active:scale-[0.98] sm:flex-none md:h-10"
             >
               Tell me your task
             </Link>
             <Link
               href="/work"
+              data-tip={`${cases.length} real builds, newest first: what was asked, what got built, what people said`}
               className="inline-flex h-11 flex-1 items-center justify-center rounded-md border border-foreground/25 bg-background/30 px-5 text-sm font-medium text-foreground backdrop-blur transition-colors duration-100 hover:border-foreground/55 active:scale-[0.98] sm:flex-none md:h-10"
             >
               See the cases
             </Link>
           </div>
           <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] text-foreground/60">
-            <a href="#offer" className="text-[oklch(0.83_0.02_235)] hover:text-primary">
+            <a href="#offer" data-tip={priceTip} className="text-[oklch(0.83_0.02_235)] hover:text-primary">
               <span className="font-semibold text-foreground">From $100</span> · all prices ↓
             </a>
-            <span>Zurich · LLM engineer at Superlinear · before: Google, Magic Leap</span>
+            <span data-tip="Before: Magic Leap ← Google ← Luxoft ← Yandex ← WorldQuant ← Moscow State University">Zurich · LLM engineer at Superlinear · before: Google, Magic Leap</span>
           </p>
         </div>
       </div>

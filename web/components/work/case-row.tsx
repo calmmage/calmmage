@@ -15,18 +15,19 @@ export function hostOf(url: string): string {
 }
 
 /** The full title and who it was for: what the one-line row leaves to the tooltip. */
-export const caseTip = (c: Case) => `${c.title}\nFor: ${c.for}${c.outcome ? `\n${c.outcome}` : ""}`
+export const caseTip = (c: Case) =>
+  `${c.title}\nFor: ${c.for}${c.outcome ? `\n${c.outcome}` : ""}${c.gloss && c.quote ? `\n«${c.quote}»` : ""}`
 
 /** One case on the landing (design-code: one line per item, extras on hover).
  * Line 1: the name and the rest of the title, cut to one line. Line 2: state · how long · outcome · live link.
  * Someone's words beside it. The whole row opens the case. */
 export function CaseRow({c, thumb}: {c: Case; thumb?: boolean}) {
   return (
-    <article className="group relative -mx-3 grid gap-3 rounded-lg px-3 py-4 transition-colors duration-100 hover:bg-foreground/[0.04] md:grid-cols-[1fr_17rem] md:gap-10">
+    <article className="hover-row group relative -mx-3 grid gap-3 rounded-lg px-3 py-4 transition-colors duration-100 hover:bg-foreground/[0.04] md:grid-cols-[1fr_17rem] md:gap-10">
       <div className="flex min-w-0 gap-4">
         {thumb ? <Thumb c={c} /> : null}
         <div className="min-w-0">
-          <h3 className="truncate text-base font-medium text-foreground" title={caseTip(c)}>
+          <h3 className="truncate text-base font-medium text-foreground" data-tip={caseTip(c)}>
             <Link href={`/work/${c.id}`} className="after:absolute after:inset-0">
               <span className="group-hover:text-primary">{shortTitle(c)}</span>
               {restTitle(c) ? <span className="font-normal text-muted-foreground">: {restTitle(c)}</span> : null}
@@ -36,7 +37,7 @@ export function CaseRow({c, thumb}: {c: Case; thumb?: boolean}) {
             <CaseState c={c} />
             {c.outcome ? <span><Cue text={c.outcome} bold={outcomeBold} nums /></span> : null}
             {c.live ? (
-              <a href={c.live} target="_blank" rel="noopener noreferrer" className="relative z-10 whitespace-nowrap text-muted-foreground hover:text-primary">
+              <a href={c.live} target="_blank" rel="noopener noreferrer" data-tip="The live thing, in a new tab" className="dim-until-hover relative z-10 whitespace-nowrap text-muted-foreground hover:text-primary">
                 {hostOf(c.live)} ↗
               </a>
             ) : null}
@@ -44,7 +45,7 @@ export function CaseRow({c, thumb}: {c: Case; thumb?: boolean}) {
         </div>
       </div>
       {c.quote ? (
-        <blockquote className="border-l-2 border-primary/40 pl-3 text-sm leading-snug" title={c.gloss ? c.quote : undefined}>
+        <blockquote className="border-l-2 border-primary/40 pl-3 text-sm leading-snug">
           <p className="line-clamp-3 text-foreground/85">&quot;{c.gloss ?? c.quote}&quot;</p>
           <footer className="mt-1 text-xs text-muted-foreground">{c.by}</footer>
         </blockquote>

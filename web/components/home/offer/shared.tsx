@@ -3,6 +3,7 @@ import {Quote} from "lucide-react"
 import {Cue} from "@/components/cue"
 import {ruleBold} from "@/lib/offer/cues"
 import {services} from "@/lib/offer/services"
+import {actionTip, ruleTip} from "@/lib/offer/tips"
 import {ladderRule} from "@/lib/offer/ladder"
 import type {Action} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
@@ -12,7 +13,7 @@ export function OfferHeading() {
   return (
     <>
       <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">Services</h2>
-      <blockquote className="mt-3 flex max-w-2xl gap-3 border-l-2 border-primary/60 pl-4 text-base leading-relaxed text-foreground/75" title={ladderRule.ru}>
+      <blockquote className="mt-3 flex max-w-2xl gap-3 border-l-2 border-primary/60 pl-4 text-base leading-relaxed text-foreground/75" data-tip={ruleTip}>
         <Quote className="mt-1 h-4 w-4 shrink-0 rotate-180 fill-primary/30 text-primary" aria-hidden />
         <p>
           <Cue text={ladderRule.en} bold={ruleBold} />
@@ -43,6 +44,7 @@ export function ActionButton({action, strong, className}: {action: Action; stron
         href={action.href}
         target="_blank"
         rel="noopener noreferrer"
+        data-tip={actionTip(action)}
         className={cn(base, "border border-border text-foreground hover:border-primary hover:text-primary", className)}
       >
         {action.label} ↗
@@ -52,6 +54,7 @@ export function ActionButton({action, strong, className}: {action: Action; stron
   return (
     <Link
       href={action.href}
+      data-tip={actionTip(action)}
       className={cn(
         base,
         strong
@@ -69,6 +72,7 @@ export function ServicesLink() {
   return (
     <Link
       href="/services"
+      data-tip={services.map((s) => `${s.title}: ${s.price}`).join("\n")}
       className="mt-6 inline-flex h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:h-9"
     >
       All {services.length} services →

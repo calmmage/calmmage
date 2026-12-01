@@ -11,6 +11,7 @@ export function Navigation({locale}: {locale?: Locale}) {
   const pathname = usePathname()
   const resolvedLocale = locale ?? localeFromPath(pathname)
   const labels = copy[resolvedLocale].nav
+  const tips = copy[resolvedLocale].navTip
   const [open, setOpen] = useState(false)
 
   const isActive = (href: string) => {
@@ -32,7 +33,7 @@ export function Navigation({locale}: {locale?: Locale}) {
     >
       <div className="max-w-6xl mx-auto px-5 md:px-6">
         <div className="flex h-12 items-center justify-between">
-          <Link href="/" className="text-lg font-mono font-bold text-foreground hover:text-primary transition-colors">
+          <Link href="/" data-tip={tips.home} className="text-lg font-mono font-bold text-foreground hover:text-primary transition-colors">
             {"<dev />"}
           </Link>
 
@@ -41,6 +42,7 @@ export function Navigation({locale}: {locale?: Locale}) {
               <Link
                 key={item.key}
                 href={localizedHref(item.href, resolvedLocale)}
+                data-tip={tips[item.key]}
                 className={cn(
                   "text-sm font-medium transition-colors duration-100",
                   // design-code «Key action in sight»: Contact is the one action every page exists for
@@ -55,9 +57,10 @@ export function Navigation({locale}: {locale?: Locale}) {
           </div>
 
           <div className="flex items-center gap-3">
-            <LanguageToggle locale={resolvedLocale} />
+            <LanguageToggle locale={resolvedLocale} tip={tips.lang} />
             <Link
               href={localizedHref("/contact", resolvedLocale)}
+              data-tip={tips.contact}
               className="md:hidden rounded-md border border-primary/50 px-2.5 py-1 text-sm font-medium text-primary"
             >
               {labels.contact}
@@ -66,6 +69,7 @@ export function Navigation({locale}: {locale?: Locale}) {
               type="button"
               className="md:hidden p-2 text-muted-foreground hover:text-primary transition-colors"
               aria-label={open ? "Close menu" : "Menu"}
+              data-tip={open ? "Close menu" : "All pages: Services, Cases, About, Art, Blog, Lab"}
               aria-expanded={open}
               onClick={() => setOpen(!open)}
             >

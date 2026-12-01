@@ -7,15 +7,19 @@ import {aboutHref, type Locale} from "@/lib/i18n"
 export function LanguageToggle({
   locale,
   className,
+  tip,
 }: {
   locale: Locale
   className?: string
+  /** what the other language opens (only About is in both) */
+  tip?: string
 }) {
   return (
     <div className={cn("flex items-center gap-1 font-mono text-xs tracking-wide", className)}>
       <Link
         href={aboutHref("en")}
         hrefLang="en"
+        data-tip="About, in English"
         className={cn(
           "rounded px-1.5 py-0.5 transition-colors",
           locale === "en"
@@ -29,6 +33,7 @@ export function LanguageToggle({
       <Link
         href={aboutHref("ru")}
         hrefLang="ru"
+        data-tip={tip ?? "Обо мне, по-русски"}
         className={cn(
           "rounded px-1.5 py-0.5 transition-colors",
           locale === "ru"

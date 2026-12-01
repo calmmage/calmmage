@@ -1,6 +1,5 @@
 import type {Metadata} from "next"
 import {Coffee, Mail, MessagesSquare} from "lucide-react"
-import {Cue} from "@/components/cue"
 import {TelegramLogo} from "@/components/brand-icons"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
@@ -8,6 +7,7 @@ import {TaskForm} from "@/components/contact/task-form"
 import {booking} from "@/lib/offer/ladder"
 import {caseAsk, hello, stepOf, telegramDraft} from "@/lib/offer/actions"
 import {caseById} from "@/lib/offer/cases"
+import {policyTip} from "@/lib/offer/tips"
 import {demoBySlug} from "@/components/demoscene/catalog"
 
 export const metadata: Metadata = {
@@ -36,10 +36,8 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
       <Navigation />
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-24 md:px-6 md:pt-28 lg:grid-cols-[1fr_18rem] lg:gap-14">
         <section>
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Contact</h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
-            <Cue text="Professional work is paid by default. I also choose projects and people I want to give my time to." bold={["paid by default"]} />
-          </p>
+          {/* tooltips-hover: the line under the title is extra info → the title's tooltip */}
+          <h1 className="w-max text-3xl font-semibold tracking-tight text-foreground md:text-4xl" data-tip={policyTip}>Contact</h1>
           <div className="mt-6">
             <TaskForm key={`${from.step}-${from.task}`} initialStep={from.step} initialTask={from.task} />
           </div>
@@ -54,6 +52,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-tip={`${c.note}\nGoogle Calendar: pick a slot`}
                   className="block rounded-md border border-border px-3 py-2.5 transition-colors duration-100 hover:border-primary"
                 >
                   <span className="flex items-center gap-2 font-medium text-foreground">
@@ -61,7 +60,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
                     {c.title} ↗
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">
-                    <strong className={c.price === "free" ? "font-semibold text-emerald-300" : "font-semibold text-foreground"}>{c.price}</strong> · {c.note}
+                    <strong className={c.price === "free" ? "font-semibold text-emerald-300" : "font-semibold text-foreground"}>{c.price}</strong>
                   </span>
                 </a>
               </li>
@@ -69,19 +68,19 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
           </ul>
           <ul className="space-y-1.5 text-sm">
             <li>
-              <a href={`mailto:${booking.email}`} title="Email" className="inline-flex items-center gap-2 text-primary hover:underline">
+              <a href={`mailto:${booking.email}`} data-tip="Your mail app opens a new message to me" className="inline-flex items-center gap-2 text-primary hover:underline">
                 <Mail className="h-4 w-4" aria-label="Email" />
                 {booking.email}
               </a>
             </li>
             <li>
-              <a href={telegramDraft(`${hello} `)} target="_blank" rel="noopener noreferrer" title="Write in Telegram" className="inline-flex items-center gap-2 text-primary hover:underline">
+              <a href={telegramDraft(`${hello} `)} target="_blank" rel="noopener noreferrer" data-tip={`Telegram opens a chat with me, «${hello}» already typed`} className="inline-flex items-center gap-2 text-primary hover:underline">
                 <TelegramLogo />
                 @petr_lavrov ↗
               </a>
             </li>
             <li>
-              <a href={booking.telegram} target="_blank" rel="noopener noreferrer" title="Telegram channel" className="inline-flex items-center gap-2 text-primary hover:underline">
+              <a href={booking.telegram} target="_blank" rel="noopener noreferrer" data-tip="Telegram channel, in Russian: AI tools I use, what I build with them" className="inline-flex items-center gap-2 text-primary hover:underline">
                 <TelegramLogo className="opacity-60" />
                 What I build and use, in Russian ↗
               </a>

@@ -5,6 +5,8 @@ import {useEffect, useState} from "react"
 import {DemosceneCanvas} from "@/components/demoscene/demoscene-canvas"
 import {DEMOS, HERO_DEFAULT, demoBySlug, nextDemo} from "@/components/demoscene/catalog"
 
+const labTip = `The demoscene lab: all ${DEMOS.length} backgrounds side by side, each a different technique, your graphics card draws every frame`
+
 /** The hero background: the shipped direction, or another one picked with ?demo=<slug>. */
 export function HeroDemo({text, onText}: {text: boolean; onText: () => void}) {
   const [slug, setSlug] = useState<string | null>(null)
@@ -26,22 +28,23 @@ export function HeroDemo({text, onText}: {text: boolean; onText: () => void}) {
       )}
       {/* phone: one tap to the lab (the full label needs the width) */}
       <div className="absolute inset-x-5 bottom-3 z-10 flex items-center justify-between gap-3 font-mono text-xs text-foreground/60 md:hidden">
-        <Link href="/lab" className="inline-flex min-h-9 items-center transition-colors hover:text-foreground">
+        <Link href="/lab" data-tip={labTip} className="inline-flex min-h-9 items-center transition-colors hover:text-foreground">
           realtime · {info.title.toLowerCase()} · all {DEMOS.length} →
         </Link>
         <TextToggle text={text} onText={onText} />
       </div>
-      <div className="absolute bottom-4 right-6 z-10 hidden items-center gap-3 font-mono text-[13px] text-foreground/65 md:flex">
-        <Link href={`/lab/${info.slug}`} className="transition-colors hover:text-foreground" title={info.stack}>
+      {/* tooltips-hover «demo controls dim until hover»: the demo first, its controls come up under the pointer (fat zone) */}
+      <div className="dim-until-hover absolute bottom-1 right-3 z-10 hidden items-center gap-3 rounded-md px-3 py-2 font-mono text-[13px] text-foreground/75 md:flex">
+        <Link href={`/lab/${info.slug}`} className="transition-colors hover:text-foreground" data-tip={`${info.title}: ${info.stack}\nOpens it full screen, with how it is made`}>
           realtime · {info.title.toLowerCase()}
         </Link>
         <span aria-hidden="true">·</span>
         {/* full load on purpose: the hero picks its direction once, on mount */}
-        <a href={`/?demo=${next.slug}`} className="transition-colors hover:text-foreground" title={next.line}>
+        <a href={`/?demo=${next.slug}`} className="transition-colors hover:text-foreground" data-tip={`${next.title}: ${next.line}\nLoads it behind the page`}>
           next: {next.title.toLowerCase()} →
         </a>
         <span aria-hidden="true">·</span>
-        <Link href="/lab" className="transition-colors hover:text-foreground">
+        <Link href="/lab" className="transition-colors hover:text-foreground" data-tip={labTip}>
           all {DEMOS.length} backgrounds
         </Link>
         <span aria-hidden="true">·</span>
@@ -58,7 +61,7 @@ function TextToggle({text, onText}: {text: boolean; onText: () => void}) {
       type="button"
       onClick={onText}
       aria-pressed={text}
-      title={text ? "Hide the text and watch the demo (T)" : "Show the text again (T)"}
+      data-tip={text ? "Hide the text and watch the demo (T)" : "Show the text again (T)"}
       className="group inline-flex min-h-9 items-center gap-2 font-mono transition-colors hover:text-foreground"
     >
       text

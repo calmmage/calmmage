@@ -102,3 +102,46 @@
 .demoscene-poster canvas {
     background: inherit;
 }
+
+/* tooltips-hover: the one tooltip (components/tip-layer.tsx). Light on the dark page, sharp, on top of everything. */
+.tipbox {
+    position: fixed;
+    z-index: 1000;
+    max-width: min(340px, calc(100vw - 16px));
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: oklch(0.94 0.01 240);
+    color: oklch(0.16 0.02 240);
+    font: 500 12.5px/1.4 var(--font-geist-sans), system-ui, sans-serif;
+    white-space: pre-line;
+    pointer-events: none;
+    box-shadow: 0 6px 24px oklch(0 0 0 / 0.45);
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 110ms ease-out, transform 110ms ease-out;
+}
+.tipbox.on {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .tipbox { transition: none; transform: none; }
+}
+
+/* «EVERYTHING ELSE DIMMED OUT - ONLY SHOWN PROMINENTLY WHEN I HOVER» — only where there is a hover (phones keep them plain) */
+@media (hover: hover) {
+    .dim-until-hover {
+        opacity: 0.4;
+        transition: opacity 160ms ease-out;
+    }
+    .dim-until-hover:hover,
+    .dim-until-hover:focus-within,
+    .hover-row:hover .dim-until-hover,
+    .hover-row:focus-within .dim-until-hover {
+        opacity: 1;
+    }
+}
+/* a non-clickable thing with an answer on hover says so with the cursor, nothing on the page */
+:where(h1, h2, h3, h4, p, span, dt, dd, blockquote, li, figure, img, ol, div)[data-tip] {
+    cursor: help;
+}
