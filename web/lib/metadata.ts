@@ -8,7 +8,7 @@ export function aboutMetadata(locale: Locale): Metadata {
 
   return {
     title: {
-      absolute: t.ogTitle,
+      absolute: `${t.nav.about} · ${t.ogTitle}`,
     },
     description: t.ogDescription,
     alternates: {
