@@ -1,3 +1,4 @@
+import {Timer} from "lucide-react"
 import type {Case, CaseTone} from "@/lib/offer/cases"
 import {cn} from "@/lib/utils"
 
@@ -17,7 +18,12 @@ export function CaseState({c, className}: {c: Case; className?: string}) {
         <span className="h-1.5 w-1.5 rounded-full bg-[var(--dot)]" aria-hidden />
         {c.state.label}
       </span>
-      {c.took ? <span className="font-mono text-muted-foreground">⏱ {c.took}</span> : null}
+      {c.took ? (
+        <span className="inline-flex items-center gap-1 font-mono text-muted-foreground">
+          <Timer className="h-3 w-3" aria-label="took" />
+          {c.took}
+        </span>
+      ) : null}
     </span>
   )
 }
