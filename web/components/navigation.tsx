@@ -27,7 +27,7 @@ export function Navigation({locale}: {locale?: Locale}) {
     <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-border",
-        open ? "bg-background" : "bg-background/80",
+        open ? "bottom-0 bg-background md:bottom-auto" : "bg-background/80",
       )}
     >
       <div className="max-w-6xl mx-auto px-6 py-4">
@@ -56,12 +56,12 @@ export function Navigation({locale}: {locale?: Locale}) {
             <button
               type="button"
               className="md:hidden p-2 text-muted-foreground hover:text-primary transition-colors"
-              aria-label="Menu"
+              aria-label={open ? "Close menu" : "Menu"}
               aria-expanded={open}
               onClick={() => setOpen(!open)}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16"/>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={open ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"}/>
               </svg>
             </button>
           </div>

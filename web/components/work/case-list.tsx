@@ -29,7 +29,7 @@ export function CaseList() {
 
   return (
     <>
-      <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter by service">
+      <div className="-mx-6 mt-10 flex gap-2 overflow-x-auto px-6 pb-1 md:mx-0 md:flex-wrap md:px-0" role="tablist" aria-label="Filter by service">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -37,7 +37,7 @@ export function CaseList() {
             aria-selected={filter === t.id}
             onClick={() => pick(t.id)}
             className={cn(
-              "min-h-11 rounded-full border px-4 text-sm transition-colors",
+              "min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm transition-colors",
               filter === t.id ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground hover:text-foreground",
             )}
           >

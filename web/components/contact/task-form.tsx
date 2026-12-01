@@ -25,12 +25,26 @@ export function TaskForm({initialStep}: {initialStep?: string}) {
   const [when, setWhen] = useState("")
   const [links, setLinks] = useState("")
 
-  const href = useMemo(() => {
+  const [copied, setCopied] = useState<"" | "ok" | "manual">("")
+
+  const {href, plain} = useMemo(() => {
     const label = choices.find((c) => c.id === step)?.label ?? ""
     const subject = `Task for you · ${label}`
     const body = [`What I want:\n${task || "…"}`, `By when:\n${when || "…"}`, `What I have now (links, files):\n${links || "…"}`].join("\n\n")
-    return `mailto:${booking.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    return {
+      href: `mailto:${booking.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      plain: `To: ${booking.email}\nSubject: ${subject}\n\n${body}`,
+    }
   }, [step, task, when, links])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(plain)
+      setCopied("ok")
+    } catch {
+      setCopied("manual")
+    }
+  }
 
   return (
     <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
@@ -73,10 +87,21 @@ export function TaskForm({initialStep}: {initialStep?: string}) {
         <a href={href} className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-7 font-medium text-primary-foreground transition-colors hover:bg-primary/90">
           Open the email
         </a>
-        <p className="text-sm text-muted-foreground">
-          Your mail app opens with this filled in, to {booking.email}. Nothing is sent until you press send.
-        </p>
+        <button
+          type="button"
+          onClick={copy}
+          className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-medium text-foreground transition-colors hover:border-primary"
+        >
+          {copied === "ok" ? "Copied ✓" : "Copy the text"}
+        </button>
       </div>
+      <p className="text-sm text-muted-foreground">
+        Your mail app opens with this filled in, to {booking.email}. Nothing is sent until you press send. No mail app on this
+        device? Copy the text and send it from anywhere.
+      </p>
+      {copied === "manual" && (
+        <textarea readOnly rows={8} value={plain} className={cn(field, "font-mono text-sm")} onFocus={(e) => e.currentTarget.select()} />
+      )}
     </form>
   )
 }

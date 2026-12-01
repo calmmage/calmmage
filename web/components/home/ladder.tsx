@@ -4,7 +4,7 @@ import {ladder, ladderRule} from "@/lib/offer/ladder"
 /** b) The product offering as one ladder: free → $10,000, each step with its own next action. */
 export function Ladder() {
   return (
-    <section id="offer" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 md:py-28">
+    <section id="offer" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-20 md:py-28">
       <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Work with me</h2>
       <blockquote className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground" title={ladderRule.ru}>
         «{ladderRule.en}»
@@ -42,13 +42,12 @@ export function Ladder() {
         ))}
       </ol>
 
-      <p className="mt-6 text-sm text-muted-foreground">
-        What each service includes, and the cases behind it:{" "}
-        <Link href="/services" className="text-primary hover:underline">
-          services
-        </Link>
-        .
-      </p>
+      <Link
+        href="/services"
+        className="mt-8 inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+      >
+        What each service includes, with its cases →
+      </Link>
     </section>
   )
 }
