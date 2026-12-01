@@ -17,6 +17,8 @@ const getTip: Record<string, string> = {
 /** Under a track: what you get (his words, left to right), then the real cases that show it. Each opens the whole case. */
 export function ProofStrip({track}: {track: Track}) {
   const shown = track.proof.map(caseById).filter((c) => c !== undefined)
+  // A state every case here shares says nothing: show it only when they differ.
+  const statesDiffer = new Set(shown.map((c) => c.state.label)).size > 1
   return (
     <div className="mt-4 grid gap-3 md:grid-cols-[auto_1fr] md:items-start md:gap-8">
       {track.get ? (
@@ -51,7 +53,7 @@ export function ProofStrip({track}: {track: Track}) {
               <span className="text-sm font-medium text-foreground transition-colors duration-150 ease-out group-hover:text-primary">
                 {shortTitle(c)} <span aria-hidden className="text-primary opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">→</span>
               </span>
-              <CaseState c={c} />
+              <CaseState c={c} state={statesDiffer} />
             </Link>
           </li>
         ))}

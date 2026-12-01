@@ -161,10 +161,13 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
           )}
         </p>
       )}
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        <span className="text-pen">Next:</span> a call → my agents build → before the next call you get <strong className="font-semibold text-foreground">repo + url + demo video</strong>.{" "}
-        <Link href="/services#how" data-tip="The three steps with pictures: who does what, and what you do meanwhile" className="text-primary hover:underline">
-          How it goes →
+      {/* What happens next lives under hover (dont-shit-in-my-eyes 2.1, after-build web-ea82df r3): one short link at rest. */}
+      <p className="text-sm">
+        <Link
+          href="/services#how"
+          data-tip="Next: a call → my agents build → before the next call you get repo + url + demo video. Click for the three steps with pictures."
+          className="text-primary hover:underline">
+          What happens next →
         </Link>
       </p>
       {copied === "manual" && (
