@@ -6,10 +6,14 @@ import {CaseRow} from "@/components/work/case-row"
 import {caseById, cases, featuredCaseIds} from "@/lib/offer/cases"
 import {quotes} from "@/lib/offer/quotes"
 import {services} from "@/lib/offer/services"
+import type {Look} from "./look"
+
+/** next: none of the build track's proof cards again (they sit right above), three different kinds of work. */
+const featuredNext = ["146-platform", "trading-research", "kids-games"]
 
 /** d) Proof on the landing: three cases and what people said; the rest one click away. */
-export function Proof() {
-  const featured = featuredCaseIds.map(caseById).filter((c) => c !== undefined)
+export function Proof({look = "before"}: {look?: Look}) {
+  const featured = (look === "next" ? featuredNext : featuredCaseIds).map(caseById).filter((c) => c !== undefined)
   return (
     <section id="proof">
       <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-14">

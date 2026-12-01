@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import {useEffect, useState} from "react"
 import {ArrowRight, BotMessageSquare, MessageSquareText, PackageCheck} from "lucide-react"
@@ -9,6 +10,7 @@ import {HeroDemo} from "./hero-demo"
 import {cases} from "@/lib/offer/cases"
 import {formTip} from "@/lib/offer/tips"
 import {tracks} from "@/lib/offer/tracks"
+import {useLook} from "./look"
 
 /** All prices on hover of «From $100», so the jump down is a choice, not a guess. */
 const priceTip = tracks.map((t) => `${t.label}: ${t.hint}`).join("\n")
@@ -26,6 +28,7 @@ const flow = [
  * design-code (1 Dec 2026): compact text, and one stable toggle (button or T) folds the text away so the demo shows whole. */
 export function Hero() {
   const [text, setText] = useState(true)
+  const look = useLook()
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -53,7 +56,15 @@ export function Hero() {
 
       <div className={cn("relative z-10 mx-auto w-full max-w-6xl px-5 [text-shadow:0_1px_16px_oklch(0.08_0.02_240/0.95)] md:px-6", fade)} aria-hidden={!text}>
         <div className="max-w-lg">
-          <h1 className="text-4xl font-bold tracking-tight text-[oklch(0.87_0.025_235)] md:text-6xl">Petr Lavrov</h1>
+          {look === "next" ? (
+            // his «I want calligraphy … handcrafted … 3D letters, architectural … make my name also part of the demo scene,
+            // but also make sure it's readable» (1 Dec 2026): wordmark 09 «Letters as architecture», chalk piers over the pillars
+            <h1 className="wordmark-float -ml-1 w-[min(84vw,21rem)] md:w-[30rem]">
+              <Image src="/wordmark.webp" alt="Petr Lavrov" width={1200} height={296} priority sizes="(min-width: 768px) 480px, 84vw" className="h-auto w-full [filter:drop-shadow(0_8px_22px_oklch(0.08_0.02_240/0.9))_brightness(0.92)]" />
+            </h1>
+          ) : (
+            <h1 className="text-4xl font-bold tracking-tight text-[oklch(0.87_0.025_235)] md:text-6xl">Petr Lavrov</h1>
+          )}
           <p className="mt-3 text-xl font-medium leading-snug text-[oklch(0.83_0.02_235)] md:mt-4 md:text-2xl">We make it just work. For you.</p>
           <p className="mt-3 text-[15px] leading-relaxed text-[oklch(0.78_0.02_235)] md:text-base">
             <Cue

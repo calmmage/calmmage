@@ -151,3 +151,13 @@
     from { opacity: 0; transform: translateY(-4px) scale(0.98); }
     to { opacity: 1; transform: none; }
 }
+
+/* redesign-enhance: the name floats a little over the scene, like the pillars breathing under it */
+@keyframes wordmark-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.wordmark-float { animation: wordmark-float 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-float { animation: none; }
+}
