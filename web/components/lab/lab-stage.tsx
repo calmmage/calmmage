@@ -27,8 +27,18 @@ export function LabStage({slug, bare = false}: {slug: string; bare?: boolean}) {
             </Link>
           </header>
           <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-5 pt-16 pb-[max(1.25rem,env(safe-area-inset-bottom))] [text-shadow:0_1px_10px_rgb(0_0_0/0.9)] md:p-8 md:pt-20">
-            <p className="text-sm text-white/80">{d.hint}</p>
-            <p className="mt-1 font-mono text-xs text-white/60">{d.stack}</p>
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+              <div>
+                <p className="text-sm text-white/80">{d.hint}</p>
+                <p className="mt-1 font-mono text-xs text-white/60">{d.stack}</p>
+              </div>
+              <Link
+                href={`/contact?demo=${slug}`}
+                className="pointer-events-auto inline-flex h-11 shrink-0 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                Want one behind your site? Ask →
+              </Link>
+            </div>
           </footer>
         </>
       )}

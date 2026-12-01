@@ -2,6 +2,7 @@ import Link from "next/link"
 import {CaseRow} from "@/components/work/case-row"
 import {caseById, cases, featuredCaseIds} from "@/lib/offer/cases"
 import {quotes} from "@/lib/offer/quotes"
+import {services} from "@/lib/offer/services"
 
 /** d) Proof on the landing: three cases and what people said; the rest one click away. */
 export function Proof() {
@@ -29,10 +30,22 @@ export function Proof() {
                 &quot;{q.gloss ?? q.text}&quot;
               </blockquote>
               <p className="mt-2 text-sm text-muted-foreground">{q.by}</p>
+              <ServiceLink id={q.service} />
             </li>
           ))}
         </ul>
       </div>
     </section>
+  )
+}
+
+/** Under a review: the service it speaks to, with its price, one click to it. */
+function ServiceLink({id}: {id?: string}) {
+  const s = services.find((x) => x.id === id)
+  if (!s) return null
+  return (
+    <Link href={`/services#${s.id}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
+      {s.title} · {s.price} →
+    </Link>
   )
 }

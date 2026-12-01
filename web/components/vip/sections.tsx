@@ -128,7 +128,7 @@ export function Promo({shareUrl}: {shareUrl: string}) {
       <div className="flex flex-col gap-3 md:items-end md:justify-end">
         <a href={shareUrl} className={primary}>Поделиться трофеем</a>
         <a href={`https://t.me/${BOT}`} className={secondary}>Пусть друг попробует →</a>
-        <a href={telegram} className="text-sm text-muted-foreground hover:text-primary">Написать Пете в Telegram</a>
+        <a href={`${telegram}?text=${encodeURIComponent(`Привет, Петя! Я со страницы VIP, промокод ${PROMO}. `)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-primary">Написать Пете в Telegram ↗</a>
       </div>
     </section>
   )

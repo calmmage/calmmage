@@ -35,7 +35,7 @@ export function LabCard({demo, isHero}: {demo: DemoInfo; isHero: boolean}) {
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
           href={`/lab/${demo.slug}`}
-          className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          className="inline-flex h-11 items-center justify-center rounded-lg bg-primary/15 px-5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           Open it live
         </Link>

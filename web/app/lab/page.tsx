@@ -3,6 +3,7 @@ import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {DEMOS, HERO_DEFAULT} from "@/components/demoscene/catalog"
 import {LabCard} from "@/components/lab/lab-card"
+import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "Demoscene lab",
@@ -20,6 +21,9 @@ export default function LabPage() {
           {DEMOS.length} realtime pieces for the background of this site, each a different technique. Nothing here is a
           video once you open it: your graphics card draws every frame.
         </p>
+        <Link href="/contact?step=site" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
+          Want one behind your site? Ask for a site →
+        </Link>
         <div className="mt-12 grid gap-10 md:grid-cols-2">
           {DEMOS.map((d) => (
             <LabCard key={d.slug} demo={d} isHero={d.slug === HERO_DEFAULT} />

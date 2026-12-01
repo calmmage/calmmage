@@ -48,4 +48,5 @@ export const contrast = {
 }
 
 export const rule = ladderRule.ru
-export const telegram = booking.telegram
+/** «Написать Пете в Telegram» opens his DM, not the channel (node 08). */
+export const telegram = booking.dm

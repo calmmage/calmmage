@@ -40,6 +40,9 @@ export default function ServicesPage() {
               </li>
             ))}
           </ol>
+          <Link href="/contact" className="mt-8 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
+            It starts with your task: tell me →
+          </Link>
         </section>
 
         {groups.map((g) => (
@@ -62,6 +65,11 @@ export default function ServicesPage() {
                   &quot;{o.gloss}&quot;
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{o.a}</dd>
+                <dd>
+                  <Link href={o.action.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">
+                    {o.action.label} →
+                  </Link>
+                </dd>
               </div>
             ))}
           </dl>

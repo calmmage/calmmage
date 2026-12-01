@@ -12,6 +12,8 @@ export type Case = {
   gloss?: string // English line for a Russian quote
   by?: string
   live?: string
+  /** Open-source repo: the case page offers its setup prompt for your own agent. */
+  repo?: string
   services: ServiceId[]
   /** The outcome at a glance: a state a visitor reads in 1–2 words, colour by tone. */
   state: {label: string; tone: CaseTone}

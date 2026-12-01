@@ -1,17 +1,23 @@
 "use client"
 
 import {useMemo, useState} from "react"
-import {booking} from "@/lib/offer/ladder"
+import {booking, extras, ladder} from "@/lib/offer/ladder"
+import {services} from "@/lib/offer/services"
+import {hello, telegramDraft} from "@/lib/offer/actions"
 import {cn} from "@/lib/utils"
 
+const said = (id: string) => ladder.find((x) => x.id === id)?.what ?? ""
+const site = extras.find((x) => x.id === "site")!
+
+/** Each choice and what happens after you send it, in his lines from the offer. */
 const choices = [
-  {id: "oneshot", label: "One shot · $100"},
-  {id: "multiagent", label: "Multi-agent · $1,000"},
-  {id: "personal", label: "Personal attention · $10,000"},
-  {id: "companion", label: "AI companion · $1,000 / month"},
-  {id: "site", label: "A website · from 500 CHF"},
-  {id: "workshop", label: "Lectures and workshops"},
-  {id: "unsure", label: "Not sure yet"},
+  {id: "oneshot", label: "One shot · $100", next: said("oneshot")},
+  {id: "multiagent", label: "Multi-agent · $1,000", next: said("multiagent")},
+  {id: "personal", label: "Personal attention · $10,000", next: said("personal")},
+  {id: "companion", label: "AI companion · $1,000 / month", next: extras.find((x) => x.id === "companion")!.what},
+  {id: "site", label: "A website · from 500 CHF", next: (site.tiers ?? []).map((t) => `${t.price}: ${t.label}`).join(" · ")},
+  {id: "workshop", label: "Lectures and workshops", next: services.find((x) => x.id === "workshop")!.line},
+  {id: "unsure", label: "Not sure yet", next: "The offer starts from what you need, and the price from how much of me it needs."},
 ] as const
 
 type ChoiceId = (typeof choices)[number]["id"]
@@ -19,23 +25,24 @@ type ChoiceId = (typeof choices)[number]["id"]
 const field =
   "w-full rounded-lg border border-border bg-card/60 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
 
-/** f) Write the task: pick a step, three questions, the email opens ready to send. */
-export function TaskForm({initialStep}: {initialStep?: string}) {
+/** f) Write the task: pick a step (and see what it leads to), three questions, the email or a Telegram DM opens ready to send. */
+export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string; initialTask?: string}) {
   const known = choices.find((c) => c.id === initialStep)
   const [step, setStep] = useState<ChoiceId>(known ? known.id : "unsure")
-  const [task, setTask] = useState("")
+  const [task, setTask] = useState(initialTask)
   const [when, setWhen] = useState("")
   const [links, setLinks] = useState("")
 
   const [copied, setCopied] = useState<"" | "ok" | "manual">("")
 
-  const {href, plain} = useMemo(() => {
+  const {href, plain, tg} = useMemo(() => {
     const label = choices.find((c) => c.id === step)?.label ?? ""
     const subject = `Task for you · ${label}`
     const body = [`What I want:\n${task || "…"}`, `By when:\n${when || "…"}`, `What I have now (links, files):\n${links || "…"}`].join("\n\n")
     return {
       href: `mailto:${booking.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
       plain: `To: ${booking.email}\nSubject: ${subject}\n\n${body}`,
+      tg: telegramDraft(`${hello}\n${subject}\n\n${body}`),
     }
   }, [step, task, when, links])
 
@@ -68,6 +75,9 @@ export function TaskForm({initialStep}: {initialStep?: string}) {
             </button>
           ))}
         </div>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground" aria-live="polite">
+          {choices.find((c) => c.id === step)?.next}
+        </p>
       </fieldset>
 
       <label className="block">
@@ -89,6 +99,14 @@ export function TaskForm({initialStep}: {initialStep?: string}) {
         <a href={href} className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-7 font-medium text-primary-foreground transition-colors hover:bg-primary/90">
           Open the email
         </a>
+        <a
+          href={tg}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+        >
+          Send in Telegram ↗
+        </a>
         <button
           type="button"
           onClick={copy}
@@ -99,7 +117,7 @@ export function TaskForm({initialStep}: {initialStep?: string}) {
         </button>
       </div>
       <p className="text-sm text-muted-foreground">
-        Opens your mail app, filled in. Nothing is sent until you press send.
+        Opens your mail app or Telegram, filled in. Nothing is sent until you press send.
       </p>
       {copied === "manual" && (
         <textarea readOnly rows={8} value={plain} className={cn(field, "font-mono text-sm")} onFocus={(e) => e.currentTarget.select()} />

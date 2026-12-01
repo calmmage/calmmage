@@ -7,6 +7,8 @@ import {formatMonth, hostOf} from "@/components/work/case-row"
 import {CaseState} from "@/components/work/case-state"
 import {caseById, cases, shortTitle} from "@/lib/offer/cases"
 import {services} from "@/lib/offer/services"
+import {caseAction, caseAsk, hello, telegramDraft} from "@/lib/offer/actions"
+import {TryPrompt} from "@/components/try-prompt"
 
 export function generateStaticParams() {
   return cases.map((c) => ({id: c.id}))
@@ -80,11 +82,7 @@ export default function CasePage({params}: {params: {id: string}}) {
 
         {isAsk ? null : quoteBlock}
 
-        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <Link href="/contact" className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90">
-            Start something like this
-          </Link>
-        </div>
+        <CaseNext c={c} />
 
         <p className="mt-10 text-sm text-muted-foreground">
           Service:{" "}
@@ -101,5 +99,37 @@ export default function CasePage({params}: {params: {id: string}}) {
       </article>
       <SiteFooter />
     </main>
+  )
+}
+
+const filled = "inline-flex h-12 items-center justify-center rounded-lg bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90"
+const outline = "inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-medium text-foreground hover:border-primary hover:text-primary"
+
+/** After the story: the one next step this case leads to (its service, the case carried along), the same in Telegram,
+ * and for open-source cases the free route: a setup prompt for your own agent. */
+function CaseNext({c}: {c: NonNullable<ReturnType<typeof caseById>>}) {
+  const next = caseAction(c)
+  return (
+    <div className="mt-12">
+      <div className="flex flex-col gap-3 sm:flex-row">
+        {next.external ? (
+          <a href={next.href} target="_blank" rel="noopener noreferrer" className={filled}>
+            {next.label} ↗
+          </a>
+        ) : (
+          <Link href={next.href} className={filled}>
+            {next.label}
+          </Link>
+        )}
+        <a href={telegramDraft(`${hello} ${caseAsk(c)}`)} target="_blank" rel="noopener noreferrer" className={outline}>
+          Write in Telegram ↗
+        </a>
+      </div>
+      {c.repo ? (
+        <div className="mt-6 text-sm text-muted-foreground">
+          <TryPrompt repo={c.repo} summary="Free: set it up yourself with your agent" />
+        </div>
+      ) : null}
+    </div>
   )
 }

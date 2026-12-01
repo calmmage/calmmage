@@ -3,6 +3,9 @@ import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {TaskForm} from "@/components/contact/task-form"
 import {booking} from "@/lib/offer/ladder"
+import {caseAsk, hello, stepOf, telegramDraft} from "@/lib/offer/actions"
+import {caseById} from "@/lib/offer/cases"
+import {demoBySlug} from "@/components/demoscene/catalog"
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,7 +17,17 @@ const calls = [
   {title: "Casual chat", price: "free", href: booking.casual, note: "General discussion and friendly chatter, limited slots."},
 ]
 
-export default function ContactPage({searchParams}: {searchParams: {step?: string}}) {
+/** Where the visitor came from (a case, a lab piece) becomes the first line of the task and picks the step. */
+function fromParams(p: {step?: string; case?: string; demo?: string}): {step?: string; task: string} {
+  const c = p.case ? caseById(p.case) : undefined
+  if (c) return {step: p.step ?? stepOf(c), task: caseAsk(c)}
+  const d = p.demo ? demoBySlug(p.demo) : undefined
+  if (d) return {step: p.step ?? "site", task: `A site with a realtime background like «${d.title}» (calmmage.com/lab/${d.slug}): `}
+  return {step: p.step, task: ""}
+}
+
+export default function ContactPage({searchParams}: {searchParams: {step?: string; case?: string; demo?: string}}) {
+  const from = fromParams(searchParams)
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
@@ -25,7 +38,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
             Professional work is paid by default. I also choose projects and people I want to give my time to.
           </p>
           <div className="mt-10">
-            <TaskForm initialStep={searchParams.step} />
+            <TaskForm key={`${from.step}-${from.task}`} initialStep={from.step} initialTask={from.task} />
           </div>
         </section>
 
@@ -54,6 +67,12 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
               Email:{" "}
               <a href={`mailto:${booking.email}`} className="text-primary hover:underline">
                 {booking.email}
+              </a>
+            </p>
+            <p className="mt-2">
+              Telegram:{" "}
+              <a href={telegramDraft(`${hello} `)} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                @petr_lavrov ↗
               </a>
             </p>
             <p className="mt-2">

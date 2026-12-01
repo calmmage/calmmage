@@ -5,6 +5,8 @@ import {freeStep, tracks, type Track} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
 import {ActionButton, arrowChoice, OfferHeading, ServicesLink} from "./shared"
 import {ProofStrip} from "./proof-strip"
+import {TryPrompt} from "@/components/try-prompt"
+import {freeTry} from "@/lib/offer/actions"
 
 /** B) Offer by what you need: three tracks, one open at a time, the free route under them. */
 export function OfferTracks() {
@@ -72,18 +74,21 @@ export function OfferTracks() {
         <ProofStrip track={track} />
       </div>
 
-      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        <span className="font-medium text-foreground">{freeStep.price}:</span>{" "}
-        {freeStep.what}{" "}
-        <a
-          href={freeStep.action.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-primary hover:underline"
-        >
-          {freeStep.action.label} ↗
-        </a>
-      </p>
+      <div className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        <p>
+          <span className="font-medium text-foreground">{freeStep.price}:</span>{" "}
+          {freeStep.what}{" "}
+          <a
+            href={freeStep.action.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-primary hover:underline"
+          >
+            {freeStep.action.label} ↗
+          </a>
+        </p>
+        <TryPrompt repo={freeTry.repo} summary={`Try one in your agent: ${freeTry.name}, ${freeTry.what}`} />
+      </div>
 
       <ServicesLink />
     </section>

@@ -93,15 +93,18 @@ export const objections = [
     q: "Думаю, я не потяну финансово твои услуги",
     gloss: "I don't think I can afford your services.",
     a: "One shot is $100. Or free: you can do all the same things yourself.",
+    action: {label: "Send a $100 task", href: "/contact?step=oneshot"},
   },
   {
     q: "Классная пирамида услуг, но без конкретной цели не очень полезна",
     gloss: "Nice pyramid of services, but without a concrete goal it's not much use.",
     a: "So the offer starts from what you need, and the price from how much of me it needs.",
+    action: {label: "Write what you need", href: "/contact?step=unsure"},
   },
   {
     q: "А можно это как-то настроить не с твоего аккаунта, а то это жутко",
     gloss: "Can this be set up not from your account? It's creepy.",
     a: "That was by accident. The bot should write as itself.",
+    action: {label: "A bot that writes as itself: Save-as bot", href: "/work/save-as-bot"},
   },
 ]

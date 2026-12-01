@@ -1,5 +1,6 @@
 import Link from "next/link"
 import {booking} from "@/lib/offer/ladder"
+import {hello, telegramDraft} from "@/lib/offer/actions"
 
 const inside = [
   {label: "Services", href: "/services"},
@@ -29,6 +30,9 @@ export function SiteFooter() {
           <p className="mt-2 text-muted-foreground">I work quickly and to the point. No fluff.</p>
           <a href={`mailto:${booking.email}`} className="mt-4 inline-block text-primary hover:underline">
             {booking.email}
+          </a>
+          <a href={telegramDraft(`${hello} `)} target="_blank" rel="noopener noreferrer" className="mt-2 block text-primary hover:underline">
+            Write in Telegram ↗
           </a>
         </div>
         <nav aria-label="Pages" className="grid grid-cols-2 gap-2">

@@ -8,6 +8,8 @@ export const booking = {
   consultation: "https://calendar.app.google/EXZSvf6pPzS6i9AK8",
   casual: "https://calendar.app.google/hYsS8Tem8Ad1Mxir6",
   telegram: "https://t.me/petrlavrov",
+  /** His DM: his channel's bio says «Contact -> @petr_lavrov». */
+  dm: "https://t.me/petr_lavrov",
   email: "petrlavrov@calmmage.com",
 } as const
 
