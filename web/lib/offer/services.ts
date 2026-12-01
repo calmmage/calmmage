@@ -95,11 +95,6 @@ export const objections = [
     a: "One shot is $100. Or free: you can do all the same things yourself.",
   },
   {
-    q: "Нихуя не понял, но очень интересно",
-    gloss: "Understood nothing, but very interesting.",
-    a: "You say what you want → my agents build it → you get repo + url + demo video.",
-  },
-  {
     q: "Классная пирамида услуг, но без конкретной цели не очень полезна",
     gloss: "Nice pyramid of services, but without a concrete goal it's not much use.",
     a: "So the offer starts from what you need, and the price from how much of me it needs.",
