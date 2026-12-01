@@ -92,14 +92,14 @@ export function TaskForm({initialStep}: {initialStep?: string}) {
         <button
           type="button"
           onClick={copy}
+          title="No mail app? Copy the text and send it from anywhere."
           className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-medium text-foreground transition-colors hover:border-primary"
         >
           {copied === "ok" ? "Copied ✓" : "Copy the text"}
         </button>
       </div>
       <p className="text-sm text-muted-foreground">
-        Your mail app opens with this filled in, to {booking.email}. Nothing is sent until you press send. No mail app on this
-        device? Copy the text and send it from anywhere.
+        Opens your mail app, filled in. Nothing is sent until you press send.
       </p>
       {copied === "manual" && (
         <textarea readOnly rows={8} value={plain} className={cn(field, "font-mono text-sm")} onFocus={(e) => e.currentTarget.select()} />

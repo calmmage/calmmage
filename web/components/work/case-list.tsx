@@ -47,7 +47,7 @@ export function CaseList() {
       </div>
       <div className="mt-6 border-t border-border">
         {shown.map((c) => (
-          <CaseRow key={c.id} c={c} />
+          <CaseRow key={c.id} c={c} compact />
         ))}
       </div>
     </>
