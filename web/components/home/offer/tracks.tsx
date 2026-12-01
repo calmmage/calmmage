@@ -8,8 +8,7 @@ import {ProofStrip} from "./proof-strip"
 import {TryPrompt} from "@/components/try-prompt"
 import {freeTry} from "@/lib/offer/actions"
 import {Gift} from "lucide-react"
-import {Cue} from "@/components/cue"
-import {involvement, involvementLabel, stepBold, stepIcon, trackIcon} from "@/lib/offer/cues"
+import {involvement, involvementLabel, stepIcon, trackIcon} from "@/lib/offer/cues"
 import {actionTip} from "@/lib/offer/tips"
 
 /** B) Offer by what you need: three tracks, one open at a time, the free route under them. */
@@ -67,18 +66,16 @@ export function OfferTracks() {
               )}
             >
               <p className="text-2xl font-semibold tracking-tight text-foreground">{o.price}</p>
-              <h3 className={cn("inline-flex items-center gap-2 font-medium text-foreground", o.what ? "mt-1" : "md:mt-1")}>
+              <h3
+                data-tip={o.what}
+                className={cn("inline-flex w-max items-center gap-2 font-medium text-foreground", o.what ? "mt-1" : "md:mt-1")}
+              >
                 <OptionIcon k={o.key} />
                 {o.title}
               </h3>
               <Involvement k={o.key} />
-              {o.what && (
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  <span data-tip={o.short ? o.what : undefined}>
-                    <Cue text={o.short ?? o.what} bold={stepBold[o.key as keyof typeof stepBold]} />
-                  </span>
-                </p>
-              )}
+              {/* dont-shit-in-my-eyes 2.1: what the step is lives in the title's tooltip (a tap on phones), not at rest */}
+              {o.what && <span className="flex-1" />}
               {o.when && <p className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">{o.when}</p>}
               {!track.action && (
                 <ActionButton action={o.action} strong={i === 0 && !o.action.external} className="mt-4" />
@@ -93,8 +90,9 @@ export function OfferTracks() {
       <div className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         <p>
           <Gift className="mr-1.5 inline h-4 w-4 -translate-y-px text-primary" aria-hidden />
-          <span className="font-semibold text-foreground">{freeStep.price}:</span>{" "}
-          {freeStep.what}{" "}
+          <span className="font-semibold text-foreground" data-tip={freeStep.what}>
+            {freeStep.price}:
+          </span>{" "}
           <a
             href={freeStep.action.href}
             target="_blank"
