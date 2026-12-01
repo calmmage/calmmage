@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 }
 
 const calls = [
-  {title: "Paid consultation", price: "500 CHF / hour", href: booking.consultation, note: "An hour on your case."},
-  {title: "Casual chat", price: "free · limited slots", href: booking.casual, note: "General talk, when slots are open."},
+  {title: "Paid consultation", price: "500 CHF / hour", href: booking.consultation, note: "LLM, automation, productivity. Software engineering, maths, physics."},
+  {title: "Casual chat", price: "free", href: booking.casual, note: "General discussion and friendly chatter, limited slots."},
 ]
 
 export default function ContactPage({searchParams}: {searchParams: {step?: string}}) {
@@ -22,7 +22,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
         <section>
           <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Tell me your task</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            I ask for the task first and name the price last.
+            Professional work is paid by default. I also choose projects and people I want to give my time to.
           </p>
           <div className="mt-10">
             <TaskForm initialStep={searchParams.step} />

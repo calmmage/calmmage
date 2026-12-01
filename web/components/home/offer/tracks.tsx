@@ -72,7 +72,7 @@ export function OfferTracks() {
       </div>
 
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        <span className="font-medium text-foreground">{freeStep.price}: {freeStep.title.toLowerCase()}.</span>{" "}
+        <span className="font-medium text-foreground">{freeStep.price}:</span>{" "}
         {freeStep.what}{" "}
         <a
           href={freeStep.action.href}

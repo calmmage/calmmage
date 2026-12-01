@@ -1,7 +1,9 @@
 import Link from "next/link"
 import {HeroDemo} from "./hero-demo"
 
-/** a) Hero: the realtime demoscene piece behind who he is and the two next steps. */
+/** a) Hero: the realtime demoscene piece behind who he is and the two next steps.
+ * Lines: his «Делаем, чтобы просто работало. За вас…» (27–29 Oct 2026) and his 25 Oct 2026 note «… says what he wants on the call →
+ * my agents build it → before the next call he gets repo + url + demo video», adapted to «you». */
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 md:items-center md:pb-0">
@@ -13,11 +15,14 @@ export function Hero() {
         <div className="max-w-xl">
           <h1 className="text-5xl font-bold tracking-tight text-[oklch(0.87_0.025_235)] md:text-7xl">Petr Lavrov</h1>
           <p className="mt-5 text-2xl font-medium leading-snug text-[oklch(0.83_0.02_235)] md:text-3xl">
-            I set up AI agents so they do real work.
+            We make it just work. For you.
           </p>
           <p className="mt-4 text-base leading-relaxed text-[oklch(0.78_0.02_235)] md:text-lg">
-            You tell me the task. You get the repository, a link that works, and a video of what you asked versus
-            what was built.
+            For people who have the money but no time to poke at AI and set it up. Or who already tried and found out
+            it doesn&apos;t work the way they thought.
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-[oklch(0.78_0.02_235)] md:text-lg">
+            You say what you want → my agents build it → you get repo + url + demo video.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link

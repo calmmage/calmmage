@@ -26,7 +26,7 @@ export function Proof() {
           {quotes.slice(0, 3).map((q) => (
             <li key={q.text}>
               <blockquote className="text-base leading-relaxed text-foreground/90" title={q.gloss ? q.text : undefined}>
-                «{q.gloss ?? q.text}»
+                &quot;{q.gloss ?? q.text}&quot;
               </blockquote>
               <p className="mt-2 text-sm text-muted-foreground">{q.by}</p>
             </li>

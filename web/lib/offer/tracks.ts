@@ -1,6 +1,7 @@
 // One offer, grouped three ways. No new prices or claims: every option points at ladder.ts / services.ts.
 // Tracks: his 27 Nov 2026 tracks that are live on the site (1 build for you, 4 companion, 2 workshops)
-// plus the impulse-buy websites. Involvement: his 9 Nov 2026 rule «чем меньше вовлечённости, тем дешевле».
+// plus the impulse-buy websites. Involvement: his 9 Nov 2026 rule «чем меньше вовлеченности тем дешевле».
+// Leads: build = that rule; learn = his «ИИ созвон» format 3 (27 Nov 2026 note); site = his massage-therapist line.
 
 import {extras, ladder, type StepId} from "./ladder"
 import {services} from "./services"
@@ -43,7 +44,7 @@ export const tracks: Track[] = [
     id: "build",
     label: "Build it for me",
     hint: "$100 · $1,000 · $10,000",
-    lead: "You tell me the task. The price depends on how much of me it needs.",
+    lead: "If you want me there live, it's expensive. The less involvement, the cheaper.",
     options: [step("oneshot"), step("multiagent"), step("personal")],
   },
   {
@@ -63,16 +64,15 @@ export const tracks: Track[] = [
     id: "learn",
     label: "Learn and keep up",
     hint: "by the hour, month or team",
-    lead: "For you or your team: AI explained on your own case.",
+    lead: "I show you a lot: an overview of today's AI tech for what you ask. Or I point you to the right specialists.",
     options: [
       step("consultation"),
       {key: "companion", price: companion.price, title: companion.title, what: companion.what, action: companion.action},
       {
         key: "workshop",
-        price: workshop.price.charAt(0).toUpperCase() + workshop.price.slice(1),
+        price: workshop.price,
         title: workshop.title,
         what: workshop.line,
-        when: "Price agreed per team",
         action: workshop.action,
       },
     ],

@@ -1,6 +1,8 @@
-// The value ladder: Petr's own prices and words.
-// $100 / $1,000 / $10,000 tiers: his brief, 27 Oct 2026. 500 CHF / hour: live on petrlavrov.com.
-// Companion and websites: his notes of 27 Nov 2026, published on his answer of 1 Dec 2026.
+// The value ladder: Petr's own prices and words (writing-rules pass, 1 Dec 2026: every line traced to a quote).
+// $100 / $1,000 / $10,000: his dictation 26 Oct 2026 («100 - oneshot. 1000 - mutliagent. 10000 - my personal attention»).
+// What each costs: his pricing rule, a call on 9 Nov 2026. 500 CHF / hour: petrlavrov.com.
+// Companion and websites: his tracks of 27 Nov 2026, published on his answer of 1 Dec 2026.
+// No delivery times: he never gave any.
 
 export const booking = {
   consultation: "https://calendar.app.google/EXZSvf6pPzS6i9AK8",
@@ -16,7 +18,7 @@ export type LadderStep = {
   price: string
   title: string
   what: string
-  when: string
+  when?: string
   action: {label: string; href: string; external?: boolean}
 }
 
@@ -25,40 +27,35 @@ export const ladder: LadderStep[] = [
     id: "free",
     price: "Free",
     title: "Do it yourself",
-    what: "What I use is public: the channel where I show the tools, the code on GitHub, the bots. Take it and go.",
-    when: "Today",
+    what: "The channel and the code on GitHub are open.",
     action: {label: "Read the channel", href: booking.telegram, external: true},
   },
   {
     id: "oneshot",
     price: "$100",
     title: "One shot",
-    what: "One agent, one pass over your task. A working result plus a screenshot walkthrough of what it does.",
-    when: "Within 24 h",
+    what: "We take your specs, feed them to an agent, a couple of fixes, and that's it.",
     action: {label: "Send the task", href: "/contact?step=oneshot"},
   },
   {
     id: "consultation",
     price: "500 CHF / hour",
     title: "Consultation",
-    what: "One hour on your case. LLMs, automation, productivity. Engineering, maths, physics.",
-    when: "Next free slot",
+    what: "LLM, automation, productivity. Software engineering, maths, physics.",
     action: {label: "Book the hour", href: booking.consultation, external: true},
   },
   {
     id: "multiagent",
     price: "$1,000",
     title: "Multi-agent",
-    what: "My orchestrated setup: several agents build, review and test in isolated worktrees. I review the result before you see it.",
-    when: "Within a week",
+    what: "I put all the materials into my agents and check that they made something good.",
     action: {label: "Send the task", href: "/contact?step=multiagent"},
   },
   {
     id: "personal",
     price: "$10,000",
     title: "Personal attention",
-    what: "I take your project the way I take projects for friends: vision call, build, demo, hand-over and a month of fixes.",
-    when: "Weeks, agreed up front",
+    what: "I take your project and build it the same way I do my vibecoded projects for friends. Me live: on calls, on everything.",
     action: {label: "Start the talk", href: "/contact?step=personal"},
   },
 ]
@@ -78,27 +75,24 @@ export const extras: Extra[] = [
     id: "companion",
     title: "AI companion",
     price: "$1,000 / month",
-    what: "Like a friend who knows AI: a call every week, any question about AI, and one demo, prototype or feature.",
+    what: "Like a friend: a call once a week, any questions about AI. One demo / prototype / feature.",
     action: {label: "Start the talk", href: "/contact?step=companion"},
   },
   {
     id: "site",
     title: "A website",
     price: "from 500 CHF",
-    what: "For your practice, studio or project. You say what it is for; agents build it, I check it.",
+    what: "Say my massage therapist is giving me a massage. I can ask: do you have a website? Want one?",
     tiers: [
-      {price: "500 CHF", label: "from one prompt"},
-      {price: "2,000 CHF", label: "with your changes"},
-      {price: "5,000 CHF", label: "a big site"},
+      {price: "500 CHF", label: "a site from one prompt"},
+      {price: "2,000 CHF", label: "with tweaks to your wishes"},
+      {price: "5,000 CHF", label: "a mega site"},
     ],
     action: {label: "Ask for a site", href: "/contact?step=site"},
   },
 ]
 
 export const ladderRule = {
-  en: "You can do all of this yourself for free. Here are the instructions, go do it. You pay me to take the headache away.",
+  en: "You can do all the same things for free. Here's the instruction, go do it yourself. You pay me to take away your headache.",
   ru: "Вы всё то же самое можете сделать бесплатно. Вот инструкция, иди делай сам. Вы платите мне, чтобы снять вашу головную боль.",
 }
-
-export const honesty =
-  "I have never produced a measured production saving for a client. Every claim here is what was built and what people said."

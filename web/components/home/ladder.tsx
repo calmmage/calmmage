@@ -18,7 +18,7 @@ export function Ladder() {
             <p className="mt-4 text-2xl font-semibold text-foreground">{step.price}</p>
             <h3 className="mt-1 font-medium text-foreground">{step.title}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{step.what}</p>
-            <p className="mt-4 text-xs uppercase tracking-wider text-muted-foreground">{step.when}</p>
+            {step.when && <p className="mt-4 text-xs uppercase tracking-wider text-muted-foreground">{step.when}</p>}
             {step.action.external ? (
               <a
                 href={step.action.href}

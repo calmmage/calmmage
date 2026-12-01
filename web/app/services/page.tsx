@@ -3,12 +3,11 @@ import Link from "next/link"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {ServiceBlock} from "@/components/services/service-block"
-import {honesty} from "@/lib/offer/ladder"
 import {howItWorks, objections, services} from "@/lib/offer/services"
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Consultation, agent setup, projects под ключ and team workshops by Petr Lavrov, Zurich.",
+  description: "Consultation, agent setup, projects под ключ, an AI companion, websites, lectures and workshops. Petr Lavrov, Zurich.",
 }
 
 /** c) Personal services page. */
@@ -19,9 +18,8 @@ export default function ServicesPage() {
       <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:pt-36">
         <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Services</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          I set up AI agents so they do real work: for me every day, for friends, for a school club, for a Swiss
-          institute&apos;s students. You tell me the task; you get a repository, a link that works, and a video of what you
-          asked versus what was built.
+          Honestly, I fell in love with AI almost at once and understood: this is my thing. Now I enjoy it in a million
+          different ways.
         </p>
 
         <section aria-labelledby="how" className="mt-16">
@@ -49,7 +47,7 @@ export default function ServicesPage() {
             {objections.map((o) => (
               <div key={o.q}>
                 <dt className="text-foreground/90" title={o.q}>
-                  «{o.gloss}»
+                  &quot;{o.gloss}&quot;
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{o.a}</dd>
               </div>
@@ -57,9 +55,7 @@ export default function ServicesPage() {
           </dl>
         </section>
 
-        <p className="mt-20 max-w-2xl border-l-2 border-border pl-4 text-sm leading-relaxed text-muted-foreground">{honesty}</p>
-
-        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-20 flex flex-col gap-3 sm:flex-row">
           <Link href="/contact" className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-7 font-medium text-primary-foreground hover:bg-primary/90">
             Tell me your task
           </Link>

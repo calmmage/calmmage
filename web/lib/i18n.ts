@@ -118,7 +118,7 @@ export const copy: Record<Locale, Copy> = {
       about: "About",
     },
     ogTitle: "Petr Lavrov",
-    ogDescription: "I set up AI agents so they do real work. Services, real cases, and how to start.",
+    ogDescription: "We make it just work. For you. You say what you want → my agents build it → you get repo + url + demo video.",
   },
   ru: {
     name: "Петр Лавров",

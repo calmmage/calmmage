@@ -8,7 +8,7 @@ export function ContactCta() {
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Tell me your task</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          I ask for the task first and name the price last.
+          Professional work is paid by default. I also choose projects and people I want to give my time to.
         </p>
         <div className="mt-10 grid gap-3 sm:grid-cols-3">
           <Link

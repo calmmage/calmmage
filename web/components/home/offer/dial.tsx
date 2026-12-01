@@ -71,7 +71,7 @@ export function OfferDial() {
           <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{option.what}</p>
         </div>
         <div className="flex flex-col gap-3 md:items-end">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">{option.when}</p>
+          {option.when && <p className="text-xs uppercase tracking-wider text-muted-foreground">{option.when}</p>}
           <ActionButton action={option.action} strong className="h-12 px-7" />
         </div>
       </div>

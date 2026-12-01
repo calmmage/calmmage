@@ -9,7 +9,7 @@ export function OfferHeading() {
     <>
       <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Work with me</h2>
       <blockquote className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground" title={ladderRule.ru}>
-        «{ladderRule.en}»
+        &quot;{ladderRule.en}&quot;
       </blockquote>
     </>
   )

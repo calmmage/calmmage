@@ -36,7 +36,7 @@ export function CaseRow({c}: {c: Case}) {
       </div>
       {c.quote ? (
         <blockquote className="border-l-2 border-primary/50 pl-4 text-sm leading-relaxed">
-          <p className="text-foreground/90">«{c.gloss ?? c.quote}»</p>
+          <p className="text-foreground/90">&quot;{c.gloss ?? c.quote}&quot;</p>
           <footer className="mt-2 text-xs text-muted-foreground">{c.by}</footer>
         </blockquote>
       ) : (

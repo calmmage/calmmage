@@ -49,7 +49,7 @@ export default function CasePage({params}: {params: {id: string}}) {
 
         {c.quote ? (
           <blockquote className="mt-12 border-l-2 border-primary pl-5">
-            <p className="text-xl leading-relaxed text-foreground">«{c.quote}»</p>
+            <p className="text-xl leading-relaxed text-foreground">{c.gloss ? `«${c.quote}»` : `"${c.quote}"`}</p>
             {c.gloss ? <p className="mt-2 text-muted-foreground">{c.gloss}</p> : null}
             <footer className="mt-3 text-sm text-muted-foreground">{c.by}</footer>
           </blockquote>
