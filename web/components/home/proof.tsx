@@ -21,7 +21,7 @@ export function Proof() {
           ))}
         </div>
 
-        <h3 className="mt-20 text-xl font-semibold text-foreground">What people said</h3>
+        <h3 className="mt-20 text-xl font-semibold text-foreground">Reviews</h3>
         <ul className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {quotes.slice(0, 3).map((q) => (
             <li key={q.text}>

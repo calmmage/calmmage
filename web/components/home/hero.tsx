@@ -35,7 +35,7 @@ export function Hero() {
               href="/work"
               className="inline-flex h-12 items-center justify-center rounded-lg border border-foreground/25 bg-background/30 px-7 font-medium text-foreground backdrop-blur transition-colors hover:border-foreground/50"
             >
-              See the work
+              See the cases
             </Link>
           </div>
           <p className="mt-6 text-sm text-foreground/60">Zurich · LLM engineer at Superlinear · before: Google, Magic Leap</p>

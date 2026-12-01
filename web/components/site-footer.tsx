@@ -3,7 +3,7 @@ import {booking} from "@/lib/offer/ladder"
 
 const inside = [
   {label: "Services", href: "/services"},
-  {label: "Work", href: "/work"},
+  {label: "Cases", href: "/work"},
   {label: "Contact", href: "/contact"},
   {label: "About", href: "/about"},
   {label: "Art", href: "/art"},

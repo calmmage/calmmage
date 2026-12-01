@@ -1,19 +1,27 @@
+import type {Metadata} from "next"
 import Link from "next/link"
 import {Navigation} from "@/components/navigation"
 import {getBlogPosts} from "@/lib/blog"
 
 const feeds = [
   {
-    title: "Telegram — Лавров, который из Гугла",
+    title: "Лавров, который из Гугла",
+    where: "Telegram",
     href: "https://t.me/petrlavrov",
     description: "AI tools I actually use, what I build with them, and life in between.",
   },
   {
-    title: "GitHub — calmmage",
+    title: "calmmage",
+    where: "GitHub",
     href: "https://github.com/calmmage",
     description: "Code, bots and experiments.",
   },
 ]
+
+export const metadata: Metadata = {
+  title: "Blog",
+  description: "AI tools I actually use, what I build with them, and life in between.",
+}
 
 export default function BlogPage() {
   const posts = getBlogPosts()
@@ -23,7 +31,7 @@ export default function BlogPage() {
       <Navigation/>
       <div className="mx-auto max-w-4xl px-6 pb-24 pt-24 md:pt-28">
         <header className="text-center">
-          <h1 className="text-4xl font-bold text-foreground md:text-5xl">Writing &amp; Streams</h1>
+          <h1 className="text-4xl font-bold text-foreground md:text-5xl">Blog</h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
             The feeds that stay active even when this site is quiet.
           </p>
@@ -31,7 +39,7 @@ export default function BlogPage() {
 
         {posts.length > 0 && (
           <div className="mt-16">
-            <h2 className="text-2xl font-semibold text-foreground mb-6">Blog Posts</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-6">Posts</h2>
             <div className="space-y-6">
               {posts.map((post) => (
                 <Link
@@ -63,7 +71,7 @@ export default function BlogPage() {
         )}
 
         <div className="mt-16">
-          <h2 className="text-2xl font-semibold text-foreground mb-6">External Feeds</h2>
+          <h2 className="text-2xl font-semibold text-foreground mb-6">Feeds</h2>
           <div className="space-y-6">
             {feeds.map((feed) => (
               <a
@@ -73,7 +81,8 @@ export default function BlogPage() {
                 rel="noopener noreferrer"
                 className="block rounded-2xl border border-border/60 bg-card/40 p-6 text-left transition hover:border-primary/60 hover:bg-card/70"
               >
-                <h3 className="text-xl font-semibold text-foreground">{feed.title}</h3>
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">{feed.where}</p>
+                <h3 className="mt-1 text-xl font-semibold text-foreground">{feed.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground md:text-base">{feed.description}</p>
                 <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
                   Visit →

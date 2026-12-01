@@ -20,7 +20,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
       <Navigation />
       <div className="mx-auto grid max-w-6xl gap-16 px-6 pb-24 pt-28 md:pt-36 lg:grid-cols-[1fr_20rem]">
         <section>
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Tell me your task</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Contact</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
             Professional work is paid by default. I also choose projects and people I want to give my time to.
           </p>
@@ -30,7 +30,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
         </section>
 
         <aside className="space-y-8 lg:pt-3">
-          <h2 className="text-lg font-semibold text-foreground">Or book a call</h2>
+          <h2 className="text-lg font-semibold text-foreground">Calls</h2>
           <ul className="space-y-3">
             {calls.map((c) => (
               <li key={c.title}>

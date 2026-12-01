@@ -4,7 +4,7 @@ import {notFound} from "next/navigation"
 import {Navigation} from "@/components/navigation"
 import {SiteFooter} from "@/components/site-footer"
 import {formatMonth, hostOf} from "@/components/work/case-row"
-import {caseById, cases} from "@/lib/offer/cases"
+import {caseById, cases, shortTitle} from "@/lib/offer/cases"
 import {services} from "@/lib/offer/services"
 
 export function generateStaticParams() {
@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({params}: {params: {id: string}}): Metadata {
   const c = caseById(params.id)
-  return c ? {title: c.title, description: c.outcome ?? c.built} : {}
+  return c ? {title: shortTitle(c), description: c.outcome ?? c.built} : {}
 }
 
 /** e) Proof: one case. */

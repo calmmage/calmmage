@@ -111,7 +111,7 @@ export const copy: Record<Locale, Copy> = {
     ],
     nav: {
       services: "Services",
-      work: "Work",
+      work: "Cases",
       contact: "Contact",
       blog: "Blog",
       art: "Art",

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import {cases} from "@/lib/offer/cases"
+import {cases, shortTitle} from "@/lib/offer/cases"
 import type {Service} from "@/lib/offer/services"
 
 /** One service: price, what you get, the real cases behind it, its next step. */
@@ -36,8 +36,8 @@ export function ServiceBlock({service: s}: {service: Service}) {
             <ul className="mt-3 flex flex-wrap gap-2">
               {behind.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/work/${c.id}`} className="inline-flex min-h-9 items-center rounded-full border border-border px-3 text-sm text-foreground/80 hover:border-primary hover:text-primary">
-                    {c.title.split(":")[0]}
+                  <Link href={`/work/${c.id}`} title={c.title} className="inline-flex min-h-9 items-center rounded-full border border-border px-3 text-sm text-foreground/80 hover:border-primary hover:text-primary">
+                    {shortTitle(c)}
                   </Link>
                 </li>
               ))}

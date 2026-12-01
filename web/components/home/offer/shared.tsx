@@ -1,4 +1,5 @@
 import Link from "next/link"
+import {services} from "@/lib/offer/services"
 import {ladderRule} from "@/lib/offer/ladder"
 import type {Action} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
@@ -64,7 +65,7 @@ export function ServicesLink() {
       href="/services"
       className="mt-8 inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
     >
-      What each service includes, with its cases →
+      All {services.length} services →
     </Link>
   )
 }

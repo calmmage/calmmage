@@ -1,5 +1,5 @@
 import Link from "next/link"
-import type {Case} from "@/lib/offer/cases"
+import {restTitle, shortTitle, type Case} from "@/lib/offer/cases"
 
 export function formatMonth(ym: string): string {
   const [y, m] = ym.split("-").map(Number)
@@ -17,8 +17,9 @@ export function CaseRow({c}: {c: Case}) {
       <p className="font-mono text-xs text-muted-foreground md:pt-1">{formatMonth(c.date)}</p>
       <div>
         <h3 className="text-lg font-medium leading-snug text-foreground">
-          <Link href={`/work/${c.id}`} className="hover:text-primary">
-            {c.title}
+          <Link href={`/work/${c.id}`} className="group">
+            <span className="group-hover:text-primary">{shortTitle(c)}</span>
+            {restTitle(c) ? <span className="font-normal text-muted-foreground">: {restTitle(c)}</span> : null}
           </Link>
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">{c.for}</p>

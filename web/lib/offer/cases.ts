@@ -17,6 +17,11 @@ export type Case = {
   services: ServiceId[]
 }
 
+/** Every title is «Short: the rest». The short part names the case in chips, tabs and lists; the whole line shows where there is room.
+ * Short parts: his own note titles where he wrote one («Work orchestrator», «Trading bot on news signals», 25 Oct 2026). */
+export const shortTitle = (c: Case) => c.title.split(": ")[0]
+export const restTitle = (c: Case) => c.title.split(": ").slice(1).join(": ")
+
 export const cases: Case[] = [
   {
     id: "habit-tracker",
@@ -35,7 +40,7 @@ export const cases: Case[] = [
   {
     id: "orchestrator",
     date: "2026-10",
-    title: "A work orchestrator that spawns one agent per task and keeps one overview",
+    title: "Work orchestrator: spawns one agent per task and keeps one overview",
     for: "A friend, engineer, drowning in tasks at work",
     built: "A prototype that knows the current tasks, spawns an agent session per task, routes them and lets you step in at both levels. 28 tests. Downloadable demo.",
     outcome: "Demo page live.",
@@ -48,7 +53,7 @@ export const cases: Case[] = [
   {
     id: "trading-research",
     date: "2026-10",
-    title: "Trading-on-news research that honestly found no edge",
+    title: "Trading bot on news signals: research that honestly found no edge",
     for: "A friend's pet idea",
     built: "A backtest framework (36 tests) over news semantics, holding windows and stops, with a results page.",
     hard: "Resisting a flattering result.",
@@ -62,7 +67,7 @@ export const cases: Case[] = [
   {
     id: "calm-games",
     date: "2026-10",
-    title: "28 small games with no dark patterns, one agent per game",
+    title: "28 small games: no dark patterns, one agent per game",
     for: "My own setup",
     built: "A lobby and 28 playable games, 10 style packs, a daily seed. No streaks, no badges, no ads.",
     outcome: "Live since 27 Oct 2026.",
@@ -72,7 +77,7 @@ export const cases: Case[] = [
   {
     id: "kids-games",
     date: "2026-10",
-    title: "A boat game and an owl storybook from a child's drawing, each in a day",
+    title: "Boat game and owl storybook: from a child's drawing, each in a day",
     for: "My daughter",
     built: "Tidebound, a boat game, and Совушка, a storybook site drawn from her picture.",
     outcome: "Both live.",
@@ -112,7 +117,7 @@ export const cases: Case[] = [
   {
     id: "146-recovery",
     date: "2026-10",
-    title: "Back online in hours after the data centre burned",
+    title: "Data centre fire: back online in hours",
     for: "146 club, in an emergency",
     built: "When the hosting zone was lost, production moved to my own server the same night. The database came back from an encrypted off-site dump set up a day earlier: 57 tables, 0 errors.",
     hard: "No snapshots of the lost disks.",
@@ -156,7 +161,7 @@ export const cases: Case[] = [
   {
     id: "moscow-lecture",
     date: "2026-07",
-    title: "Offline lecture on today's AI tools, with an online stream",
+    title: "AI tools lecture: offline, with an online stream",
     for: "Friends in Moscow",
     built: "\"Modern AI tools, hidden and recently released features\", offline with an online bridge.",
     outcome: "One attendee went off to build her own toolset.",
@@ -168,7 +173,7 @@ export const cases: Case[] = [
   {
     id: "direction-check",
     date: "2026-07",
-    title: "Direction check for an agent developer drowning in MCP and frameworks",
+    title: "Direction check: an agent developer drowning in MCP and frameworks",
     for: "An agent developer with two shipped projects",
     built: "Vision docs and small chunks, workflows, skills kept in Obsidian, memory in code.",
     hard: "Information overload, not a lack of skill.",
@@ -180,7 +185,7 @@ export const cases: Case[] = [
   {
     id: "designer-setup",
     date: "2026-03",
-    title: "Claude Code for a product designer after one call. Then a 3D site review and deploy",
+    title: "Claude Code for a designer: set up after one call, then a 3D site review and deploy",
     for: "My brother, a product designer",
     built: "After one call: working tools and his own skills. Then I reviewed the Monte Rosa Investments site and took on its deploy.",
     hard: "Turning a designer into someone who ships code with agents.",
@@ -194,7 +199,7 @@ export const cases: Case[] = [
   {
     id: "mentoring-jobs",
     date: "2026-01",
-    title: "Career mentoring that landed a job",
+    title: "Career mentoring: landed a job",
     for: "A self-taught learner",
     built: "Resume advice, a recommended auto-apply bot, direction talks.",
     outcome: "Started as a low-code developer in December 2025.",
@@ -217,7 +222,7 @@ export const cases: Case[] = [
   {
     id: "sci-course",
     date: "2025-08",
-    title: "Live course \"AI Agents & Security\", two cohorts",
+    title: "\"AI Agents & Security\": a live course, two cohorts",
     for: "Swiss Cyber Institute, Zurich",
     built: "Co-taught a six-week cohort with hands-on Zapier and n8n automations and homework. A second cohort ran Aug–Sep 2026.",
     outcome: "Invited back to design a second course, \"AI Agents Fundamentals\", then hired as technical expert for student project teams.",
@@ -228,7 +233,7 @@ export const cases: Case[] = [
   {
     id: "meetup-bot",
     date: "2025-03",
-    title: "Alumni meetup bot with payments, stats and reminders",
+    title: "Alumni meetup bot: payments, stats and reminders",
     for: "Friends of School 146 club",
     built: "Registration, contribution payments, a per-year stats report, early-bird deadlines, automatic reminders to unpaid registrants.",
     hard: "Payments and mailings for a few hundred alumni, run by volunteers.",
@@ -253,7 +258,7 @@ export const cases: Case[] = [
   {
     id: "yandex-workshop",
     date: "2024-11",
-    title: "\"Cursor + Claude for developers\" workshop series",
+    title: "\"Cursor + Claude for developers\": a workshop series",
     for: "Yandex alumni community",
     built: "Live workshops on AI for senior engineers. The community team edited and published the recording.",
     hard: "Senior engineers as the audience: practical, not a tool tour.",
@@ -279,7 +284,7 @@ export const cases: Case[] = [
   {
     id: "python-course",
     date: "2023-03",
-    title: "20-hour \"Python. Advanced\" course: 7 of 7 would recommend",
+    title: "\"Python. Advanced\": a 20-hour course, 7 of 7 would recommend",
     for: "IBS Training Centre, Moscow",
     built: "A 20-hour online course. Live coding instead of prepared scripts. Extra topics on request.",
     outcome: "NPS 10/10/10/8/10/8/7. Re-invited for the next year.",

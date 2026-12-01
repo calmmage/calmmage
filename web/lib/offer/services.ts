@@ -83,7 +83,7 @@ export const howItWorks = [
     text: "After the call I put all the materials into my agents and check that they made something good.",
   },
   {
-    title: "Three things back",
+    title: "Repo + url + demo video",
     text: "A link to the repository. A link to the deployment. A demo video: what you asked for versus what got made.",
   },
 ]

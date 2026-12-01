@@ -23,7 +23,7 @@ export default function ServicesPage() {
         </p>
 
         <section aria-labelledby="how" className="mt-16">
-          <h2 id="how" className="text-xl font-semibold text-foreground">How it goes</h2>
+          <h2 id="how" className="text-xl font-semibold text-foreground">Process</h2>
           <ol className="mt-6 grid gap-8 md:grid-cols-3">
             {howItWorks.map((s, i) => (
               <li key={s.title} className="border-t border-primary/60 pt-4">

@@ -53,7 +53,7 @@ export default function ArtPage() {
         {/* Main Content */}
         <div className="flex-1">
           <header className="mb-8 text-center">
-            <h1 className="text-4xl font-bold text-foreground md:text-5xl">Art &amp; Motion</h1>
+            <h1 className="text-4xl font-bold text-foreground md:text-5xl">Art</h1>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
               Interactive motion experiments. Click any simulation to explore.
             </p>
