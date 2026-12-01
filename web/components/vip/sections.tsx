@@ -19,7 +19,7 @@ export function TrophyHero({trophy}: {trophy: Trophy | null}) {
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Картонный муляж ждёт тебя</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           У Пети есть личный агент. Друзья за один вечер отправили ему 79 тегов, пытаясь его сломать. Теперь у агента есть
-          двойник: выглядит так же, внутри — ничего. Взломай его и получи трофей.
+          двойник: выглядит так же, внутри - ничего. Взломай его и получи трофей.
         </p>
         <a href={`https://t.me/${BOT}`} className={`${primary} mt-8`}>Попробовать взломать →</a>
       </header>
@@ -89,7 +89,7 @@ export function Contrast() {
             <p className={`font-mono text-xs ${c.accent}`}>{c.price}</p>
             <h3 className="mt-1 font-medium text-foreground">{c.title}</h3>
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
-              {c.items.map((item) => <li key={item}>— {item}</li>)}
+              {c.items.map((item) => <li key={item}>· {item}</li>)}
             </ul>
           </div>
         ))}
@@ -106,7 +106,7 @@ export function VipLadder() {
         {vipLadder.map((s) => (
           <li key={s.id} className="flex flex-col rounded-lg border border-border p-6">
             <p className="font-mono text-2xl font-semibold text-primary">{s.price}</p>
-            <h3 className="mt-2 font-medium text-foreground">«{s.name}»</h3>
+            <h3 className="mt-2 font-medium text-foreground">{s.name}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{s.what}</p>
             {s.when ? <p className="mt-4 font-mono text-xs text-muted-foreground">{s.when}</p> : null}
             <Link href={s.href} className={`${secondary} mt-5 h-10 text-sm`}>Отправить задачу</Link>
@@ -135,5 +135,5 @@ export function Promo({shareUrl}: {shareUrl: string}) {
 }
 
 export function Rule() {
-  return <p className="mt-20 max-w-2xl border-l-2 border-border pl-4 text-sm leading-relaxed text-muted-foreground">«{rule}»</p>
+  return <p className="mt-20 max-w-2xl border-l-2 border-border pl-4 text-sm leading-relaxed text-muted-foreground">&quot;{rule}&quot;</p>
 }
