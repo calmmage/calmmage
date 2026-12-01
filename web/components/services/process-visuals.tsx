@@ -1,5 +1,6 @@
 import Link from "next/link"
 import {caseById} from "@/lib/offer/cases"
+import {PhoneFold} from "./phone-fold"
 
 /** Marks on the real /contact form (captured by trajectory node 09's `form_shot.py`; re-shot by node 10 after the form put the task first): positions in % of each crop.
  * 1–3 sit at the right end of the three field labels, the ring goes round the two send buttons. */
@@ -31,10 +32,16 @@ export function TaskShot() {
   return (
     <figure>
       {/* The picture of the form opens the form: on a phone it fills a whole screen, which then still leads somewhere. */}
-      <Link href="/contact" className="block overflow-hidden rounded-lg border border-border bg-background transition-colors hover:border-primary" aria-label="Open the Contact page">
-        <Marked tag="laptop" className="hidden md:block" />
-        <Marked tag="phone" className="md:hidden" />
-      </Link>
+      <div className="overflow-hidden rounded-lg border border-border bg-background transition-colors hover:border-primary">
+        <Link href="/contact" className="block" aria-label="Open the Contact page">
+          <Marked tag="laptop" className="hidden md:block" />
+        </Link>
+        <PhoneFold label="Whole form">
+          <Link href="/contact" className="block" aria-label="Open the Contact page">
+            <Marked tag="phone" className="" />
+          </Link>
+        </PhoneFold>
+      </div>
       <figcaption className="mt-2 text-xs text-muted-foreground">
         The Contact page, filled in from a case.{" "}
         <Link href="/contact" className="text-primary hover:underline">
