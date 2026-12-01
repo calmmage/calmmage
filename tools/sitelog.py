@@ -26,19 +26,33 @@ SEEN = ROOT / "logs" / ".seen"
 MARKS = ("site-event ", "site-log store failed", "site-event refused")
 
 
-def vercel_lines(since: str) -> list[dict]:
+def _query(since: str, until: str | None) -> list[dict]:
     cmd = ["vercel", "logs", "--project", "calmmage", "--scope", "calmmages-projects", "--environment", "production",
            "--since", since, "--json", "--expand", "--no-branch", "-n", "1000", "-q", "site-event"]
+    if until:
+        cmd += ["--until", until]
     out = subprocess.run(cmd, cwd=ROOT / "web", capture_output=True, text=True, timeout=120)
     if out.returncode != 0:
         sys.exit(f"vercel logs failed ({out.returncode}): {out.stderr.strip()[-400:]}")
     rows = []
     for raw in out.stdout.splitlines():
-        try:
+        with contextlib.suppress(json.JSONDecodeError):
             rows.append(json.loads(raw))
-        except json.JSONDecodeError:
-            continue
     return rows
+
+
+def vercel_lines(since: str) -> list[dict]:
+    """Every row since then. The CLI answers with the newest 50 whatever -n says, so it pages back with --until."""
+    rows: dict[str, dict] = {}
+    until = None
+    for _ in range(200):
+        page = _query(since, until)
+        fresh = [r for r in page if r.get("id") not in rows]
+        rows.update({r.get("id"): r for r in page})
+        if len(page) < 50 or not fresh:
+            break
+        until = _iso(min(r.get("timestamp") or 0 for r in page) + 1)
+    return sorted(rows.values(), key=lambda r: r.get("timestamp") or 0)
 
 
 def messages(row: dict) -> list[str]:
@@ -52,16 +66,18 @@ def pull(since: str) -> int:
     new: list[tuple[str, str, dict | None]] = []
     for row in vercel_lines(since):
         for msg in messages(row):
-            key = hashlib.sha1(f"{row.get('id')}|{msg}".encode()).hexdigest()[:16]
-            if key in seen:
-                continue
-            seen.add(key)
             event = None
+            text = msg
             if msg.startswith("site-event ") and " {" in msg:
                 text, _, js = msg.partition(" {")
                 with contextlib.suppress(json.JSONDecodeError):
                     event = json.loads("{" + js)
-                msg = text
+            # Vercel can list one invocation twice: an event is known by its own id, anything else by row + text
+            key = event["id"] if event and event.get("id") else hashlib.sha1(f"{row.get('id')}|{msg}".encode()).hexdigest()[:16]
+            if key in seen:
+                continue
+            seen.add(key)
+            msg = text
             new.append((event["at"] if event else _iso(row.get("timestamp")), msg, event))
     new.sort(key=lambda x: x[0])
     with LOG.open("a") as log, JSONL.open("a") as jl:

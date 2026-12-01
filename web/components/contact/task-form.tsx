@@ -146,11 +146,18 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
       </div>
       {sent && (
         <p role="status" className="swap-in text-sm text-foreground">
-          {sent === "mail" ? "Your mail app opened with the draft. Nothing opened? " : "Telegram opened in a new tab with the draft. Not there? "}
-          <button type="button" onClick={copy} className="text-primary hover:underline">
-            {copied === "ok" ? "Copied ✓" : "Copy the text"}
-          </button>
-          {" "}and send it to {booking.email}.
+          {sent === "mail" ? "The draft went to your mail app. " : "The draft is open in Telegram, in a new tab. "}
+          {copied === "ok" ? (
+            <>The text is copied too: paste it anywhere if nothing opened.</>
+          ) : (
+            <>
+              Nothing opened?{" "}
+              <button type="button" onClick={copy} className="text-primary hover:underline">
+                Copy the text
+              </button>{" "}
+              and send it to {booking.email}.
+            </>
+          )}
         </p>
       )}
       <p className="text-sm leading-relaxed text-muted-foreground">
