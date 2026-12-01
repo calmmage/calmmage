@@ -46,11 +46,11 @@ export function Navigation({locale}: {locale?: Locale}) {
                   {labels.art} · {labels.blog}
                 </Link>
                 <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-100 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <div className="w-72 rounded-lg border border-border bg-background/95 p-1.5 shadow-xl backdrop-blur">
+                  <div className="w-max rounded-lg border border-border bg-background/95 p-1.5 shadow-xl backdrop-blur">
                     {(["art", "blog"] as const).map((k) => (
                       <Link key={k} href={localizedHref(`/${k}`, resolvedLocale)} className="block rounded-md px-3 py-2 hover:bg-primary/10">
                         <span className={cn("block text-sm font-medium", isActive(`/${k}`) ? "text-primary" : "text-foreground")}>{labels[k]}</span>
-                        <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{tips[k]}</span>
+                        <span className="mt-0.5 block whitespace-nowrap text-xs leading-snug text-muted-foreground">{tips[k]}</span>
                       </Link>
                     ))}
                   </div>
