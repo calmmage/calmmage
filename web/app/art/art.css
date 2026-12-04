@@ -1,0 +1,59 @@
+.art-gallery {max-width: 70rem; margin: auto; padding: clamp(4.7rem, 10vh, 7rem) 1.5rem 1rem}
+.art-heading, .art-tabs, .art-collection-head, .art-pager, .art-name, .art-controls, .art-stage header {display: flex; align-items: center}
+.art-heading {gap: .8rem; margin-bottom: 1.25rem}
+.art-heading h1 {font-size: clamp(2.15rem, 4vw, 3.4rem); font-weight: 650; line-height: 1; letter-spacing: -.055em}
+.art-tabs {gap: .25rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: .75rem}
+.art-tabs button, .art-controls :is(button, select) {padding: .32rem .65rem; border-radius: .3rem; font-size: .82rem; color: var(--muted-foreground)}
+.art-tabs [aria-pressed=true], .art-controls [aria-pressed=true] {color: var(--primary); background: color-mix(in oklch, var(--primary) 11%, transparent)}
+.art-collection-head {height: 3.1rem; justify-content: space-between}
+.art-collection-head h2 {font-size: .88rem; font-weight: 550; color: var(--muted-foreground)}
+.art-pager {gap: .4rem; color: var(--muted-foreground); font: .72rem var(--font-mono)}
+.art-pager button, .art-stage header :is(a,button) {padding: .35rem; border-radius: .25rem}
+.art-pager button:disabled {opacity: .2; cursor: default}
+.art-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem}
+.art-grid[data-count="2"] {grid-template-columns: repeat(2,minmax(0,1fr))}
+.art-grid[data-count="1"] {grid-template-columns: minmax(0, min(100%, 34rem))}
+.art-card {position: relative; min-width: 0; border: 1px solid var(--border); background: var(--card); border-radius: .5rem; scroll-margin-top: 4rem}
+.art-window {position: relative; aspect-ratio: 16 / 9; isolation: isolate; border-radius: .45rem .45rem 0 0; overflow: hidden; background: #090c12}
+.art-cover, .art-window picture, .art-stage-media picture, .art-window img, .art-stage-media img {display: block; width: 100%; height: 100%}
+.art-window img {object-fit: cover}
+.art-dialog h2.landed {outline-offset: 3px}
+.art-name {width: 100%; justify-content: space-between; gap: .5rem; padding: .5rem .75rem; text-align: left; font-weight: 550; font-size: .94rem}
+.art-name svg {color: var(--muted-foreground); flex-shrink: 0}
+.art-frame {position: absolute; inset: 0; width: 100%; height: 100%; border: 0; transition: opacity 150ms ease-out}
+.art-dialog:focus {outline: none}
+.art-warning {position: absolute; left: .5rem; bottom: .5rem; padding: .18rem .45rem; border-radius: .25rem; background: var(--card); color: var(--pen); font-size: .75rem}
+.art-loading {position: absolute; top: 0; inset-inline: 0; width: 100%; height: 3px; accent-color: var(--primary)}
+.art-floating {position: absolute; bottom: 2.65rem; left: .5rem; max-width: calc(100% - 1rem)}
+.art-controls {gap: .125rem; width: fit-content; padding: .15rem; background: var(--card); border: 1px solid var(--border); border-radius: .35rem}
+.art-controls select {background: var(--card); color-scheme: dark; cursor: pointer}
+.art-links {margin-top: 1.2rem; border-top: 1px solid var(--border)}
+.art-links summary {width: fit-content; cursor: pointer; list-style: none; font-size: .77rem; color: var(--muted-foreground); padding: .55rem .15rem}
+.art-links summary::before {content: "·"; margin-right: .4rem}
+.art-dialog {position: fixed; inset: 0; margin: auto; width: min(94vw, 70rem); max-height: 94dvh; overflow: visible; background: transparent; color: var(--foreground)}
+.art-dialog::backdrop {background: rgb(0 0 0 / .82)}
+.art-stage {display: flex; flex-direction: column; height: min(81dvh, 48rem); background: var(--card); border: 1px solid var(--border); border-radius: .5rem; overflow: hidden}
+.art-stage header {gap: .4rem; height: 2.75rem; padding-inline: .8rem; border-bottom: 1px solid var(--border)}
+.art-stage h2 {margin-right: auto; font-size: 1rem; font-weight: 600}
+.art-stage-media {min-height: 0; flex: 1; position: relative; isolation: isolate; background: #080b10}
+.art-stage-media img {object-fit: contain}
+.art-stage > .art-controls {align-self: center; margin-block: .4rem}
+@media (hover: hover) and (pointer: fine) {
+  :is(.art-gallery,.art-dialog) :is(button,select,a,summary):not(:disabled):hover {color: var(--primary); outline: 1px solid var(--glow); outline-offset: -1px}
+}
+@media (max-width: 639px) {
+  .art-gallery {padding: 4.4rem 1rem 1rem}
+  .art-heading {margin-bottom: .8rem}
+  .art-tabs {gap: .05rem; padding-bottom: .45rem}
+  .art-tabs button {padding: .35rem .4rem; font-size: .75rem}
+  .art-collection-head {height: 2.45rem}
+  .art-grid, .art-grid[data-count] {grid-template-columns: minmax(0,1fr); gap: .55rem}
+  .art-window {aspect-ratio: auto; height: clamp(5.3rem, 16dvh, 8.5rem)}
+  .art-grid[data-count="2"] .art-window {height: clamp(6.5rem, 22dvh, 12.2rem)}
+  .art-name {padding: .4rem .65rem; font-size: .88rem}
+  .art-stage {height: 80dvh}
+  .art-links {margin-top: .75rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-frame {transition: none}
+}

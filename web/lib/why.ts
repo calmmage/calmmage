@@ -5,7 +5,11 @@ export type WhyQuote = {said: string; en?: string; source: string}
 
 const brief = "Petr, 1 Dec 2026, his brief for this site"
 
-export const why: Record<"home" | "services" | "contact", WhyQuote[]> = {
+export const why: Record<"home" | "services" | "contact" | "art", WhyQuote[]> = {
+  art: [
+    {said: "Make it a gif preview gallery.", source: "Petr, Art gallery brief, 4 Dec 2026"},
+    {said: "Load full interaction version only on hover", source: "Petr, Art gallery brief, 4 Dec 2026"},
+  ],
   home: [
     {said: "design a proper landing / product offering based on my recent thoughts and ideas", source: brief},
     {

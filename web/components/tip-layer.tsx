@@ -30,7 +30,11 @@ export function TipLayer() {
       owner = null
       box.classList.remove("on", "swap")
       window.clearTimeout(gone)
-      gone = window.setTimeout(() => (box.hidden = true), 100)
+      gone = window.setTimeout(() => {
+        box.hidden = true
+        // A closing native dialog releases its top-layer tooltip back to the page.
+        if (box.parentElement !== document.body) document.body.appendChild(box)
+      }, 100)
     }
 
     const show = (el: HTMLElement, at?: {x: number; y: number}) => {
@@ -46,6 +50,8 @@ export function TipLayer() {
       if (owner && owner !== el) owner.removeAttribute("aria-describedby")
       owner = el
       el.setAttribute("aria-describedby", "tipbox")
+      const layer = el.closest("dialog[open]") ?? document.body
+      if (box.parentElement !== layer) layer.appendChild(box)
       box.textContent = text
       box.hidden = false
       box.classList.toggle("swap", swap)

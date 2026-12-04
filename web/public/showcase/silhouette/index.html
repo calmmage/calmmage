@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15110e">
+<title>Silhouette</title>
+<style>
+@font-face{font-family:Pinyon;src:url('fonts/pinyon.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Cormorant;src:url('fonts/cormorant.ttf') format('truetype');font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:#15110e;color:#e6d8c0}body{overflow-x:hidden}::selection{color:#19120d;background:#c8a676}main{width:100%;height:100svh;min-height:620px;position:relative;isolation:isolate;overflow:hidden}canvas,svg.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#paper{z-index:-2}#dust{z-index:1}.art{z-index:0;overflow:visible}#figure{fill:none;stroke:#d5b98b;stroke-linecap:round;stroke-linejoin:round}#card{position:absolute;z-index:2;opacity:0;transition:opacity 2.2s ease;pointer-events:none}h1{font-family:Pinyon,'Brush Script MT',cursive;font-weight:400;margin:0;line-height:1.12;color:#d6bc8d;white-space:nowrap}#flourish{height:18px;width:73%;margin:-5px 0 12px 3px;overflow:visible}#flourish path{fill:none;stroke:#b69767;stroke-width:.65;opacity:.65}p{font-family:Cormorant,Georgia,serif;margin:0;font-weight:400;line-height:1.35;color:#e3d3b6}p span{display:block;white-space:nowrap}.replay{position:absolute;z-index:3;right:22px;top:20px;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:#bea47c;opacity:.57;cursor:pointer;border-radius:50%;transition:opacity .25s,background .25s}.replay:hover{opacity:1;background:#c8a67610}.replay:focus-visible{outline:1px solid #d9b98a;outline-offset:2px;opacity:1}.replay svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.fallback{position:absolute;bottom:20px;left:24px;font:14px Georgia;color:#c8a676;display:none}#replay-zone{position:absolute;inset:0 auto 0 0;width:60%;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}@media(max-width:650px){main{min-height:780px}#replay-zone{width:100%;height:57%}.replay{right:10px;top:10px}}@media(prefers-reduced-motion:reduce){#card{transition:none}}
+</style>
+</head>
+<body>
+<main aria-label="Two couture gowns drawn in champagne gold stardust">
+<canvas id="paper" aria-hidden="true"></canvas>
+<svg class="art" id="sketch" aria-hidden="true"><g id="figure"></g></svg>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="replay-zone" title="Replay the drawing"></div>
+<section id="card" aria-label="Silhouette">
+<h1>Silhouette</h1>
+<svg id="flourish" viewBox="0 0 260 18" aria-hidden="true"><path d="M5 12 C58 5 161 8 240 4 M29 15 C86 7 165 11 258 2"/></svg>
+<p><span>A sculpted corset bodice</span><span>with a sweeping, red-carpet</span><span>train. Clean. Dramatic.</span><span>Unforgettable.</span></p>
+</section>
+<button class="replay" id="replay" aria-label="Replay the gown drawing" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7a8 8 0 1 1-1 8M5 3v5h5"/></svg></button>
+<span class="fallback" id="fallback">Your browser is showing the line study.</span>
+</main>
+<script>
+'use strict';
+// Original hand-authored couture linework. Coordinates belong to a 988 × 686 drawing.
+const ns='http://www.w3.org/2000/svg', group=document.getElementById('figure');
+const strokes=[];let seed=146;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function line(d,stage=4,weight=1,figure=0){
+const subpaths=d.match(/M[^M]+/g);if(subpaths&&subpaths.length>1){subpaths.forEach(part=>line(part,stage,weight,figure));return;}
+const el=document.createElementNS(ns,'path');el.setAttribute('d',d);group.appendChild(el);
+const originalLength=el.getTotalLength(),phase=rand()*6.28,pts=[];
+for(let j=0,n=Math.ceil(originalLength/4);j<=n;j++){const f=j/n,p=el.getPointAtLength(f*originalLength),wave=Math.sin(f*originalLength*.17+phase)*.27+Math.sin(f*originalLength*.053+phase)*.38;pts.push([p.x+wave,p.y+Math.sin(f*originalLength*.12+phase)*.36]);}
+el.setAttribute('d',pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' '));
+const length=el.getTotalLength(),start=[.15,1.6,3.05,4.8,6.55][stage]+(figure?1.8:0)+rand()*.65;
+const duration=.25+Math.min(1.6,length/350)*(.7+rand()*.6);
+el.style.strokeWidth=weight*1.1+.14;el.style.strokeOpacity=(.25+weight*.49)*.12;el.style.strokeDasharray=length;el.style.strokeDashoffset=length;strokes.push({el,length,start,duration,weight,figure,samples:pts});
+if(weight>.84&&rand()>.47){const echo=document.createElementNS(ns,'path');let begin=Math.floor(pts.length*.13),end=Math.floor(pts.length*(.71+rand()*.25));const echoPoints=pts.slice(begin,end).map(p=>[p[0]+.7+rand()*.7,p[1]-.6+rand()*.6]);echo.setAttribute('d',echoPoints.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' '));group.appendChild(echo);const len=echo.getTotalLength();echo.style.strokeWidth=.5;echo.style.strokeOpacity=.0396;echo.style.strokeDasharray=len;echo.style.strokeDashoffset=len;strokes.push({el:echo,length:len,start:start+.12,duration,weight:.4,figure,samples:echoPoints});}
+}
+// Dress form, left: neck cylinder, angled shoulders, hanging arms and hands.
+[
+'M286 22 Q297 19 310 22 L309 38 Q301 48 289 44 Z',
+'M291 45 L292 61 Q290 68 281 73 M305 43 Q306 58 315 67 L327 73',
+'M291 58 L288 73 M306 54 L310 69',
+'M283 71 Q275 73 272 82 L269 96 M313 68 Q325 66 332 76 Q340 81 341 97 L340 111',
+'M271 83 Q265 101 263 113 Q264 124 267 134 L266 157 Q257 176 253 195 L247 224 Q238 240 238 251 L244 267 L251 256',
+'M340 96 L337 135 Q333 151 336 168 L339 197 L338 226 Q341 241 340 253 L334 266 L330 257 L331 242 L326 219 Q327 202 325 189',
+'M332 80 Q338 95 334 112 L330 145 Q329 155 332 172 L332 212 L335 241',
+'M267 136 L270 154 Q265 170 261 185 L256 219 L246 245 L247 258 M243 244 L241 255 M334 245 L334 257',
+'M321 71 Q329 81 326 96 L324 112 M272 77 Q284 74 299 73 L317 70'
+].forEach(d=>line(d,0,.9));
+// Corset: overlapping neckline, diagonal drapery, seam bones and a small hip gather.
+[
+'M319 79 Q297 84 280 95 Q266 103 260 113 Q258 121 269 128',
+'M319 82 Q302 87 285 100 Q270 109 266 119',
+'M272 100 Q280 103 286 100 Q296 91 303 97 Q315 103 319 117 Q313 130 307 145 Q307 158 317 174 Q328 192 327 214',
+'M268 120 Q276 130 273 143 Q270 153 266 162 Q255 181 253 203 L250 229',
+'M277 111 Q282 129 278 146 Q274 161 268 176 L267 193',
+'M288 105 Q297 111 304 122 Q307 129 302 139 L294 161 Q290 170 279 181',
+'M312 117 Q302 132 300 148 L290 173 Q284 184 272 194',
+'M316 125 Q311 146 307 157 M310 149 Q303 168 293 176 L278 187',
+'M291 177 Q303 165 309 171 Q322 184 322 207 Q322 224 311 242',
+'M291 177 Q282 187 277 201 L268 218 Q263 207 261 193',
+'M296 181 Q305 179 311 185 L319 205 Q318 220 312 229',
+'M292 185 Q299 190 309 190 M288 191 L312 197 M283 199 Q296 198 316 207',
+'M280 206 Q295 204 314 216 M276 212 Q294 211 313 224',
+'M301 185 Q298 205 304 224 Q308 242 309 262',
+'M292 193 Q284 213 279 233 M288 203 Q282 224 279 246',
+'M319 192 Q323 218 314 247 Q308 259 306 276',
+'M269 126 Q282 125 289 119 M286 119 Q295 129 306 124',
+'M273 139 Q283 138 287 132 M276 152 L288 148 M269 164 L283 158',
+'M261 181 Q266 194 271 200 M265 192 L276 185'
+].forEach((d,i)=>line(d,1,i<5?1.05:.64));
+// Mermaid skirt: long, changing curves; no perfect fan or symmetrical bell.
+[
+'M250 228 Q239 269 218 303 C189 349 169 383 137 415 Q115 438 87 447',
+'M250 242 C235 312 215 368 184 414 C160 451 132 475 91 484 Q68 490 47 482',
+'M260 219 C258 292 241 365 215 414 C189 467 156 509 112 537 Q83 548 62 532',
+'M275 231 C271 313 250 392 225 446 C198 499 176 540 144 566 Q130 575 115 569',
+'M286 227 C282 300 271 346 260 391 C244 465 211 535 178 579 Q166 596 153 595',
+'M300 228 C305 283 292 323 284 373 C274 441 260 493 244 549 Q231 594 220 607',
+'M309 239 C307 311 304 372 303 421 C302 479 290 544 287 612',
+'M319 225 C329 272 337 326 344 373 C351 433 366 504 387 558 Q399 591 420 607',
+'M325 219 C342 269 349 317 362 356 C375 404 392 458 419 507 C444 548 454 569 484 586 Q499 598 485 607',
+'M333 251 C349 334 365 427 388 486 C411 545 438 576 459 588',
+'M285 276 C281 344 260 396 235 437 C208 487 183 517 151 537 C114 564 97 548 81 541',
+'M302 291 C286 367 287 438 273 489 C261 548 250 582 248 609',
+'M310 269 C321 337 319 388 328 454 C337 520 350 582 363 615',
+'M318 286 C331 358 337 419 351 481 Q368 549 396 593',
+'M248 268 C225 333 194 390 156 428 C128 455 105 459 82 451 Q68 442 51 448',
+'M261 307 C248 376 217 445 184 479 C155 512 123 531 104 528',
+'M280 366 C261 443 242 510 210 561 Q189 591 181 610',
+'M299 370 C297 456 298 530 304 581 L307 626',
+'M307 402 C315 470 307 532 322 591 L333 631',
+'M331 389 C338 463 351 539 367 590 Q376 614 388 621',
+'M348 377 C363 460 397 554 440 583 Q466 601 478 597'
+].forEach((d,i)=>line(d,2,i<10?1.02:.6));
+// Overshooting seam strokes and a scalloped, crossed train hem.
+[
+'M90 446 Q68 431 52 444 L53 475 Q69 486 92 480',
+'M132 422 Q107 425 91 435 L88 468 Q99 471 112 462',
+'M54 451 L26 455 Q16 462 27 478 L58 506 Q73 513 80 506',
+'M47 483 Q27 484 15 493 L48 518 Q75 535 109 535',
+'M27 503 Q12 496 4 500 L35 526 Q73 550 100 548',
+'M60 531 Q65 554 88 555 L103 543 Q119 552 115 570 Q134 578 152 566',
+'M103 559 Q100 576 119 584 L147 581 Q155 602 172 603 L187 587',
+'M148 581 Q158 598 181 600 Q187 617 208 616 L224 603 Q243 622 265 617',
+'M201 604 Q197 621 222 622 L257 623 L276 611 Q285 626 307 626 L321 617',
+'M256 611 L259 628 L282 631 Q292 621 312 624 Q329 638 351 631 L365 620',
+'M307 581 Q297 553 289 553 L286 595 L274 610 L277 626',
+'M325 589 Q324 566 338 570 L348 600 L351 626 Q367 638 389 628 L402 616',
+'M353 615 Q371 608 382 611 Q387 633 409 624 L424 618 Q438 628 451 615',
+'M395 599 Q409 584 415 594 L430 617 Q449 623 463 611 L468 600 Q486 614 493 600 L486 586',
+'M53 475 L17 466 M91 484 L44 489 M112 537 L78 551 M159 576 L161 608',
+'M211 561 L203 622 M244 549 L235 626 M287 573 L283 640 M328 568 L342 642',
+'M367 590 L382 642 M424 595 L445 629 M465 598 L501 613',
+'M90 503 C152 504 211 410 236 347 M152 557 C213 537 255 425 270 356',
+'M31 486 Q65 476 105 470 M57 517 Q96 523 145 506 M134 572 Q163 558 188 543',
+'M255 638 Q303 639 357 643 M388 631 Q435 635 478 620'
+].forEach((d,i)=>line(d,3,i<14?.87:.5));
+// Folded tulle crossing the godets, with broken pencil overshoots.
+[
+'M254 238 C255 292 241 345 214 382 C191 414 171 439 131 447 Q113 447 121 461 C127 474 160 461 181 442',
+'M284 263 C272 337 247 379 228 409 C200 453 176 478 150 487 Q120 499 110 516 L127 524',
+'M280 310 C268 374 248 423 217 465 C193 498 179 531 145 550 Q126 562 128 575 L150 581',
+'M292 344 C273 433 251 477 222 518 C204 549 191 573 169 580 Q160 590 174 598 L192 598',
+'M302 378 C284 449 278 497 261 542 Q249 564 247 587 L257 610 L246 623',
+'M308 416 C298 474 302 520 293 553 Q283 573 290 598 L308 613 L302 633',
+'M321 327 C334 380 328 419 342 456 Q350 487 347 514 L356 546 C365 577 379 589 389 607 L384 623',
+'M337 304 C343 365 366 409 367 454 Q372 478 389 504 L393 527 Q408 555 424 563 L440 594',
+'M352 339 C371 421 393 477 426 526 Q443 551 456 565 Q471 578 469 588 L490 597',
+'M75 448 L55 438 Q45 447 48 462 L34 470 Q44 486 70 490 L92 481',
+'M38 478 L19 482 L34 501 L59 500 L75 522 L95 529 L102 553',
+'M111 527 Q87 535 78 526 L63 534 Q76 557 101 558 L123 574',
+'M149 563 L139 581 L160 588 L165 607 L190 614 L207 606',
+'M214 606 L235 596 L247 608 L253 630 L279 633 M304 619 L324 635 L352 630',
+'M389 612 L405 601 L423 618 L445 612 L461 600 L480 604',
+'M251 260 Q248 283 243 309 M285 286 L278 322 M303 336 L302 377 M326 371 L332 419',
+'M233 442 L226 463 M199 505 L191 527 M344 493 L348 521 M375 550 L381 569'
+].forEach((d,i)=>line(d,3,i<9?.67:.75));
+// Second mannequin, slightly behind the first.
+[
+'M493 24 Q505 18 520 21 L519 38 L507 46 L496 44 Z',
+'M498 44 L499 60 Q492 68 482 72 L472 77 M517 41 Q518 57 528 66 L544 72',
+'M500 53 L496 72 M517 52 L521 68',
+'M480 73 Q465 74 465 89 L464 117 Q462 136 467 152 L460 182 L453 218 L446 245 Q441 255 445 268 L450 273 L457 261',
+'M469 87 Q471 106 472 123 L474 146 Q473 161 467 180 L461 214 L452 248 L451 264',
+'M543 72 Q555 73 558 86 L559 120 L567 155 Q573 177 578 205 L582 236 L588 255 L585 272 L579 282 L574 271 L574 252',
+'M544 88 L547 126 Q550 142 555 161 L564 190 L569 215 L577 251 M579 254 L581 271 M583 257 L584 266',
+'M474 77 Q491 74 504 76 L542 74 M503 48 L508 71'
+].forEach(d=>line(d,0,.85,1));
+[
+'M475 82 Q476 105 484 113 Q491 126 496 116 M506 113 Q514 131 525 119 L539 105',
+'M472 105 Q481 125 481 144 Q481 159 476 174 L470 200 Q466 216 468 239',
+'M540 104 Q534 126 527 145 Q523 160 531 177 Q543 198 548 224',
+'M502 76 Q494 111 500 147 L500 181 L503 226',
+'M480 178 Q492 193 502 227 M475 188 Q488 201 503 229 M472 201 Q482 215 503 229',
+'M531 175 Q520 189 505 228 M538 187 Q518 201 505 229 M543 199 Q524 210 505 230',
+'M469 222 Q484 232 503 231 Q514 219 547 214',
+'M470 232 Q486 242 504 232 M474 246 Q488 245 504 233 M481 255 Q499 244 504 233',
+'M507 233 Q525 228 549 232 M507 234 Q526 238 549 244 M506 236 Q527 247 547 255',
+'M504 230 Q513 236 509 244 Q502 249 499 239 Z',
+'M504 240 Q494 260 490 289 M507 242 Q518 262 526 281',
+'M530 180 Q528 168 523 169 M479 109 L486 119'
+].forEach((d,i)=>line(d,1,i<4?.9:.65,1));
+[
+'M469 238 C471 277 473 316 482 349 Q485 380 480 412 C478 458 467 507 453 534 Q440 543 416 543',
+'M548 225 C555 264 543 308 542 346 C539 390 544 446 550 491 Q554 526 574 548 L579 559',
+'M504 240 C502 281 501 322 504 361 Q509 407 505 451 C502 488 503 531 499 555',
+'M493 258 Q484 307 488 345 C494 394 489 443 483 478 Q475 526 464 548',
+'M515 255 Q531 298 524 332 C516 373 527 416 527 451 Q523 516 532 560',
+'M506 289 Q519 324 518 355 L511 391 Q509 417 514 429 L522 426',
+'M483 349 Q497 370 492 401 L485 432 M535 319 Q524 358 527 391 L536 410',
+'M453 260 C435 329 417 400 391 456 L380 482 Q408 513 424 535',
+'M449 281 C433 362 434 423 418 471 L409 505 Q431 533 465 536',
+'M470 272 C461 351 460 427 454 475 Q450 509 440 533',
+'M540 302 C539 370 537 429 542 481 L546 552',
+'M493 386 C491 446 489 492 480 530 Q470 547 477 555',
+'M507 438 C508 475 500 507 508 537 L512 563',
+'M420 535 Q440 529 458 532 L453 545 Q466 557 480 550 L488 559 L511 556 Q519 565 537 559 L545 564 L573 561 L579 553',
+'M410 540 L433 551 L471 557 M478 545 L478 568 M503 542 L500 573 M530 535 L537 574 M549 538 L580 572',
+'M430 551 Q475 566 512 567 L576 569'
+].forEach((d,i)=>line(d,i<13?2:3,i<5?.93:.56,1));
+// Finishing strokes: fine handwork, short bones, interrupted folds.
+for(let i=0;i<14;i++){let y=181+i*3.3;line(`M${292-i*.65} ${y} Q${305-i*.28} ${y-2} ${317-i*.27} ${y+7}`,4,.35);}
+for(let i=0;i<10;i++){let x=475+i*1.2,y=207+i*4.4;line(`M${x} ${y} Q${491+i*.3} ${226+i*1.2} 503 232`,4,.35,1);}
+const main=document.querySelector('main'), paper=document.getElementById('paper'), dust=document.getElementById('dust'), svg=document.getElementById('sketch'),card=document.getElementById('card');
+let W=0,H=0,S=1,OX=0,OY=0,DPR=1;
+function fit(){W=main.clientWidth;H=main.clientHeight;DPR=Math.min(devicePixelRatio||1,2);if(W<=650){S=(W-20)/600;OX=10;OY=29;card.style.left='34px';card.style.top=(OY+660*S)+'px';card.querySelector('h1').style.fontSize='64px';card.querySelector('p').style.fontSize='26px';card.style.width=(W-54)+'px';}else{S=Math.min(W/988,H/686);OX=(W-988*S)/2;OY=(H-686*S)/2;card.style.left=(OX+606*S)+'px';card.style.top=(OY+266*S)+'px';card.querySelector('h1').style.fontSize=(72*S)+'px';card.querySelector('p').style.fontSize=(32*S)+'px';card.style.width=(365*S)+'px';}svg.setAttribute('viewBox',`0 0 ${W} ${H}`);group.setAttribute('transform',`translate(${OX} ${OY}) scale(${S})`);paper.width=Math.round(W*DPR);paper.height=Math.round(H*DPR);dust.width=paper.width;dust.height=paper.height;paintGround();if(gl)gl.viewport(0,0,dust.width,dust.height);}
+function paintGround(){const ctx=paper.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#16120f';ctx.fillRect(0,0,W,H);let v=ctx.createRadialGradient(W*.42,H*.34,0,W*.45,H*.43,W*.75);v.addColorStop(0,'#211b15');v.addColorStop(.5,'#19150f');v.addColorStop(1,'#0e0c0a');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);ctx.save();ctx.scale(W/988,H/686);
+// Chocolate satin flowing under the train. Each broad fold has a dim edge and a dull ridge.
+ctx.save();ctx.beginPath();ctx.moveTo(-100,130);ctx.bezierCurveTo(10,270,170,330,310,420);ctx.bezierCurveTo(450,540,640,570,820,686);ctx.lineTo(-100,686);ctx.closePath();ctx.clip();
+for(let i=0;i<6;i++){const y=224+i*67;const grad=ctx.createLinearGradient(18,y-15,90,y+130);grad.addColorStop(0,'#070604');grad.addColorStop(.32,'#211d17');grad.addColorStop(.49,'#3b3328');grad.addColorStop(.57,'#29231b');grad.addColorStop(.78,'#120f0c');grad.addColorStop(1,'#080705');ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(-70,y-160);ctx.bezierCurveTo(40,y-14,53,y+24,188,y+79);ctx.bezierCurveTo(283,y+115,286,y+165,434,y+202);ctx.bezierCurveTo(540,y+228,578,y+263,720,y+352);ctx.lineTo(780,y+430);ctx.bezierCurveTo(490,y+280,361,y+233,210,y+175);ctx.bezierCurveTo(89,y+145,-32,y+48,-70,y+10);ctx.closePath();ctx.globalAlpha=.34;ctx.fill();ctx.strokeStyle='#b8a384';ctx.globalAlpha=.028;ctx.lineWidth=1.2;ctx.stroke();}
+ctx.restore();ctx.globalAlpha=1;
+// Paper/fabric grain, not an image texture.
+const grain=document.createElement('canvas');grain.width=256;grain.height=256;const gc=grain.getContext('2d'),pixels=gc.createImageData(256,256);for(let i=0;i<pixels.data.length;i+=4){const light=rand()>.46;pixels.data[i]=light?209:0;pixels.data[i+1]=light?178:0;pixels.data[i+2]=light?130:0;pixels.data[i+3]=light?Math.floor(rand()*9):Math.floor(rand()*18);}gc.putImageData(pixels,0,0);ctx.fillStyle=ctx.createPattern(grain,'repeat');ctx.fillRect(0,0,988,686);
+// Sharp dust and tiny irregular gold flakes, concentrated at the left selvage and floor.
+for(let i=0;i<1400;i++){const bottom=rand()>.54;let x=bottom?Math.pow(rand(),2)*780:Math.pow(rand(),3)*190,y=bottom?596+rand()*100:rand()*686;let r=rand();ctx.globalAlpha=.10+Math.pow(rand(),2)*.65;ctx.fillStyle=r>.92?'#eee0b4':'#c8a676';ctx.save();ctx.translate(x,y);ctx.rotate(rand()*6.28);ctx.fillRect(0,0,.35+Math.pow(r,3)*3,.4+rand()*2.3);ctx.restore();}ctx.globalAlpha=1;
+for(let i=0;i<48;i++){const bottom=rand()>.5,x=bottom?Math.pow(rand(),2)*620:Math.pow(rand(),3)*110,y=bottom?590+rand()*95:rand()*686,r=1.4+rand()*4.3;const b=ctx.createRadialGradient(x,y,0,x,y,r);b.addColorStop(0,'rgba(246,219,158,.29)');b.addColorStop(.25,'rgba(211,173,105,.15)');b.addColorStop(1,'rgba(211,173,105,0)');ctx.fillStyle=b;ctx.fillRect(x-r,y-r,r*2,r*2);}
+ctx.restore();}
+window.__boot={beforeContext:performance.now()};
+const gl=dust.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false});
+window.__boot.afterContext=performance.now();
+let uniforms,prog,count=0,drawTime=0,epoch=performance.now(),pointer=[-999,-999],replays=0,frameCount=0;
+let staticBuffer,headBuffer,headCount=0;
+const headData=new Float32Array(strokes.length*72*12);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sample(st,f){const idx=Math.max(0,Math.min(1,f))*(st.samples.length-1),k=Math.min(st.samples.length-2,Math.floor(idx)),u=idx-k,a=st.samples[k],b=st.samples[k+1];return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];}
+function bindPoints(buffer){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);[['aTarget',2,0],['aSource',2,2],['aGuide',2,4],['aMeta',4,6],['aStyle',2,10]].forEach(([name,size,offset])=>{const loc=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,48,offset*4);});}
+function streamHeads(t){headCount=0;if(t>10||reduced)return;for(const st of strokes){const progress=(t-st.start)/st.duration;if(progress<0||progress>1)continue;const f=1-Math.pow(1-progress,1.6),tip=sample(st,f);for(let j=0;j<72;j++){const r=st.headSeeds[j],trail=j<48;let at,size,alpha;
+if(trail){const tail=Math.pow(j/48,1.4)*Math.min(.28,32/st.length),f1=f-tail;if(f1<0)continue;at=sample(st,f1);const width=(.45+2.1*j/48);at[0]+=Math.sin(t*6+r*80)*width;at[1]+=Math.cos(t*4+r*73)*width;size=.7+r*1.5;alpha=(.95-j/90)*(.55+r*.45);}
+else{const phase=(t*(1.15+r*.4)+j*.618+st.start*.3)%1,e=1-Math.pow(1-phase,3),sx=(r*r*.08*W-OX)/S,sy=((.83+r*.17)*H-OY)/S;at=[sx+(tip[0]-sx)*e+Math.sin(phase*Math.PI)*Math.sin(r*23)*40,sy+(tip[1]-sy)*e-Math.sin(phase*Math.PI)*(90+r*90)];size=.8+r*1.7;alpha=.65*Math.pow(phase,.7);}
+const k=headCount++*12;headData.set([at[0],at[1],0,0,0,0,0,1,size,r,alpha,3],k);}}}
+for(const st of strokes)st.headSeeds=Array.from({length:72},()=>rand());
+if(gl){
+const vs=`precision highp float;
+attribute vec2 aTarget;attribute vec2 aSource;attribute vec2 aGuide;attribute vec4 aMeta;attribute vec2 aStyle;
+uniform vec2 uResolution;uniform vec2 uOffset;uniform vec2 uPointer;uniform float uScale;uniform float uDpr;uniform float uTime;uniform float uClock;uniform float uReduced;
+varying float vAlpha;varying float vSeed;varying float vKind;
+void main(){float seed=aMeta.w;float kind=aStyle.y;vec2 pos;float phase=1.;float scatter=smoothstep(57.,59.9,uTime)*(1.-uReduced);
+if(kind<.5){phase=clamp((uTime-aMeta.x+aMeta.y)/aMeta.y,0.,1.);vec2 source=(aSource*uResolution-uOffset)/uScale;float flight=smoothstep(0.,.72,phase);pos=mix(source,aGuide,flight);pos+=sin(flight*3.14159)*vec2(sin(seed*61.)*30.,-80.-seed*100.);pos=mix(pos,aTarget,smoothstep(.62,1.,phase));pos+=vec2(sin(uClock*.5+seed*60.),cos(uClock*.6+seed*90.))*.12*phase;
+vAlpha=aStyle.x*smoothstep(0.,.16,phase);pos+=vec2((190.+seed*650.)*scatter,-sin(seed*25.)*160.*scatter-scatter*75.);pos+=vec2(sin(scatter*7.+seed*40.),cos(scatter*5.+seed*20.))*scatter*23.;vAlpha*=1.-smoothstep(.65,1.,scatter);
+}else if(kind>2.5){pos=aTarget;vAlpha=aStyle.x;}else{pos=aTarget+vec2(sin(uClock*.15+seed*70.)*3.,cos(uClock*.13+seed*63.)*2.);vAlpha=aStyle.x*(.7+.3*sin(uClock*.7+seed*49.));}
+if(kind<.5){float dist=distance(pos,uPointer);pos+=normalize(pos-uPointer+vec2(.001))*(1.-smoothstep(0.,70.,dist))*7.*phase*(1.-uReduced);}
+float pulse=.72+.28*sin(seed*345.+uClock*(1.2+seed));float rare=pow(max(0.,sin(uClock*(.7+seed)+seed*125.)),22.);vAlpha*=kind>2.5?1.:pulse+rare*.7;
+vec2 pixel=(kind>.5&&kind<2.5)?pos/vec2(988.,686.)*uResolution:pos*uScale+uOffset;vec2 clip=pixel/uResolution*2.-1.;gl_Position=vec4(clip.x,-clip.y,0.,1.);gl_PointSize=max(1.,aMeta.z*uScale*uDpr*(1.+rare*.3+scatter*.15));vSeed=seed;vKind=kind;}`;
+const fs=`precision mediump float;varying float vAlpha;varying float vSeed;varying float vKind;void main(){vec2 q=gl_PointCoord*2.-1.;float r=length(q);if(r>1.)discard;float core=vKind>1.5&&vKind<2.5?pow(1.-r,1.5):(1.-smoothstep(vKind<.5?.4:.06,vKind<.5?1.:.83,r))*.9+exp(-r*r*7.)*.1;vec3 gold=mix(vec3(.72,.49,.24),vec3(1.,.89,.66),vSeed);gl_FragColor=vec4(gold,core*vAlpha);}`;
+function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
+prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+window.__boot.afterProgram=performance.now();
+const points=[],totalLength=strokes.reduce((a,st)=>a+st.length*st.weight,0),targetCount=24000;
+for(const st of strokes){const n=Math.max(12,Math.round(targetCount*st.length*st.weight/totalLength));for(let j=0;j<n;j++){const f=j/(n-1),at=sample(st,f),guide=sample(st,Math.max(0,f-Math.min(.25,28/st.length))),arrival=st.start+st.duration*(1-Math.pow(1-f,1/1.6)),bright=rand()<.45,r=rand();const size=bright?1.+r*.8:.28+r*.4,alpha=bright?.7+r*.3:.07+r*.16;points.push(at[0]+(rand()-.5)*1.15,at[1]+(rand()-.5)*1.1,Math.pow(rand(),2)*.08,.83+rand()*.17,guide[0],guide[1],arrival,.65+rand()*.2,size,rand(),alpha,0);}}
+for(let i=0;i<5000;i++){let floor=rand()>.42,x=floor?Math.pow(rand(),2)*790:Math.pow(rand(),3)*180,y=floor?570+rand()*130:rand()*686;const bokeh=i%160===0;points.push(x,y,0,0,0,0,0,1,bokeh?5+rand()*8:.4+rand()*1.5,rand(),bokeh?.02+rand()*.035:.015+rand()*.09,bokeh?2:1);}
+count=points.length/12;staticBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,staticBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(points),gl.STATIC_DRAW);headBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,headBuffer);gl.bufferData(gl.ARRAY_BUFFER,headData.byteLength,gl.DYNAMIC_DRAW);uniforms={};['uResolution','uOffset','uPointer','uScale','uDpr','uTime','uClock','uReduced'].forEach(n=>uniforms[n]=gl.getUniformLocation(prog,n));gl.enable(gl.BLEND);
+// RGB in the transparent canvas is premultiplied exactly once. The previous
+// SRC_ALPHA/ONE alpha channel plus non-premultiplied canvas hid the actual dust.
+gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+window.__boot.afterData=performance.now();
+}else{document.getElementById('fallback').style.display='block';for(const st of strokes)st.el.style.strokeOpacity=Number(st.el.style.strokeOpacity)/.12;}
+fit();window.__boot.afterGround=performance.now();window.addEventListener('resize',fit);
+function restart(){if(gl)gl.clear(gl.COLOR_BUFFER_BIT);epoch=performance.now();replays++;card.style.opacity=0;window.__silhouette.replays=replays;}
+document.getElementById('replay').addEventListener('click',restart);document.getElementById('replay-zone').addEventListener('click',restart);
+main.addEventListener('pointermove',e=>{const r=main.getBoundingClientRect();pointer=[(e.clientX-r.left-OX)/S,(e.clientY-r.top-OY)/S];});main.addEventListener('pointerleave',()=>pointer=[-999,-999]);
+window.__silhouette={renderer:gl?'WebGL':'line fallback',particleCount:count,strokeCount:strokes.length,replays:0,time:0,complete:false,firstVisibleDrawMs:null};
+function animate(now){const clock=(now-epoch)/1000;drawTime=reduced?12:clock%60;window.__silhouette.time=drawTime;window.__silhouette.complete=drawTime>10&&drawTime<57;const scatter=reduced?0:Math.max(0,Math.min(1,(drawTime-57)/2.2));for(const st of strokes){let p=Math.max(0,Math.min(1,(drawTime-st.start-(gl ? .08 : 0))/st.duration));p=1-Math.pow(1-p,1.6);if(p>0&&window.__silhouette.firstVisibleDrawMs===null)window.__silhouette.firstVisibleDrawMs=performance.now();st.el.style.strokeDashoffset=st.length*(1-p);st.el.style.opacity=Math.pow(1-scatter,3);}card.style.opacity=drawTime>9&&drawTime<58?1:0;
+if(gl&&(clock>.3||reduced)){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(uniforms.uResolution,W,H);gl.uniform2f(uniforms.uOffset,OX,OY);gl.uniform2f(uniforms.uPointer,pointer[0],pointer[1]);gl.uniform1f(uniforms.uScale,S);gl.uniform1f(uniforms.uDpr,DPR);gl.uniform1f(uniforms.uTime,drawTime);gl.uniform1f(uniforms.uClock,reduced?12:clock);gl.uniform1f(uniforms.uReduced,reduced?1:0);bindPoints(staticBuffer);gl.drawArrays(gl.POINTS,0,count);streamHeads(drawTime);if(headCount){gl.bindBuffer(gl.ARRAY_BUFFER,headBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,headData.subarray(0,headCount*12));bindPoints(headBuffer);gl.drawArrays(gl.POINTS,0,headCount);}window.__silhouette.streamParticleCount=headCount;}
+frameCount++;requestAnimationFrame(animate);}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

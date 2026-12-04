@@ -541,3 +541,25 @@ input[type="checkbox"] {
   }
   .studio[hidden] { transform: translateY(16px); }
 }
+
+/* The gallery supplies the title and directions in its own frame. */
+[data-gallery] header, [data-gallery] .hint { display: none; }
+[data-gallery] .bar { max-width: calc(100vw - 12px); }
+[data-gallery] .bar select { min-width: 0; }
+[data-gallery] .bar :is(button,select):active { opacity: .78; }
+@media (hover: hover) and (pointer: fine) {
+  [data-gallery] .bar :is(button,select):hover { outline: 1px solid var(--accent); }
+}
+[data-gallery] body { transition-duration: .18s; }
+[data-gallery] :is(body,.studio,.bar button,.chip,.swatch) { transition-timing-function: ease-out; }
+[data-gallery] .studio[hidden] { transition-duration: .13s; }
+@media (prefers-reduced-motion: reduce) {
+  [data-gallery] * { transition-duration: 0s !important; }
+}
+.gallery-tip {
+  position: fixed; z-index: 20; pointer-events: none; padding: .32rem .55rem; border-radius: .3rem;
+  background: var(--surface-strong); color: var(--fg); border: 1px solid var(--border);
+  font: 12px/1.35 -apple-system, sans-serif; opacity: 0; transform: scale(.97);
+  transform-origin: bottom center; transition: opacity 90ms ease-out, transform 90ms ease-out;
+}
+.gallery-tip.shown { opacity: 1; transform: scale(1); transition-duration: 150ms; }

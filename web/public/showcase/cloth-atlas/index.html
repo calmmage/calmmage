@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloth Atlas · Calmmage</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0b0d12; color: #e2e8f0; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif; overflow: hidden; }
+    .wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; gap: 12px; }
+    .stage { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .stage img { max-height: calc(100% - 28px); max-width: 82%; object-fit: contain; border-radius: 14px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5); }
+    .caption { font-size: 12px; color: #94a3b8; text-align: center; }
+    .caption strong { color: #f8fafc; font-weight: 600; }
+    .strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 100%; }
+    .strip button {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font: 500 11px/1 inherit;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .strip button:hover { border-color: rgba(125, 211, 252, 0.6); color: #f8fafc; }
+    .strip button[aria-pressed="true"] { background: #7dd3fc; border-color: #7dd3fc; color: #050a14; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stage">
+      <img id="img" src="assets/crosswind.webp" alt="Crosswind emblem study" />
+      <div class="caption"><strong id="title">Crosswind</strong> · <span id="note">Forked citron bunting bent by a traveling wave</span></div>
+    </div>
+    <div id="strip" class="strip" role="group" aria-label="Emblem studies"></div>
+  </div>
+  <script>
+    const STUDIES = [
+      { id: "crosswind", title: "Crosswind", file: "assets/crosswind.webp", note: "Forked citron bunting bent by a traveling wave" },
+      { id: "vesper", title: "Vesper", file: "assets/vesper.webp", note: "Simulated satin shading down an asymmetric copper cowl" },
+      { id: "nocturne", title: "Night Lining", file: "assets/nocturne.webp", note: "Sleeves spread into moth wings with embroidered eyespots" },
+      { id: "argent", title: "Argent", file: "assets/argent.webp", note: "One twisted silver strip carrying reflections around the hood" },
+      { id: "shutter-coat", title: "Shutter Coat", file: "assets/shutter-coat.webp", note: "Fifteen two-sided louvers turning over brass crossbars" },
+      { id: "guild-of-air", title: "Guild of Air", file: "assets/guild-of-air.svg", note: "One-ink shield with gusting carved mantle gaps" },
+      { id: "selvedge", title: "Selvedge", file: "assets/selvedge.svg", note: "Ribbon lettering turning edge-on between lowercase cm" },
+      { id: "wickkeeper", title: "Wickkeeper", file: "assets/wickkeeper.webp", note: "Pixel cels lifting the rear hem with a swinging lantern" },
+    ];
+    const img = document.getElementById("img");
+    const title = document.getElementById("title");
+    const note = document.getElementById("note");
+    const strip = document.getElementById("strip");
+    let current = 0;
+
+    function select(idx) {
+      current = idx;
+      const s = STUDIES[idx];
+      img.src = s.file;
+      img.alt = s.title;
+      title.textContent = s.title;
+      note.textContent = s.note;
+      strip.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+    }
+
+    STUDIES.forEach((s, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = s.title;
+      btn.addEventListener("click", () => select(i));
+      btn.addEventListener("mouseenter", () => select(i));
+      strip.appendChild(btn);
+    });
+    select(0);
+  </script>
+</body>
+</html>

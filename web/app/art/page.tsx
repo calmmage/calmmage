@@ -1,116 +1,102 @@
 "use client"
 
-import {useState} from "react"
+import {useEffect, useState} from "react"
+import {ChevronLeft, ChevronRight} from "lucide-react"
 import {Navigation} from "@/components/navigation"
+import {PageWhy} from "@/components/page-why"
 import {SiteFooter} from "@/components/site-footer"
+import {ArtCard} from "@/components/art/art-card"
+import {ArtModal} from "@/components/art/art-modal"
+import {defaults, type ArtSettings} from "@/components/art/art-media"
+import {ART_CATEGORIES, ART_PIECES, type ArtCategory, type ArtPiece} from "@/components/art/catalog"
+import {logEvent} from "@/lib/log/client"
+import "./art.css"
 
-const particleSimulations = [
-  {title: "Interactive Particle Field", src: "/particles/index.html"},
-  {title: "Heart", src: "/showcase/demo6-heart/index.html"},
-  {title: "Square", src: "/showcase/demo5-square/index.html"},
-  {title: "Fast Circle", src: "/showcase/demo1-fast-circle/index.html"},
-  {title: "Slow Circle", src: "/showcase/demo2-slow-circle/index.html"},
-  {title: "Lemniscate", src: "/showcase/demo3-lemniscate/index.html"},
-  {title: "Tube", src: "/showcase/demo4-tube/index.html"},
+const featured = ART_PIECES.filter(p => p.featured)
+const collections = ART_CATEGORIES.filter(c => c.id !== "all")
+  .flatMap(c => {
+    const items = ART_PIECES.filter(p => p.category === c.id)
+    return Array.from({length: Math.ceil(items.length / 3)}, (_, i) => ({
+      name: c.label, category: c.id, items: items.slice(i * 3, i * 3 + 3),
+    }))
+  })
+const pages = [
+  {name: "Featured", category: "all", items: featured},
+  ...collections.map(g => ({...g, items: g.items.filter(p => !p.featured)})).filter(g => g.items.length),
 ]
 
 export default function ArtPage() {
-  const [selectedDemo, setSelectedDemo] = useState<string | null>(null)
+  const [category, setCategory] = useState<ArtCategory>("all")
+  const [page, setPage] = useState(0)
+  const [piece, setPiece] = useState<ArtPiece | null>(null)
+  const [hovered, setHovered] = useState<string | null>(null)
+  const [settings, setSettings] = useState<ArtSettings>(defaults)
+  const spreads = category === "all" ? pages : collections.filter(g => g.category === category)
+  const spread = spreads[page] ?? spreads[0]
 
-  return (
-    <main className="min-h-screen bg-background">
-      <Navigation/>
-      <div className="flex flex-col gap-6 px-6 pb-24 pt-24 md:flex-row md:pt-28">
-        {/* Sidebar */}
-        <aside className="order-last w-full flex-shrink-0 md:order-first md:w-64">
-          <div className="sticky top-24 space-y-2">
-            <a href="/showcase/cloth/index.html" data-tip="A cloth simulated live, full screen: drag the fabric, or cut a seam" className="block rounded-lg border border-border/60 bg-card/40 px-4 py-3 font-semibold text-foreground transition hover:border-primary/60 hover:bg-card/70">
-              The mantle ↗
-            </a>
-            <button
-              onClick={() => setSelectedDemo(null)}
-              data-tip={`All ${particleSimulations.length} side by side`}
-              className="w-full rounded-lg border border-border/60 bg-card/40 px-4 py-3 text-left font-semibold text-foreground transition hover:border-primary/60 hover:bg-card/70"
-            >
-              Particle Simulations
-            </button>
-            <div className="space-y-1 pl-4">
-              {particleSimulations.map((demo) => (
-                <button
-                  key={demo.title}
-                  onClick={() => setSelectedDemo(demo.title)}
-                  data-tip={`${demo.title}, large`}
-                  className={`w-full rounded-md px-3 py-2 text-left text-sm transition ${
-                    selectedDemo === demo.title
-                      ? "bg-primary/20 text-primary font-medium"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                  }`}
-                >
-                  {demo.title}
-                </button>
-              ))}
-            </div>
-          </div>
-        </aside>
+  useEffect(() => {
+    function readAddress() {
+      const target = ART_PIECES.find(p => p.id === window.location.hash.slice(1))
+      setHovered(null)
+      setPiece(target ?? null)
+      if (target) {
+        setCategory("all")
+        setPage(pages.findIndex(g => g.items.includes(target)))
+      }
+    }
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("art-settings") ?? "null")
+      if (saved && ["heart","lemniscate"].includes(saved.shape) &&
+          ["blueprint","circuit","radar","oscilloscope","vector"].includes(saved.bg) &&
+          Number.isInteger(saved.variant) && saved.variant >= 0 && saved.variant < 4) setSettings(saved)
+    } catch {}
+    readAddress()
+    window.addEventListener("popstate", readAddress)
+    window.addEventListener("hashchange", readAddress)
+    return () => {window.removeEventListener("popstate", readAddress); window.removeEventListener("hashchange", readAddress)}
+  }, [])
 
-        {/* Main Content */}
-        <div className="flex-1">
-          <header className="mb-8 text-center">
-            {/* tooltips-hover: the line under the title → its tooltip */}
-            <h1 className="mx-auto w-max text-4xl font-bold text-foreground md:text-5xl" data-tip="Interactive motion experiments. Click any simulation to explore">
-              Art
-            </h1>
-            {/* phones: the list sits below the demos, so the one piece only it links to is here too */}
-            <a href="/showcase/cloth/index.html" data-tip="A cloth simulated live, full screen: drag the fabric, or cut a seam" className="mt-4 inline-flex h-11 items-center rounded-lg border border-border/60 bg-card/40 px-4 font-semibold text-foreground hover:border-primary/60 md:hidden">
-              The mantle ↗
-            </a>
-          </header>
+  function open(p: ArtPiece) {
+    window.history.pushState({...window.history.state, artOpened: true}, "", "#" + p.id)
+    setHovered(null)
+    setPiece(p)
+    logEvent("demo", {what: p.title, why: "stage opened"})
+  }
+  function close() {
+    setPiece(null)
+    if (window.history.state?.artOpened) window.history.back()
+    else window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search)
+    logEvent("demo", {what: piece?.title, why: "returned to gallery"})
+  }
+  function change(next: ArtSettings) {
+    setSettings(next)
+    try { sessionStorage.setItem("art-settings", JSON.stringify(next)) } catch {}
+    logEvent("pick", {what: piece?.title ?? hovered ?? "Art", why: `${next.shape} · ${next.bg} · design ${next.variant + 1}`})
+  }
 
-          {selectedDemo === null ? (
-            // Grid view - all demos
-            <div className="grid gap-6 md:grid-cols-2">
-              {particleSimulations.map((demo) => (
-                <div
-                  key={demo.title}
-                  className="lift rounded-lg border border-border/60 bg-card/40 p-4 backdrop-blur hover:bg-card/70"
-                >
-                  <button
-                    onClick={() => setSelectedDemo(demo.title)}
-                    data-tip="Open it large"
-                    className="mb-3 text-lg font-semibold text-foreground hover:text-primary transition-colors"
-                  >
-                    {demo.title}
-                  </button>
-                  <div className="overflow-hidden rounded-md border border-border/60 bg-background/60 aspect-square">
-                    <iframe
-                      title={demo.title}
-                      src={demo.src}
-                      loading="lazy"
-                      scrolling="no"
-                      className="h-full w-full border-0"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            // Single demo view
-            <div className="rounded-lg border border-border/60 bg-card/40 p-6 backdrop-blur">
-              <h2 className="mb-6 text-2xl font-semibold text-foreground">{selectedDemo}</h2>
-              <div className="overflow-hidden rounded-md border border-border/60 bg-background/60">
-                <iframe
-                  title={selectedDemo}
-                  src={particleSimulations.find((d) => d.title === selectedDemo)?.src}
-                  loading="lazy"
-                  scrolling="no"
-                  className="h-[600px] w-full border-0 md:h-[700px]"
-                />
-              </div>
-            </div>
-          )}
+  return <main className="min-h-screen bg-background"><Navigation/>
+    <div className="art-gallery">
+      <header className="art-heading"><h1>Art</h1><PageWhy page="art"/></header>
+      <nav className="art-tabs" aria-label="Art collections">
+        {ART_CATEGORIES.map(c => <button key={c.id} aria-pressed={c.id === category}
+          data-tip={c.id === "all" ? `Browse all ${ART_PIECES.length} pieces` : `Browse ${c.label.toLowerCase()}`}
+          onClick={() => {setCategory(c.id); setPage(0); setHovered(null)}}>{c.id === "studies" ? "Studies" : c.id === "worlds" ? "Worlds" : c.label}</button>)}
+      </nav>
+      <section aria-label={spread.name} className="art-collection">
+        <header className="art-collection-head"><h2>{spread.name}</h2>
+          {spreads.length > 1 && <div className="art-pager">
+            <button aria-label="Previous pieces" disabled={page === 0} data-tip="Previous pieces" onClick={() => setPage(page - 1)}><ChevronLeft size={16}/></button>
+            <span aria-live="polite">{page + 1} / {spreads.length}</span>
+            <button aria-label="Next pieces" disabled={page + 1 >= spreads.length} data-tip="Next pieces" onClick={() => setPage(page + 1)}><ChevronRight size={16}/></button>
+          </div>}
+        </header>
+        <div className="art-grid" data-count={spread.items.length}>
+          {spread.items.map(p => <ArtCard key={p.id} piece={p} live={!piece && hovered === p.id}
+            inStage={piece?.id === p.id} hover={setHovered} open={open} settings={settings} change={change}/>)}
         </div>
-      </div>
-      <SiteFooter />
-    </main>
-  )
+      </section>
+      <details className="art-links"><summary data-tip="Site navigation and social links">Site links</summary><SiteFooter/></details>
+    </div>
+    {piece && <ArtModal piece={piece} settings={settings} change={change} close={close}/>}
+  </main>
 }

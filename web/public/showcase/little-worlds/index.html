@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Little Worlds · Calmmage</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1117; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; outline: none; }
+    .bar {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 20, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      color: #e2e8f0;
+      font-size: 11px;
+      pointer-events: auto;
+      white-space: nowrap;
+      max-width: calc(100vw - 20px);
+    }
+    .bar[hidden] { display: none; }
+    .bar button {
+      border: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font: 500 11px/1 inherit;
+      cursor: pointer;
+    }
+    .bar button:hover { background: rgba(255, 255, 255, 0.24); }
+  </style>
+</head>
+<body>
+  <canvas id="c" tabindex="0"></canvas>
+  <div id="bar" class="bar">
+    <span id="hint">Tap or use arrow keys</span>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <script type="module">
+    import { worldsA } from './worlds-a.js';
+    import { worldsB } from './worlds-b.js';
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('world') || 'orrery';
+    const embed = params.get('embed') === '1';
+    const all = [...worldsA, ...worldsB];
+    const world = all.find((w) => w.id === id) || all[0];
+
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const bar = document.getElementById('bar');
+    const hint = document.getElementById('hint');
+    const resetBtn = document.getElementById('reset');
+
+    if (embed) bar.hidden = true;
+    document.body.style.background = world.palette?.bg || '#0d1117';
+    hint.textContent = world.instructions || world.subtitle || world.title;
+
+    let instance = null;
+    const noop = () => {};
+
+    function mount() {
+      instance = world.create({
+        complete: (res) => {
+          hint.textContent = res?.title ? `${res.title} · click Reset` : 'Complete';
+        },
+        announce: (txt) => {
+          if (txt) hint.textContent = String(txt);
+        },
+        sound: noop,
+      });
+      // Kickstart sand pouring gently in preview/demo mode when ?demo=1
+      if (params.get('demo') === '1' && world.id === 'sand') {
+        instance.input('Space');
+        setTimeout(() => { instance.input('ArrowRight'); instance.input('Space'); }, 650);
+        setTimeout(() => { instance.input('ArrowRight'); instance.input('Space'); }, 1300);
+      }
+      if (params.get('demo') === '1' && world.id === 'orrery') {
+        setTimeout(() => instance.input('ArrowRight'), 500);
+        setTimeout(() => instance.input('ArrowDown'), 1100);
+        setTimeout(() => instance.input('ArrowLeft'), 1700);
+      }
+      if (params.get('demo') === '1' && world.id === 'tide') {
+        setTimeout(() => instance.input('ArrowUp'), 450);
+        setTimeout(() => instance.input('ArrowUp'), 900);
+        setTimeout(() => instance.input('ArrowRight'), 1350);
+        setTimeout(() => instance.input('ArrowDown'), 1800);
+      }
+      if (params.get('demo') === '1' && world.id === 'smoke') {
+        setTimeout(() => instance.pointer?.(width * 0.65, height * 0.35, width, height), 400);
+        setTimeout(() => instance.pointer?.(width * 0.35, height * 0.62, width, height), 1200);
+      }
+    }
+
+    let width = 1, height = 1;
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    mount();
+    window.addEventListener('resize', resize);
+    resetBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mount();
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      canvas.focus({ preventScroll: true });
+      const rect = canvas.getBoundingClientRect();
+      instance?.pointer?.(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const k = e.key === ' ' ? 'Space' : e.key;
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space', 'Enter'].includes(k)) {
+        e.preventDefault();
+        instance?.input?.(k);
+      }
+    });
+
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      instance?.draw?.(ctx, width, height, now / 1000, dt);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
