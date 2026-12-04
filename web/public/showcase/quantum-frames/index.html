@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2D Frames · Quantum RGB</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: #070a10; color: #dbe7f5; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; image-rendering: pixelated; }
+    canvas:active { cursor: grabbing; }
+    .hud {
+      position: fixed; left: 10px; right: 10px; bottom: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      pointer-events: none;
+    }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      background: rgba(10, 15, 24, 0.84); border: 1px solid rgba(118, 169, 250, 0.28);
+      border-radius: 7px; backdrop-filter: blur(8px); pointer-events: auto;
+    }
+    button {
+      border: 0; background: transparent; color: #9cb4cf; padding: 4px 8px;
+      border-radius: 5px; font: inherit; cursor: pointer; transition: background .15s, color .15s;
+    }
+    button:hover { color: #eaf4ff; background: rgba(118, 169, 250, 0.14); }
+    button[aria-pressed="true"] { color: #76a9fa; background: rgba(118, 169, 250, 0.2); }
+    .readout {
+      margin-left: auto; padding: 5px 9px; border-radius: 7px;
+      background: rgba(10, 15, 24, 0.84); border: 1px solid rgba(118, 169, 250, 0.22);
+      color: #8ea9c9; font-size: 11px; white-space: nowrap;
+    }
+    @media (max-width: 520px) { .readout { display: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="hud">
+    <div class="bar" id="bar" role="group" aria-label="Quantum raster dataset"></div>
+    <div class="readout" id="readout">ibm_fez · 10M bits · drag to pan · scroll to zoom</div>
+  </div>
+  <script>
+    const SETS = [
+      { id: "10m-3b", label: "10M · 3-bit", file: "rasters/ibm-ten-million-rgb-3bits.png", info: "10,000,008 bits · 3b/ch" },
+      { id: "10m-tr", label: "10M · Triplets", file: "rasters/ibm-ten-million-rgb-triplets.png", info: "10,000,008 bits · RGB triplets" },
+      { id: "1m-3b", label: "1M · 3-bit", file: "rasters/ibm-million-rgb-3bits.png", info: "1,000,008 bits · 3b/ch" },
+      { id: "450k-3b", label: "450k · 3-bit", file: "rasters/ibm-new-rgb-3bits.png", info: "450,000 bits · 3b/ch" },
+    ];
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+    const bar = document.getElementById("bar");
+    const readout = document.getElementById("readout");
+    const imgs = new Map();
+    let active = 0, zoom = 2.6, ox = 0, oy = 0, drag = null, pointer = null;
+    let w = 1, h = 1, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    SETS.forEach((s, i) => {
+      const img = new Image();
+      img.src = s.file;
+      imgs.set(s.id, img);
+      const b = document.createElement("button");
+      b.textContent = s.label;
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.onclick = () => {
+        active = i;
+        ox = 0; oy = 0;
+        [...bar.children].forEach((el, idx) => el.setAttribute("aria-pressed", String(idx === i)));
+        readout.textContent = `ibm_fez · ${s.info}`;
+      };
+      bar.appendChild(b);
+    });
+
+    canvas.addEventListener("pointerdown", e => {
+      drag = { x: e.clientX, y: e.clientY, ox, oy };
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", e => {
+      pointer = { x: e.clientX, y: e.clientY };
+      if (!drag) return;
+      ox = drag.ox + (e.clientX - drag.x);
+      oy = drag.oy + (e.clientY - drag.y);
+    });
+    canvas.addEventListener("pointerup", () => { drag = null; });
+    canvas.addEventListener("pointerleave", () => { drag = null; pointer = null; });
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      zoom = Math.max(1.2, Math.min(18, zoom * (e.deltaY < 0 ? 1.15 : 0.87)));
+    }, { passive: false });
+
+    function draw(now) {
+      const t = now * 0.001;
+      ctx.fillStyle = "#070a10";
+      ctx.fillRect(0, 0, w, h);
+
+      const s = SETS[active];
+      const img = imgs.get(s.id);
+      if (img && img.complete && img.naturalWidth) {
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        const base = Math.max(w / iw, h / ih);
+        const scale = base * (zoom * 0.45);
+        const dw = iw * scale, dh = ih * scale;
+        const driftX = drag ? 0 : Math.sin(t * 0.28) * Math.min(36, (dw - w) * 0.25);
+        const driftY = drag ? 0 : Math.cos(t * 0.21) * Math.min(28, (dh - h) * 0.25);
+        const x = (w - dw) * 0.5 + ox + driftX;
+        const y = (h - dh) * 0.5 + oy + driftY;
+
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, x, y, dw, dh);
+
+        // Subtle animated quantum scanline
+        const scanY = ((t * 54) % (h + 80)) - 40;
+        const grad = ctx.createLinearGradient(0, scanY - 36, 0, scanY + 36);
+        grad.addColorStop(0, "rgba(118, 169, 250, 0)");
+        grad.addColorStop(0.5, "rgba(118, 169, 250, 0.22)");
+        grad.addColorStop(1, "rgba(118, 169, 250, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, scanY - 36, w, 72);
+
+        if (pointer) {
+          const px = Math.floor((pointer.x - x) / scale);
+          const py = Math.floor((pointer.y - y) / scale);
+          if (px >= 0 && px < iw && py >= 0 && py < ih) {
+            ctx.strokeStyle = "rgba(118, 169, 250, 0.7)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x + px * scale, y + py * scale, Math.max(4, scale), Math.max(4, scale));
+            const bit = (py * iw + px) * 9;
+            readout.textContent = `ibm_fez · (${px}, ${py}) · bit #${bit.toLocaleString()}`;
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wind Grass</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: #050b09; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script>
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+    let w = 1, h = 1, dpr = 1;
+    let blades = [];
+    const pointer = { x: -999, y: -999, vx: 0, vy: 0, active: false };
+    const gusts = [];
+
+    function seedBlades() {
+      blades = [];
+      const rows = 26;
+      const cols = Math.max(48, Math.min(86, Math.round(w / 10)));
+      for (let r = 0; r < rows; r++) {
+        const depth = r / (rows - 1); // 0 = horizon, 1 = foreground
+        const persp = 0.28 + Math.pow(depth, 1.55) * 0.72;
+        const baseY = h * (0.28 + Math.pow(depth, 1.38) * 0.76);
+        for (let c = 0; c < cols; c++) {
+          const jitter = Math.sin(r * 73.1 + c * 19.7) * 0.45;
+          const u = (c + 0.5 + jitter) / cols;
+          const baseX = (u - 0.5) * w * (1.06 + depth * 0.14) + w * 0.5;
+          const len = (24 + (Math.sin(r * 13.3 + c * 41.2) * 0.5 + 0.5) * 34) * persp * (h / 420);
+          const phase = r * 0.24 + c * 0.11 + Math.sin(r * 7 + c * 3) * 0.6;
+          const hue = 132 + Math.sin(r * 5.2 + c * 2.1) * 18 + depth * 12;
+          const light = 22 + depth * 36 + (Math.cos(r * 3 + c * 11) * 0.5 + 0.5) * 12;
+          blades.push({ baseX, baseY, len, depth, persp, phase, hue, light, sway: 0, vSway: 0 });
+        }
+      }
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedBlades();
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    canvas.addEventListener("pointermove", e => {
+      pointer.vx = (e.clientX - pointer.x) * 0.35;
+      pointer.vy = (e.clientY - pointer.y) * 0.35;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+    });
+    canvas.addEventListener("pointerleave", () => { pointer.active = false; });
+    canvas.addEventListener("pointerdown", e => {
+      gusts.push({ x: e.clientX, y: e.clientY, born: performance.now() * 0.001 });
+    });
+
+    function frame(now) {
+      const t = now * 0.001;
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, "#050a10");
+      sky.addColorStop(0.32, "#071514");
+      sky.addColorStop(1, "#040d09");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Soft nocturnal horizon glow
+      const glow = ctx.createRadialGradient(w * 0.5, h * 0.24, 8, w * 0.5, h * 0.24, w * 0.55);
+      glow.addColorStop(0, "rgba(74, 222, 165, 0.14)");
+      glow.addColorStop(1, "rgba(5, 11, 9, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      while (gusts.length && t - gusts[0].born > 2.6) gusts.shift();
+
+      ctx.lineCap = "round";
+      for (let i = 0; i < blades.length; i++) {
+        const b = blades[i];
+        const wave = Math.sin(t * 1.85 - b.baseX * 0.0085 + b.depth * 2.4) * 0.55
+          + Math.sin(t * 3.1 - b.baseX * 0.017 + b.phase) * 0.25
+          + 0.28;
+
+        let target = wave * b.len * 0.55;
+
+        if (pointer.active) {
+          const dx = b.baseX - pointer.x;
+          const dy = (b.baseY - b.len * 0.5) - pointer.y;
+          const d2 = dx * dx + dy * dy;
+          const r = 115 * b.persp;
+          if (d2 < r * r) {
+            const k = 1 - Math.sqrt(d2) / r;
+            target += (dx >= 0 ? 1 : -1) * k * k * b.len * 1.15 + pointer.vx * k * 0.9;
+          }
+        }
+
+        for (let g = 0; g < gusts.length; g++) {
+          const gt = t - gusts[g].born;
+          const rad = gt * 320;
+          const dx = b.baseX - gusts[g].x;
+          const dy = b.baseY - gusts[g].y;
+          const dist = Math.hypot(dx, dy);
+          const ring = Math.exp(-Math.pow((dist - rad) / 48, 2));
+          target += ring * (dx >= 0 ? 1 : -1) * b.len * 0.9 * (1 - gt / 2.6);
+        }
+
+        b.vSway = (b.vSway + (target - b.sway) * 0.14) * 0.78;
+        b.sway += b.vSway;
+
+        const tipX = b.baseX + b.sway;
+        const bend = Math.min(b.len * 0.55, Math.abs(b.sway) * 0.35);
+        const tipY = b.baseY - b.len + bend;
+        const ctrlX = b.baseX + b.sway * 0.35;
+        const ctrlY = b.baseY - b.len * 0.55;
+
+        const shimmer = Math.max(0, wave) * 14;
+        ctx.strokeStyle = `hsla(${b.hue}, 78%, ${Math.min(76, b.light + shimmer)}%, ${0.32 + b.depth * 0.58})`;
+        ctx.lineWidth = 0.8 + b.persp * 1.5;
+        ctx.beginPath();
+        ctx.moveTo(b.baseX, b.baseY);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+        ctx.stroke();
+      }
+      pointer.vx *= 0.82;
+      pointer.vy *= 0.82;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
