@@ -19,7 +19,8 @@
 .art-window img {object-fit: cover}
 .art-dialog h2.landed {outline-offset: 3px}
 .art-name {width: 100%; justify-content: space-between; gap: .5rem; padding: .5rem .75rem; text-align: left; font-weight: 550; font-size: .94rem}
-.art-name svg {color: var(--muted-foreground); flex-shrink: 0}
+.art-name svg {color: var(--muted-foreground); flex-shrink: 0; opacity: 0}
+.art-card:focus-within .art-name svg {opacity: 1}
 .art-frame {position: absolute; inset: 0; width: 100%; height: 100%; border: 0; transition: opacity 150ms ease-out}
 .art-dialog:focus {outline: none}
 .art-warning {position: absolute; left: .5rem; bottom: .5rem; padding: .18rem .45rem; border-radius: .25rem; background: var(--card); color: var(--pen); font-size: .75rem}
@@ -39,6 +40,7 @@
 .art-stage-media img {object-fit: contain}
 .art-stage > .art-controls {align-self: center; margin-block: .4rem}
 @media (hover: hover) and (pointer: fine) {
+  .art-card:hover .art-name svg {opacity: 1}
   :is(.art-gallery,.art-dialog) :is(button,select,a,summary):not(:disabled):hover {color: var(--primary); outline: 1px solid var(--glow); outline-offset: -1px}
 }
 @media (max-width: 639px) {
