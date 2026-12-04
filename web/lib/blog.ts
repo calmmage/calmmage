@@ -13,6 +13,12 @@ export interface BlogPost {
 
 const postsDirectory = path.join(process.cwd(), 'app/blog/posts')
 
+// YAML reads an unquoted `date: 2025-01-31` as a Date, which React cannot render
+function dateText(value: unknown): string {
+  if (value instanceof Date) return value.toISOString().slice(0, 10)
+  return value ? String(value) : ''
+}
+
 export function getBlogPosts(): BlogPost[] {
   if (!fs.existsSync(postsDirectory)) {
     return []
@@ -30,7 +36,7 @@ export function getBlogPosts(): BlogPost[] {
       return {
         slug,
         title: data.title || slug,
-        date: data.date || '',
+        date: dateText(data.date),
         tags: data.tags || [],
         published: data.published !== false,
         content,
@@ -55,7 +61,7 @@ export function getBlogPost(slug: string): BlogPost | null {
   return {
     slug,
     title: data.title || slug,
-    date: data.date || '',
+    date: dateText(data.date),
     tags: data.tags || [],
     published: data.published !== false,
     content,
