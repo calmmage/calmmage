@@ -1,11 +1,182 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#e7e0d1"><title>The mantle · Calmmage</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{color:#342c23;background:#eae3d6;font-family:Geist,"Helvetica Neue",Arial,sans-serif}main{height:100%;position:relative;isolation:isolate;background:radial-gradient(ellipse at 48% 20%,#f5f0e6,#e7e0d1 71%,#d9d1c1)}main:after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23555555' opacity='.48' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
-header{position:absolute;z-index:3;left:clamp(18px,4vw,70px);top:clamp(16px,4vh,38px);pointer-events:none}header a{pointer-events:auto;color:#534a39;text-decoration:none;font-size:12px;letter-spacing:.025em}header a:hover{text-decoration:underline}h1{margin:9px 0 0;font:italic 400 clamp(32px,5.7vw,84px)/.98 "Baskerville","Iowan Old Style",Georgia,serif;letter-spacing:-.065em}.stage{position:absolute;inset:0;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(10px 14px 6px rgba(62,43,25,.22));outline-offset:-5px}.stage canvas:active{cursor:grabbing}.stage canvas.cut{cursor:crosshair}.cast{position:absolute;width:36%;height:2.8%;top:84%;left:36%;background:radial-gradient(ellipse,rgba(72,45,27,.22),transparent 69%);filter:blur(6px);pointer-events:none}
-footer{position:absolute;z-index:4;bottom:max(18px,env(safe-area-inset-bottom));left:0;width:100%;display:grid;justify-items:center;gap:10px}.bar{display:flex;align-items:center;gap:2px;border:1px solid #a59b8266;background:#f3eee4ee;border-radius:28px;padding:4px;box-shadow:0 3px 12px #776b5116}.bar button,.bar select{font-weight:500;font-family:inherit;font-size:13px;color:inherit;background:transparent;border:0;cursor:pointer}.bar button{border-radius:20px;padding:9px 14px}.bar button[aria-pressed=true]{color:#fff9ec;background:#342e25}.bar button:hover:not([aria-pressed=true]),select:hover{background:#dfd7c8}.bar select{padding:5px 1px 5px 8px}.sep{height:17px;width:1px;background:#c9bfac;margin:0 4px}.reset{font-size:17px!important;padding:6px 13px!important}.hint{font-size:12px;color:#62594b;letter-spacing:.012em}.error{position:absolute;left:20%;right:20%;top:45%;text-align:center}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}@media(max-width:580px){.bar button{padding:11px 13px}header{top:20px}h1{font-size:41px}.cast{left:16%;width:72%}.hint{font-size:11px}.bar select{font-size:14px}}
-</style></head><body><main>
-<header><a id="back" href="/art">← Calmmage / Art &amp; Motion</a><h1>The mantle</h1></header>
-<div class="stage"><div class="cast"></div><canvas tabindex="0" aria-label="Animated Calmmage mantle. Drag the fabric, or select Cut and draw a seam." aria-describedby="hint"></canvas><p class="error" hidden></p></div>
-<footer><div class="hint" id="hint">Grab a fold and pull.</div><div class="bar" role="group" aria-label="Cloth tools"><button id="grab" aria-pressed="true" title="Grab (G)">Grab</button><button id="cut" aria-pressed="false" title="Cut (C)">Cut</button><span class="sep"></span><select id="fabric" aria-label="Fabric"><option>Silk</option><option>Linen</option><option>Gauze</option></select><span class="sep"></span><select id="air" aria-label="Wind"><option value="0">Still air</option><option value="1" selected>Breeze →</option><option value="2">Gale →</option><option value="-2">Gale ←</option></select><span class="sep"></span><button class="reset" id="reset" aria-label="Mend and reset" title="Mend and reset (R)">↺</button></div></footer><div class="sr" role="status" id="status"></div>
-</main><script src="cloth.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12141a">
+  <title>The mantle · Calmmage</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d121a'/%3E%3Cpath d='M16 5L22 14L19 25L16 22L13 25L10 14Z' fill='%23e7d3a7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+  <main>
+    <header>
+      <a id="back" href="/art">← Calmmage / Art &amp; Motion</a>
+      <h1>The mantle</h1>
+    </header>
+
+    <div class="stage">
+      <div class="cast" id="cast"></div>
+      <canvas id="cloth" tabindex="0"
+        aria-label="Interactive Calmmage cloth banner. Drag to pull folds, right-drag or select Cut to slice cleanly along any curve."
+        aria-describedby="hint"></canvas>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <p class="error" hidden></p>
+    </div>
+
+    <!-- Floating Banner Studio Drawer (NotchBanner v1.1–v1.4+) -->
+    <aside class="studio" id="studio" hidden aria-label="Banner Studio">
+      <div class="studio-head">
+        <div class="studio-title">
+          <strong>Banner Studio</strong>
+          <span id="studioSubtitle">Embroidered Velvet</span>
+        </div>
+        <button class="studio-close" id="studioClose" aria-label="Close Banner Studio" title="Close (S / Esc)">✕</button>
+      </div>
+
+      <div class="studio-tabs" role="tablist">
+        <button role="tab" data-tab="look" aria-selected="true">Look</button>
+        <button role="tab" data-tab="weather" aria-selected="false">Weather</button>
+        <button role="tab" data-tab="physics" aria-selected="false">Physics</button>
+      </div>
+
+      <div class="studio-body" id="tab-look">
+        <div class="section">
+          <div class="section-label"><span>Dye</span><b id="dyeLabel">Garnet</b></div>
+          <div class="swatches" id="dyeSwatches"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-label"><span>Curtain Placement</span></div>
+          <div class="chips" id="placementChips"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-label"><span>Bottom Cutout</span></div>
+          <div class="chips" id="cutoutChips"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-label"><span>Surface &amp; Print</span></div>
+          <div id="styleGroups"></div>
+        </div>
+
+        <div class="section" id="strandSection" hidden>
+          <div class="section-label"><span>Strand Spacing</span></div>
+          <div class="chips" id="strandChips"></div>
+        </div>
+
+        <div class="section" id="designSection">
+          <div class="section-label"><span>Design Controls</span></div>
+          <label class="row-between" id="aliveRow">
+            <span>Alive animation</span>
+            <input type="checkbox" id="aliveToggle" checked>
+          </label>
+          <label class="row-between" id="fadeRow" hidden>
+            <span>Fade caustic trail</span>
+            <input type="checkbox" id="fadeToggle" checked>
+          </label>
+          <div class="slider-row" id="scaleRow">
+            <div class="section-label"><span>Pattern Scale</span><b id="scaleVal">1.0×</b></div>
+            <input type="range" id="scaleSlider" min="0.45" max="2.2" step="0.05" value="1.0">
+          </div>
+          <div class="slider-row" id="detailRow" hidden>
+            <div class="section-label"><span>Ink Tone (Silver → Gold)</span><b id="detailVal">35%</b></div>
+            <input type="range" id="detailSlider" min="0" max="1" step="0.05" value="0.35">
+          </div>
+          <div class="slider-row" id="speedRow">
+            <div class="section-label"><span>Animation Speed</span><b id="speedVal">1.0×</b></div>
+            <input type="range" id="speedSlider" min="0.2" max="2.5" step="0.05" value="1.0">
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-label"><span>Stage</span></div>
+          <div class="action-row">
+            <button class="action-btn" id="themeToggle">Backdrop: Dark</button>
+            <button class="action-btn" id="randomizeBtn">Randomize Look</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-body" id="tab-weather" hidden>
+        <div class="section">
+          <div class="section-label"><span>Atmosphere</span><b id="weatherLabel">Clear</b></div>
+          <div class="chips" id="weatherChips"></div>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45">
+          Weather couples directly to the cloth wind and follows every curtain placement — storm lightning illuminates folds and tornado swirls particles across the stage.
+        </p>
+      </div>
+
+      <div class="studio-body" id="tab-physics" hidden>
+        <div class="section">
+          <div class="section-label"><span>Physics Model</span></div>
+          <div class="chips" id="modelChips">
+            <button class="chip" data-model="velvet" aria-pressed="true">Velvet Cloth</button>
+            <button class="chip" data-model="tension" aria-pressed="false">Tension Net</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-label"><span>Mesh Resolution</span></div>
+          <div class="chips" id="resChips"></div>
+        </div>
+
+        <div class="section">
+          <div class="slider-row">
+            <div class="section-label"><span>Wind Power</span><b id="windVal">1.0×</b></div>
+            <input type="range" id="windSlider" min="0" max="2.4" step="0.05" value="1.0">
+          </div>
+          <div class="slider-row">
+            <div class="section-label"><span>Pleat Fullness</span><b id="pleatsVal">85%</b></div>
+            <input type="range" id="pleatsSlider" min="0" max="1.6" step="0.05" value="0.85">
+          </div>
+          <div class="slider-row">
+            <div class="section-label"><span>Hover Fade</span><b id="hoverFadeVal">Off</b></div>
+            <input type="range" id="hoverFadeSlider" min="0" max="0.85" step="0.05" value="0">
+          </div>
+          <label class="row-between">
+            <span>Cursor brushing</span>
+            <input type="checkbox" id="brushToggle" checked>
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button class="action-btn" id="gustBtn" title="Send Wind Gust (W)">Send Wind Gust</button>
+          <button class="action-btn" id="studioMendBtn" title="Mend Cloth (R)">Mend Cloth</button>
+        </div>
+
+        <div class="stats">
+          <span id="meshStats">0 nodes · 0 tris</span>
+          <span id="fpsStats">60 fps</span>
+        </div>
+      </div>
+    </aside>
+
+    <footer>
+      <div class="hint" id="hint">Drag to pull folds, right-drag to slice cleanly · Press S for Banner Studio.</div>
+      <div class="bar" role="group" aria-label="Cloth tools">
+        <button id="grab" aria-pressed="true" title="Grab folds (G)">Grab</button>
+        <button id="cut" aria-pressed="false" title="Razor cut along any curve (C)">Cut</button>
+        <span class="sep"></span>
+        <select id="fabric" aria-label="Surface and print"></select>
+        <span class="sep sep-air"></span>
+        <select id="air" aria-label="Wind">
+          <option value="0">Still air</option>
+          <option value="1" selected>Breeze →</option>
+          <option value="2">Gale →</option>
+          <option value="-2">Gale ←</option>
+        </select>
+        <span class="sep"></span>
+        <button class="icon-btn" id="reset" aria-label="Mend and reset" title="Mend and reset (R)">↺</button>
+        <button id="studioBtn" aria-pressed="false" title="Banner Studio (S)">Studio</button>
+      </div>
+    </footer>
+
+    <div class="sr" role="status" id="status"></div>
+  </main>
+
+  <script type="module" src="cloth.js"></script>
+</body>
+</html>
