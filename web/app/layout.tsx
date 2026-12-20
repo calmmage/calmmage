@@ -1,4 +1,5 @@
 import type {Metadata} from "next"
+import Script from "next/script"
 import {GeistSans} from "geist/font/sans"
 import {GeistMono} from "geist/font/mono"
 import {copy} from "@/lib/i18n"
@@ -49,6 +50,7 @@ export default function RootLayout({
         <PageSwipe />
         <LandingGlow />
         <SiteLog />
+        <Script src="https://telemetry.calmmage.com/t.js" data-site="calmmage.com" strategy="afterInteractive" />
       </body>
     </html>
   )

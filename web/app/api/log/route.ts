@@ -42,9 +42,41 @@ export async function POST(req: NextRequest) {
   }
   console.log(`site-event ${line(event)} ${JSON.stringify(event)}`)
   const kept = await store(event)
+  await forwardTelemetry(req, event)
   // not connected yet = GET /api/log says so once; a connected store that fails is an error on its line
   if (kept !== true && process.env.BLOB_READ_WRITE_TOKEN) console.error(`site-log store failed: ${kept} · event ${event.id}`)
   return NextResponse.json({ok: true, id: event.id, store: kept === true ? storeName() : "vercel-logs"}, {status: 202})
+}
+
+async function forwardTelemetry(req: NextRequest, event: StoredEvent) {
+  const token = process.env.CALM_TELEMETRY_INGEST_TOKEN || ""
+  if (!token) return
+  const host = event.from || "calmmage.com"
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+    "User-Agent": req.headers.get("user-agent") || "",
+  }
+  for (const k of ["x-forwarded-for", "x-real-ip", "x-vercel-ip-country", "x-vercel-ip-country-region", "x-vercel-ip-city", "x-vercel-ip-timezone"]) {
+    const v = req.headers.get(k)
+    if (v) headers[k] = v
+  }
+  const payload = {
+    source: "calmmage_api_log",
+    site: host,
+    host,
+    path: event.path || "/",
+    event: event.action || "site_event",
+    ts: event.at,
+    ref_url: req.headers.get("referer") || "",
+    meta: { what: event.what, to: event.to, why: event.why, ms: event.ms, sid: event.sid, ok: event.ok, id: event.id },
+    dedup_key: `csite:${event.id}`,
+  }
+  await fetch("https://telemetry.calmmage.com/api/ingest", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({events: [payload]}),
+  }).catch(() => {})
 }
 
 export async function GET() {
