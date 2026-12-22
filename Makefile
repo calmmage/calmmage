@@ -4,6 +4,7 @@ new-blog:
 	slug=$$(echo "$$title" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd '[:alnum:]-'); \
 	date=$$(date +%Y-%m-%d); \
 	filepath="web/app/blog/posts/$$slug.md"; \
+	if [ -z "$$slug" ] || [ -e "$$filepath" ]; then echo "Empty slug or the post already exists: $$filepath" >&2; exit 1; fi; \
 	mkdir -p web/app/blog/posts; \
 	echo "---" > "$$filepath"; \
 	echo "title: \"$$title\"" >> "$$filepath"; \
