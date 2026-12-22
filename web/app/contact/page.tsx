@@ -9,6 +9,7 @@ import {booking, hourPrice} from "@/lib/offer/ladder"
 import {caseAsk, hello, stepOf, telegramDraft} from "@/lib/offer/actions"
 import {caseById} from "@/lib/offer/cases"
 import {policyTip} from "@/lib/offer/tips"
+import {payFor} from "@/lib/offer/pay"
 import {demoBySlug} from "@/components/demoscene/catalog"
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 }
 
 const calls = [
-  {title: "Paid consultation", price: `${hourPrice} / hour`, href: booking.consultation, note: "LLM, automation, productivity. Software engineering, maths, physics.", Icon: MessagesSquare},
+  {title: "Paid consultation", price: `${hourPrice} / hour`, href: payFor("consultation")[0].href, note: "LLM, automation, productivity. Software engineering, maths, physics.", Icon: MessagesSquare},
   {title: "Casual chat", price: "free", href: booking.casual, note: "General discussion and friendly chatter, limited slots.", Icon: Coffee},
 ]
 
@@ -56,7 +57,7 @@ export default function ContactPage({searchParams}: {searchParams: {step?: strin
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-tip={`${c.note}\nGoogle Calendar: pick a slot`}
+                  data-tip={`${c.note}\n${c.price === "free" ? "" : "Pay the hour, then "}Google Calendar: pick a slot`}
                   className="lift block rounded-md border border-border px-3 py-2.5"
                 >
                   <span className="flex items-center gap-2 font-medium text-foreground">

@@ -6,6 +6,7 @@ import {services} from "@/lib/offer/services"
 import {actionTip, ruleTip} from "@/lib/offer/tips"
 import {ladderRule} from "@/lib/offer/ladder"
 import type {Action} from "@/lib/offer/tracks"
+import {payFor} from "@/lib/offer/pay"
 import {cn} from "@/lib/utils"
 
 /** Same heading and rule above every version of the offer. */
@@ -42,6 +43,17 @@ export function arrowChoice(e: React.KeyboardEvent<HTMLElement>, at: number, cou
 }
 
 const base = "inline-flex h-11 items-center justify-center rounded-md px-4 text-sm font-medium transition-colors duration-100 active:scale-[0.98] md:h-9"
+
+/** «Pay 100 CHF»: straight to Stripe, for every option that has a price. */
+export function PayButtons({id, className}: {id: string; className?: string}) {
+  return (
+    <>
+      {payFor(id).map((a) => (
+        <ActionButton key={a.href} action={a} className={className} />
+      ))}
+    </>
+  )
+}
 
 /** Inside links get the filled look; outside links (calendar, channel) the outlined one with ↗. */
 export function ActionButton({action, strong, className}: {action: Action; strong?: boolean; className?: string}) {

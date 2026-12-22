@@ -3,7 +3,7 @@
 import {useState} from "react"
 import {involvement, sideOffers} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
-import {ActionButton, arrowChoice, OfferHeading} from "./shared"
+import {ActionButton, arrowChoice, OfferHeading, PayButtons} from "./shared"
 
 /** C) Offer as one dial: how much of me the work needs, from you alone to me on your project. */
 export function OfferDial() {
@@ -73,6 +73,7 @@ export function OfferDial() {
         <div className="flex flex-col gap-3 md:items-end">
           {option.when && <p className="text-xs uppercase tracking-wider text-muted-foreground">{option.when}</p>}
           <ActionButton action={option.action} strong className="h-11 px-5 md:h-10" />
+          <PayButtons id={option.key} />
         </div>
       </div>
 

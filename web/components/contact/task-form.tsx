@@ -5,10 +5,12 @@ import {useEffect, useMemo, useState} from "react"
 import {booking} from "@/lib/offer/ladder"
 import {choices, type ChoiceId} from "@/lib/offer/choices"
 import {nothingSent} from "@/lib/offer/tips"
+import {payFor} from "@/lib/offer/pay"
 import {hello, telegramDraft} from "@/lib/offer/actions"
 import {TelegramLogo} from "@/components/brand-icons"
 import {Mail} from "lucide-react"
 import {cn} from "@/lib/utils"
+import {PayButtons} from "@/components/home/offer/shared"
 import {logEvent} from "@/lib/log/client"
 import {SwapLabel} from "@/components/swap-label"
 
@@ -146,6 +148,11 @@ export function TaskForm({initialStep, initialTask = ""}: {initialStep?: string;
           <SwapLabel on={copied === "ok"} idle="Copy the text" done="Copied ✓" />
         </button>
       </div>
+      {payFor(step).length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          <PayButtons id={step} />
+        </div>
+      )}
       {sent && (
         <p role="status" className="swap-in text-sm text-foreground">
           {sent === "mail" ? "The draft went to your mail app. " : "The draft is open in Telegram, in a new tab. "}

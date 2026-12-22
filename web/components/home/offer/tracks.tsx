@@ -3,7 +3,7 @@
 import {useState} from "react"
 import {freeStep, tracks, type Track} from "@/lib/offer/tracks"
 import {cn} from "@/lib/utils"
-import {ActionButton, arrowChoice, OfferHeading} from "./shared"
+import {ActionButton, arrowChoice, OfferHeading, PayButtons} from "./shared"
 import {ProofStrip} from "./proof-strip"
 import {TryPrompt} from "@/components/try-prompt"
 import {freeTry} from "@/lib/offer/actions"
@@ -77,9 +77,10 @@ export function OfferTracks() {
               {/* dont-shit-in-my-eyes 2.1: what the step is lives in the title's tooltip (a tap on phones), not at rest */}
               {o.what && <span className="flex-1" />}
               {o.when && <p className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">{o.when}</p>}
-              {!track.action && (
-                <ActionButton action={o.action} strong={i === 0 && !o.action.external} className="mt-4" />
-              )}
+              <div className={cn("flex flex-wrap gap-2", o.what ? "mt-4" : "md:mt-4")}>
+                {!track.action && <ActionButton action={o.action} strong={i === 0 && !o.action.external} />}
+                <PayButtons id={o.key} />
+              </div>
             </li>
           ))}
         </ul>

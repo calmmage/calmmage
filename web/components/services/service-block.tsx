@@ -4,6 +4,7 @@ import type {Service} from "@/lib/offer/services"
 import {Cue} from "@/components/cue"
 import {serviceBold, serviceIcon} from "@/lib/offer/cues"
 import {actionTip} from "@/lib/offer/tips"
+import {PayButtons} from "@/components/home/offer/shared"
 
 /** Up to 5 case chips show whole; more → 4 and «+N more», the rest one click away on /work, filtered. */
 const chipsShown = (n: number) => (n <= 5 ? n : 4)
@@ -21,15 +22,18 @@ export function ServiceBlock({service: s}: {service: Service}) {
           {s.title}
         </h3>
         <p className="mt-0.5 text-[15px] font-semibold text-primary">{s.price}</p>
+        <div className="flex flex-wrap gap-2 pt-3">
         {s.action.external ? (
-          <a href={s.action.href} target="_blank" rel="noopener noreferrer" data-tip={actionTip(s.action)} className="mt-3 inline-flex h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:h-9">
+          <a href={s.action.href} target="_blank" rel="noopener noreferrer" data-tip={actionTip(s.action)} className="inline-flex h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-100 hover:border-primary hover:text-primary md:h-9">
             {s.action.label} ↗
           </a>
         ) : (
-          <Link href={s.action.href} data-tip={actionTip(s.action)} className="mt-3 inline-flex h-11 items-center rounded-md bg-primary/15 px-4 text-sm font-medium text-primary transition-colors duration-100 hover:bg-primary hover:text-primary-foreground md:h-9">
+          <Link href={s.action.href} data-tip={actionTip(s.action)} className="inline-flex h-11 items-center rounded-md bg-primary/15 px-4 text-sm font-medium text-primary transition-colors duration-100 hover:bg-primary hover:text-primary-foreground md:h-9">
             {s.action.label}
           </Link>
         )}
+        <PayButtons id={s.id} />
+        </div>
       </div>
       <div>
         <p className="text-[15px] leading-relaxed text-foreground/80">
