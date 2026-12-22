@@ -1,5 +1,6 @@
 // The value ladder: Petr's own prices and words (writing-rules pass, 1 Dec 2026: every line traced to a quote).
-// $100 / $1,000 / $10,000: his dictation 26 Oct 2026 («100 - oneshot. 1000 - mutliagent. 10000 - my personal attention»).
+// 100 / 1,000 / 10,000: his dictation 26 Oct 2026 («100 - oneshot. 1000 - mutliagent. 10000 - my personal attention»).
+// All in francs, same numbers: his choice of 22 Dec 2026.
 // What each costs: his pricing rule, a call on 9 Nov 2026. 500 CHF / hour: petrlavrov.com.
 // Companion and websites: his tracks of 27 Nov 2026, published on his answer of 1 Dec 2026.
 // No delivery times: he never gave any.
@@ -39,7 +40,7 @@ export const ladder: LadderStep[] = [
   },
   {
     id: "oneshot",
-    price: "$100",
+    price: "100 CHF",
     title: "One shot",
     what: "We take your specs, feed them to an agent, a couple of fixes, and that's it.",
     short: "Your specs, fed to an agent, a couple of fixes.",
@@ -55,7 +56,7 @@ export const ladder: LadderStep[] = [
   },
   {
     id: "multiagent",
-    price: "$1,000",
+    price: "1,000 CHF",
     title: "Multi-agent",
     what: "I put all the materials into my agents and check that they made something good.",
     short: "My agents build it, I check it's good.",
@@ -63,7 +64,7 @@ export const ladder: LadderStep[] = [
   },
   {
     id: "personal",
-    price: "$10,000",
+    price: "10,000 CHF",
     title: "Personal attention",
     what: "I take your project and build it the same way I do my vibecoded projects for friends. Me live: on calls, on everything.",
     short: "Me live: on calls, on everything.",
@@ -85,7 +86,7 @@ export const extras: Extra[] = [
   {
     id: "companion",
     title: "AI companion",
-    price: "$1,000 / month",
+    price: "1,000 CHF / month",
     what: "Like a friend: a call once a week, any questions about AI. One demo / prototype / feature.",
     action: {label: "Start the talk", href: "/contact?step=companion"},
   },

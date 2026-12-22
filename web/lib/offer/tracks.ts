@@ -48,7 +48,7 @@ export const tracks: Track[] = [
   {
     id: "build",
     label: "I'll build it for you",
-    hint: "$100 · $1,000 · $10,000",
+    hint: "100 · 1,000 · 10,000 CHF",
     lead: "If you want me there live, it's expensive. The less involvement, the cheaper.",
     options: [step("oneshot"), step("multiagent"), step("personal")],
     // His 25 Oct 2026 note: «… before the next call he gets repo + url + demo video».
@@ -72,7 +72,7 @@ export const tracks: Track[] = [
   {
     id: "learn",
     label: "AI calls, lectures, workshops",
-    hint: "500 CHF / h · $1,000 / month · per team",
+    hint: "500 CHF / h · 1,000 CHF / month · per team",
     lead: "I show you a lot: an overview of today's AI tech for what you ask. Or I point you to the right specialists.",
     options: [
       step("consultation"),

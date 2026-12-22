@@ -24,7 +24,7 @@ export type SiteEvent = {
   ok: boolean
   /** Path where it happened, with its query and #hash. */
   path: string
-  /** What was clicked or decided, in a few words: «Send the task», «oneshot → Task for you · One shot · $100». */
+  /** What was clicked or decided, in a few words: «Send the task», «oneshot → Task for you · One shot · 100 CHF». */
   what?: string
   /** Where it leads: a link's href, a target id. */
   to?: string

@@ -71,7 +71,7 @@ export const outcomeBold = [
 ]
 
 /** Objections: the answer's first words carry it. */
-export const answerBold = ["One shot is $100.", "Or free", "the price from how much of me it needs", "The bot should write as itself."]
+export const answerBold = ["One shot is 100 CHF.", "Or free", "the price from how much of me it needs", "The bot should write as itself."]
 
 /** Reviews: the words that carry each one (a phrase applies only to the review that contains it). */
 export const reviewBold = [

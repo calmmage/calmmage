@@ -38,19 +38,19 @@ export const services: Service[] = [
   {
     id: "agent-setup",
     title: "Agent setup",
-    price: "from $100",
+    price: "from 100 CHF",
     line: "I want to set up AI things for people. Mine is set up amazingly and it flies, and lots of people have theirs half set up or haven't even started.",
     short: "I want to set up AI things for people. Mine is set up amazingly and it flies.",
     get: [
-      "$100, one shot: we take your specs, feed them to an agent, a couple of fixes, and that's it",
-      "$1,000, multi-agent: my personal agentic setup, the way it goes below",
+      "100 CHF, one shot: we take your specs, feed them to an agent, a couple of fixes, and that's it",
+      "1,000 CHF, multi-agent: my personal agentic setup, the way it goes below",
     ],
     action: {label: "Send the task", href: "/contact?step=oneshot"},
   },
   {
     id: "turnkey",
     title: "Project под ключ",
-    price: "from $10,000",
+    price: "from 10,000 CHF",
     line: "I take your project and build it the same way I do my vibecoded projects for friends.",
     get: ["My personal attention: me live, on calls, on everything"],
     action: {label: "Start the talk", href: "/contact?step=personal"},
@@ -58,7 +58,7 @@ export const services: Service[] = [
   {
     id: "companion",
     title: "AI companion",
-    price: "$1,000 / month",
+    price: "1,000 CHF / month",
     line: "Like a friend: a call once a week, any questions about AI. One demo / prototype / feature.",
     get: [],
     action: {label: "Start the talk", href: "/contact?step=companion"},
@@ -136,8 +136,8 @@ export const objections = [
   {
     q: "Думаю, я не потяну финансово твои услуги",
     gloss: "I don't think I can afford your services.",
-    a: "One shot is $100. Or free: you can do all the same things yourself.",
-    action: {label: "Send a $100 task", href: "/contact?step=oneshot"},
+    a: "One shot is 100 CHF. Or free: you can do all the same things yourself.",
+    action: {label: "Send a 100 CHF task", href: "/contact?step=oneshot"},
   },
   {
     q: "Классная пирамида услуг, но без конкретной цели не очень полезна",

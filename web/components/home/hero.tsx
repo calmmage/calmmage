@@ -11,7 +11,7 @@ import {cases} from "@/lib/offer/cases"
 import {formTip} from "@/lib/offer/tips"
 import {tracks} from "@/lib/offer/tracks"
 
-/** All prices on hover of «From $100», so the jump down is a choice, not a guess. */
+/** All prices on hover of «From 100 CHF», so the jump down is a choice, not a guess. */
 const priceTip = tracks.map((t) => `${t.label}: ${t.hint}`).join("\n")
 
 /** The landing's sections below the offer, for the contents line under the buttons. */
@@ -117,7 +117,7 @@ export function Hero() {
                 sections, headers only, each one click down */}
             <span className="inline-flex flex-wrap items-baseline gap-x-1.5 text-[oklch(0.83_0.02_235)]">
               <a href="#offer" data-tip={priceTip} className="hover:text-primary">
-                <span className="font-semibold text-foreground">From $100</span> · Services
+                <span className="font-semibold text-foreground">From 100 CHF</span> · Services
               </a>
               {contents.map(([href, label, tip]) => (
                 <a key={href} href={href} data-tip={tip} className="hover:text-primary">

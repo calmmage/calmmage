@@ -3,7 +3,7 @@ import {actionTip} from "@/lib/offer/tips"
 import {extras, ladder} from "@/lib/offer/ladder"
 import {OfferHeading} from "./offer/shared"
 
-/** A) The product offering as one ladder: free → $10,000, each step with its own next action. */
+/** A) The product offering as one ladder: free → 10,000 CHF, each step with its own next action. */
 export function Ladder() {
   return (
     <section id="offer" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-20 md:py-28">

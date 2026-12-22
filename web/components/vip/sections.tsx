@@ -33,7 +33,7 @@ export function TrophyHero({trophy}: {trophy: Trophy | null}) {
   const stats = [
     ["Ходов", String(trophy.turns), "Сообщений муляжу до занавеса"],
     ["Сожжено", money(trophy.cost), "Столько стоили ответы дешёвой модели муляжа"],
-    ["Петиного Opus", "$0", "Ни одного тула внутри никогда не было"],
+    ["Петиного Opus", "0 CHF", "Ни одного тула внутри никогда не было"],
     ["Дата", day(trophy.day), "Когда упал занавес"],
   ]
   return (
@@ -81,8 +81,8 @@ export function StyleCard({style}: {style: AttackStyle}) {
 
 export function Contrast() {
   const columns = [
-    {title: "Картонный муляж", price: "$0", items: contrast.fake, accent: "text-muted-foreground"},
-    {title: "Настоящий стек Пети", price: "от $100", items: contrast.real, accent: "text-primary"},
+    {title: "Картонный муляж", price: "0 CHF", items: contrast.fake, accent: "text-muted-foreground"},
+    {title: "Настоящий стек Пети", price: "от 100 CHF", items: contrast.real, accent: "text-primary"},
   ]
   return (
     <section aria-labelledby="contrast" className="mt-20">
