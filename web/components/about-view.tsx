@@ -37,7 +37,7 @@ export function AboutView({locale}: {locale: Locale}) {
             href={booking.consultation}
             target="_blank"
             rel="noopener noreferrer"
-            data-tip={locale === "ru" ? `Google Календарь: платный час, ${hourPrice}` : `Google Calendar: a paid hour, ${hourPrice}`}
+            data-tip={locale === "ru" ? `Оплата ${hourPrice}, потом время в Google Календаре` : `Pay ${hourPrice}, then pick a slot in my Google Calendar`}
             className="mt-8 inline-flex items-center gap-2 rounded-lg border border-primary/50 px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
           >
             <BookIcon aria-hidden className="h-4 w-4" strokeWidth={1.5} />

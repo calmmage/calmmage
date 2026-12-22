@@ -2,11 +2,11 @@ import Link from "next/link"
 import {caseById} from "@/lib/offer/cases"
 import {PhoneFold} from "./phone-fold"
 
-/** Marks on the real /contact form (captured by trajectory node 09's `form_shot.py`; re-shot by node 10 after the form put the task first, and by node 16 after the choices were grouped): positions in % of each crop.
+/** Marks on the real /contact form (captured by trajectory node 09's `form_shot.py`; re-shot by node 10 after the form put the task first, and by node 16 after the choices were grouped, and on 22 Dec 2026 for prices in francs): positions in % of each crop.
  * 1–3 sit at the right end of the three field labels, the ring goes round the two send buttons. */
 const shots = {
-  laptop: {w: 1480, h: 1090, marks: [{x: 15.3, y: 4.6}, {x: 9.7, y: 30.7}, {x: 68.2, y: 30.7}], ring: {left: 2.2, top: 81.9, right: 38.2, bottom: 89.2}},
-  phone: {w: 748, h: 1879, marks: [{x: 29.3, y: 2.2}, {x: 18.2, y: 17.9}, {x: 37.2, y: 27.2}], ring: {left: 3.2, top: 76.0, right: 96.8, bottom: 86.2}},
+  laptop: {w: 1480, h: 1192, marks: [{x: 15.4, y: 4.1}, {x: 9.7, y: 27.9}, {x: 68.4, y: 27.9}], ring: {left: 2.2, top: 74.5, right: 38.6, bottom: 81.2}},
+  phone: {w: 748, h: 1952, marks: [{x: 29.4, y: 2.1}, {x: 18.2, y: 17.1}, {x: 37.5, y: 26.1}], ring: {left: 3.2, top: 73.0, right: 96.8, bottom: 82.8}},
 } as const
 
 function Marked({tag, className}: {tag: keyof typeof shots; className: string}) {

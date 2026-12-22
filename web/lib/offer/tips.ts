@@ -23,7 +23,7 @@ export function actionTip(a: Act): string {
     return `The task form${picked}${written}. ${nothingSent}`
   }
   if (a.href === "/contact") return formTip
-  if (a.href === booking.consultation) return `Google Calendar: pick a slot for a paid hour, ${hourPrice}`
+  if (a.href === booking.consultation) return `Pay ${hourPrice}, then pick a slot in my Google Calendar`
   if (a.href.startsWith("https://buy.stripe.com/")) return "Stripe checkout: card, Apple Pay or Google Pay"
   if (a.href === booking.casual) return "Google Calendar: a free slot to chat, limited"
   if (a.href === booking.telegram) return "Telegram channel, in Russian: AI tools I use, what I build with them"

@@ -1,5 +1,6 @@
 import {CalendarDays} from "lucide-react"
 import {TelegramLogo} from "../brand-icons"
+import {Ring} from "../ring"
 import {booking, hourPrice} from "@/lib/offer/ladder"
 import {hello, telegramDraft} from "@/lib/offer/actions"
 import {actionTip, nothingSent, policyTip} from "@/lib/offer/tips"
@@ -35,10 +36,13 @@ export function ContactCta() {
           </button>
         </form>
         <p className="mt-2 flex flex-wrap gap-x-6">
+          <span className="inline-flex items-center gap-1">
           <a href={booking.consultation} target="_blank" rel="noopener noreferrer" data-tip={actionTip({href: booking.consultation})} className={quiet}>
             <CalendarDays className="h-3.5 w-3.5" aria-hidden />
             Book a paid hour · {hourPrice} ↗
           </a>
+          <Ring />
+          </span>
           <a href={telegramDraft(`${hello} My task: `)} target="_blank" rel="noopener noreferrer" data-tip={`Telegram opens a chat with me, «${hello} My task:» already typed`} className={quiet}>
             <TelegramLogo className="h-3.5 w-3.5" />
             Write ↗

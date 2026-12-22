@@ -6,7 +6,8 @@
 // No delivery times: he never gave any.
 
 export const booking = {
-  consultation: "https://calendar.app.google/EXZSvf6pPzS6i9AK8",
+  /** Stripe, 500 CHF. After payment it opens his calendar, https://calendar.app.google/EXZSvf6pPzS6i9AK8. */
+  consultation: "https://buy.stripe.com/9B6cN56H03bsc4JeoZa3u02",
   casual: "https://calendar.app.google/hYsS8Tem8Ad1Mxir6",
   telegram: "https://t.me/petrlavrov",
   /** His DM: his channel's bio says «Contact -> @petr_lavrov». */
