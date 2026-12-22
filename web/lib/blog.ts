@@ -47,23 +47,3 @@ export function getBlogPosts(): BlogPost[] {
 
   return allPosts
 }
-
-export function getBlogPost(slug: string): BlogPost | null {
-  const fullPath = path.join(postsDirectory, `${slug}.md`)
-
-  if (!fs.existsSync(fullPath)) {
-    return null
-  }
-
-  const fileContents = fs.readFileSync(fullPath, 'utf8')
-  const { data, content } = matter(fileContents)
-
-  return {
-    slug,
-    title: data.title || slug,
-    date: dateText(data.date),
-    tags: data.tags || [],
-    published: data.published !== false,
-    content,
-  }
-}
