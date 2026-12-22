@@ -42,7 +42,7 @@ let POSITION_SCALE = WIDTH_SCALE * POSITION_MULT;
 // Add resize listener
 window.addEventListener('resize', () => {
     WIDTH_SCALE = Math.min(window.innerWidth / W, 1);
-    let POSITION_SCALE = WIDTH_SCALE * POSITION_MULT;
+    POSITION_SCALE = WIDTH_SCALE * POSITION_MULT;
     // Reset camera aspect ratio and renderer size
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
