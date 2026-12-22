@@ -37,9 +37,10 @@ export function DemosceneCanvas({slug, interactive = false}: Props) {
       apply()
     })
     const params = new URLSearchParams(window.location.search)
+    const t = Number.parseFloat(params.get("t") ?? "")
     const opts = {
       still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-      fixedT: params.has("t") ? Number(params.get("t")) : null,
+      fixedT: Number.isFinite(t) ? t : null,
       phone: window.innerWidth < 700,
       interactive,
     }
