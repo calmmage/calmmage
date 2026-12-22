@@ -62,25 +62,29 @@ def messages(row: dict) -> list[str]:
     return [m for m in found if m and any(k in m for k in MARKS)]
 
 
+def split_event(msg: str) -> tuple[str, dict | None]:
+    """«line {json}» → both parts. The line itself can hold « {», e.g. a script error's text."""
+    at = msg.find(" {") if msg.startswith("site-event ") else -1
+    while at != -1:
+        with contextlib.suppress(json.JSONDecodeError):
+            return msg[:at], json.loads(msg[at + 1:])
+        at = msg.find(" {", at + 1)
+    return msg, None
+
+
 def pull(since: str) -> int:
     LOG.parent.mkdir(exist_ok=True)
     seen = set(SEEN.read_text().split()) if SEEN.exists() else set()
     new: list[tuple[str, str, dict | None]] = []
     for row in vercel_lines(since):
         for msg in messages(row):
-            event = None
-            text = msg
-            if msg.startswith("site-event ") and " {" in msg:
-                text, _, js = msg.partition(" {")
-                with contextlib.suppress(json.JSONDecodeError):
-                    event = json.loads("{" + js)
+            text, event = split_event(msg)
             # Vercel can list one invocation twice: an event is known by its own id, anything else by row + text
             key = event["id"] if event and event.get("id") else hashlib.sha1(f"{row.get('id')}|{msg}".encode()).hexdigest()[:16]
             if key in seen:
                 continue
             seen.add(key)
-            msg = text
-            new.append((event["at"] if event else _iso(row.get("timestamp")), msg, event))
+            new.append((event["at"] if event else _iso(row.get("timestamp")), text, event))
     new.sort(key=lambda x: x[0])
     # seen first (atomic): a crash mid-append loses at most these lines, it never doubles them on the next pull
     tmp = SEEN.with_suffix(".tmp")
@@ -101,7 +105,7 @@ def _iso(ms: int | None) -> str:
 
 
 def tail(n: int) -> int:
-    print("\n".join(LOG.read_text().splitlines()[-n:]) if LOG.exists() else f"no local copy yet: run `pull` ({LOG})")
+    print("\n".join(LOG.read_text().splitlines()[-n:] if n > 0 else []) if LOG.exists() else f"no local copy yet: run `pull` ({LOG})")
     return 0
 
 

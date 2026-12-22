@@ -41,7 +41,9 @@ export type SiteEvent = {
 /** Added by the server. */
 export type StoredEvent = SiteEvent & {id: string; at: string; country?: string; from?: string; build?: string}
 
-const clip = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : undefined)
+/** One event stays one line: a visitor's text cannot start a new line or carry terminal escapes. */
+const flat = (v: string, n: number) => v.replace(/[\p{Cc}\u2028\u2029]+/gu, " ").slice(0, n)
+const clip = (v: unknown, n: number) => (typeof v === "string" ? flat(v, n) : undefined)
 
 /** The page's line → a clean event, or the reason it is refused. */
 export function parseEvent(raw: unknown): SiteEvent | string {
@@ -53,7 +55,7 @@ export function parseEvent(raw: unknown): SiteEvent | string {
   return {
     action: r.action as Action,
     ok: r.ok !== false,
-    path: r.path.slice(0, 200),
+    path: flat(r.path, 200),
     what: clip(r.what, 120),
     to: clip(r.to, 200),
     why: clip(r.why, 300),
